@@ -26,9 +26,10 @@ src/lib/theme.ts          head script that sets data-theme before paint
 src/app/                  routes: home, /posts, /posts/[slug], 404
 src/app/feed.xml/         RSS, every post in full
 src/app/llms.txt/         plain summary for AI assistants
-src/app/api/og-image/     OG image route
-src/components/           link hints, markdown, sections, theme toggle,
-                          JSON-LD, footer
+src/app/api/og-image/     share card: marker name, title, portrait
+src/components/           link hints, markdown, sections, portrait,
+                          theme toggle, JSON-LD, footer
+assets/                   fonts for the share card (static TTF)
 src/styles/globals.css    colour tokens, prose styles, shiki themes
 public/images/            images for posts and projects, the portrait
 scripts/halftone.mjs      redraws the portrait as halftone SVGs
@@ -56,6 +57,14 @@ and a block cursor on the code line (`.cursor`).
   (`link`)
 - press `f` and every visible link gets a home-row label, as in Neru
   (`src/components/link-hints.tsx`)
+- text a link quotes (`#:~:text=`) and selected text get the marker
+- with a mouse, a loupe magnifies the portrait's dots (`Portrait`)
+- a post title's underline fills as you read (`.read-mark`)
+- post headings get a `#` on hover that copies the section link
+  (`anchors` on `Markdown`, `HeadingLinks`)
+- the footer shows my time in Malaysia, the console has a note for
+  people who read the source
+- the home page prints as a CV ("Print" in `globals.css`)
 
 Motion follows the voices, all in CSS (`globals.css`, "Motion"). The
 hero plays once on load: the stroke draws, the role rises, the code
