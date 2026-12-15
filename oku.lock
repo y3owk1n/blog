@@ -1,0 +1,176 @@
+# Written by oku. Commit this file, and change it with oku commands only.
+
+include = []
+
+[[package]]
+name = 'node'
+ref = './.oku/node.toml'
+manifest_sha256 = 'a3ab4c1a426f5a9fe9297f5bcb69670c0016c0f8f4e55fcec8640bc1387b9b50'
+version = '26.15.0'
+tag = 'v26.15.0'
+
+[package.platform]
+[package.platform.darwin-arm64]
+strategy = 'artifact'
+url = 'https://nodejs.org/dist/v26.15.0/node-v26.15.0-darwin-arm64.tar.gz'
+sha256 = '6de622de10ad1bd66a25d6d5d9cef09aafc9b9985a79e83dfa0d52f0c93be406'
+verified = 'checksum-file'
+
+[package.platform.linux-amd64-glibc]
+strategy = 'artifact'
+url = 'https://nodejs.org/dist/v26.15.0/node-v26.15.0-linux-x64.tar.gz'
+sha256 = 'a531f5c08156828506cb0db029ef0ed4c4411482a2961763bcb1408ff2dbc0c0'
+verified = 'checksum-file'
+
+[[package]]
+name = 'pnpm'
+ref = 'npm:pnpm'
+manifest_sha256 = '2003a5ccb5d908b78d28d9f2bf0f633a6c553eb72be60de63fdda1fd824957ee'
+version = '12.29.0'
+inferred = true
+manifest = "[package]\nname = \"pnpm\"\nhomepage = \"https://www.npmjs.com/package/pnpm\"\n\n[version]\nfrom = \"npm\"\nrepo = \"pnpm\"\n\n[runtime]\ndeps = [{ ref = \"./.oku/node.toml\", version = \"26\" }]\n\n[build]\ndeps = [{ ref = \"./.oku/node.toml\", version = \"26\" }]\n\n[[build.step]]\nvendor = \"npm\"\npackage = \"pnpm\"\nscripts = [\"pnpm\"]\n\n[[build.step]]\ninstall = { bin = [\n  { name = \"pn\", run = \"{{dep.node.prefix}}/bin/node\", args = [\"{{prefix}}/lib/node_modules/pnpm/pn\"] },\n  { name = \"pnpm\", run = \"{{dep.node.prefix}}/bin/node\", args = [\"{{prefix}}/lib/node_modules/pnpm/pnpm\"] },\n  { name = \"pnpx\", run = \"{{dep.node.prefix}}/bin/node\", args = [\"{{prefix}}/lib/node_modules/pnpm/pnpx\"] },\n  { name = \"pnx\", run = \"{{dep.node.prefix}}/bin/node\", args = [\"{{prefix}}/lib/node_modules/pnpm/pnx\"] },\n] }\n"
+
+[package.platform]
+[package.platform.darwin-arm64]
+strategy = 'build'
+impure = true
+vendor_sha256 = '41bbc5dabf12a036536a559df17538182c0ab792af353ee293d5bf1775a61d95'
+
+[package.platform.linux-amd64-glibc]
+strategy = 'build'
+impure = true
+vendor_sha256 = '0ef75fe759816a7e56cc940c29a27a11e914b223f8a753a1b9e0d357eb08a121'
+
+[[package.dep]]
+name = 'node'
+ref = './.oku/node.toml'
+manifest_sha256 = 'a3ab4c1a426f5a9fe9297f5bcb69670c0016c0f8f4e55fcec8640bc1387b9b50'
+version = '26.15.0'
+tag = 'v26.15.0'
+
+[package.dep.platform]
+[package.dep.platform.darwin-arm64]
+strategy = 'artifact'
+url = 'https://nodejs.org/dist/v26.15.0/node-v26.15.0-darwin-arm64.tar.gz'
+sha256 = '6de622de10ad1bd66a25d6d5d9cef09aafc9b9985a79e83dfa0d52f0c93be406'
+verified = 'checksum-file'
+
+[package.dep.platform.linux-amd64-glibc]
+strategy = 'artifact'
+url = 'https://nodejs.org/dist/v26.15.0/node-v26.15.0-linux-x64.tar.gz'
+sha256 = 'a531f5c08156828506cb0db029ef0ed4c4411482a2961763bcb1408ff2dbc0c0'
+verified = 'checksum-file'
+
+[[package.dep]]
+name = 'node'
+ref = './.oku/node.toml'
+manifest_sha256 = 'a3ab4c1a426f5a9fe9297f5bcb69670c0016c0f8f4e55fcec8640bc1387b9b50'
+version = '26.15.0'
+tag = 'v26.15.0'
+
+[package.dep.platform]
+[package.dep.platform.darwin-arm64]
+strategy = 'artifact'
+url = 'https://nodejs.org/dist/v26.15.0/node-v26.15.0-darwin-arm64.tar.gz'
+sha256 = '6de622de10ad1bd66a25d6d5d9cef09aafc9b9985a79e83dfa0d52f0c93be406'
+verified = 'checksum-file'
+
+[package.dep.platform.linux-amd64-glibc]
+strategy = 'artifact'
+url = 'https://nodejs.org/dist/v26.15.0/node-v26.15.0-linux-x64.tar.gz'
+sha256 = 'a531f5c08156828506cb0db029ef0ed4c4411482a2961763bcb1408ff2dbc0c0'
+verified = 'checksum-file'
+
+[[package]]
+name = 'tailwindcss-language-server'
+ref = './.oku/tailwindcss-language-server.toml'
+manifest_sha256 = '91b4c0205d33d090a79d63cba4cecf30038527bd154fafa89e45eda44a37d928'
+version = '0.16.0'
+
+[package.platform]
+[package.platform.darwin-arm64]
+strategy = 'artifact'
+url = 'https://registry.npmjs.org/@tailwindcss/language-server/-/language-server-0.16.0.tgz'
+sha256 = '89de5ef780d14e54a11cdb0832682cf937d37a1a1c35e17eb2a552272d7aa1ad'
+verified = 'published'
+
+[package.platform.linux-amd64-glibc]
+strategy = 'artifact'
+url = 'https://registry.npmjs.org/@tailwindcss/language-server/-/language-server-0.16.0.tgz'
+sha256 = '89de5ef780d14e54a11cdb0832682cf937d37a1a1c35e17eb2a552272d7aa1ad'
+verified = 'published'
+
+[[package.dep]]
+name = 'node'
+ref = './.oku/node.toml'
+manifest_sha256 = 'a3ab4c1a426f5a9fe9297f5bcb69670c0016c0f8f4e55fcec8640bc1387b9b50'
+version = '26.15.0'
+tag = 'v26.15.0'
+
+[package.dep.platform]
+[package.dep.platform.darwin-arm64]
+strategy = 'artifact'
+url = 'https://nodejs.org/dist/v26.15.0/node-v26.15.0-darwin-arm64.tar.gz'
+sha256 = '6de622de10ad1bd66a25d6d5d9cef09aafc9b9985a79e83dfa0d52f0c93be406'
+verified = 'checksum-file'
+
+[package.dep.platform.linux-amd64-glibc]
+strategy = 'artifact'
+url = 'https://nodejs.org/dist/v26.15.0/node-v26.15.0-linux-x64.tar.gz'
+sha256 = 'a531f5c08156828506cb0db029ef0ed4c4411482a2961763bcb1408ff2dbc0c0'
+verified = 'checksum-file'
+
+[[package]]
+name = 'vtsls'
+ref = './.oku/vtsls.toml'
+manifest_sha256 = '707d5db2e9e768b5f2175d4d2205df6babc505ae32ad6f9ebb891548af31cc83'
+version = '0.3.0'
+
+[package.platform]
+[package.platform.darwin-arm64]
+strategy = 'build'
+vendor_sha256 = '5560070a0f07b25da254e458a2f0184a6190f09d5392e71dda4e2d2004c8f08b'
+
+[package.platform.linux-amd64-glibc]
+strategy = 'build'
+vendor_sha256 = '5560070a0f07b25da254e458a2f0184a6190f09d5392e71dda4e2d2004c8f08b'
+
+[[package.dep]]
+name = 'node'
+ref = './.oku/node.toml'
+manifest_sha256 = 'a3ab4c1a426f5a9fe9297f5bcb69670c0016c0f8f4e55fcec8640bc1387b9b50'
+version = '26.15.0'
+tag = 'v26.15.0'
+
+[package.dep.platform]
+[package.dep.platform.darwin-arm64]
+strategy = 'artifact'
+url = 'https://nodejs.org/dist/v26.15.0/node-v26.15.0-darwin-arm64.tar.gz'
+sha256 = '6de622de10ad1bd66a25d6d5d9cef09aafc9b9985a79e83dfa0d52f0c93be406'
+verified = 'checksum-file'
+
+[package.dep.platform.linux-amd64-glibc]
+strategy = 'artifact'
+url = 'https://nodejs.org/dist/v26.15.0/node-v26.15.0-linux-x64.tar.gz'
+sha256 = 'a531f5c08156828506cb0db029ef0ed4c4411482a2961763bcb1408ff2dbc0c0'
+verified = 'checksum-file'
+
+[[package.dep]]
+name = 'node'
+ref = './.oku/node.toml'
+manifest_sha256 = 'a3ab4c1a426f5a9fe9297f5bcb69670c0016c0f8f4e55fcec8640bc1387b9b50'
+version = '26.15.0'
+tag = 'v26.15.0'
+
+[package.dep.platform]
+[package.dep.platform.darwin-arm64]
+strategy = 'artifact'
+url = 'https://nodejs.org/dist/v26.15.0/node-v26.15.0-darwin-arm64.tar.gz'
+sha256 = '6de622de10ad1bd66a25d6d5d9cef09aafc9b9985a79e83dfa0d52f0c93be406'
+verified = 'checksum-file'
+
+[package.dep.platform.linux-amd64-glibc]
+strategy = 'artifact'
+url = 'https://nodejs.org/dist/v26.15.0/node-v26.15.0-linux-x64.tar.gz'
+sha256 = 'a531f5c08156828506cb0db029ef0ed4c4411482a2961763bcb1408ff2dbc0c0'
+verified = 'checksum-file'

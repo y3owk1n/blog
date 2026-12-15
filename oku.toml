@@ -1,0 +1,11 @@
+[lock]
+platforms = ["darwin-arm64", "linux-amd64-glibc"]
+
+[runtimes]
+node = { ref = "./.oku/node.toml", version = "26" }
+
+[packages]
+node = { ref = "./.oku/node.toml", version = "26" }
+pnpm = { ref = "npm:pnpm", version = "12.29.0" }
+vtsls = { ref = "./.oku/vtsls.toml", version = "0.3.0" }
+tailwindcss-language-server = { ref = "./.oku/tailwindcss-language-server.toml", version = "0.16.0" }
