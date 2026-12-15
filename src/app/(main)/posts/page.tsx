@@ -2,10 +2,8 @@ import { siteConfig } from "@/lib/config";
 import { cn } from "@/utils/cn";
 import { generateCustomMetadata } from "@/utils/generate-custom-metadata";
 import { ChevronLeftIcon } from "@heroicons/react/20/solid";
-import { createReader } from "@keystatic/core/reader";
-import dayjs from "dayjs";
+import { getPosts } from "@/lib/content";
 import Link from "next/link";
-import config from "../../../../keystatic.config";
 
 // export const runtime = "edge";
 
@@ -24,14 +22,8 @@ export const metadata = generateCustomMetadata({
 	slug,
 });
 
-const reader = createReader(process.cwd(), config);
-
 async function Page(): Promise<JSX.Element> {
-	const postsData = await reader.collections.posts.all();
-
-	const sortedPostsData = postsData.sort((a, b) =>
-		dayjs(b.entry.date).diff(dayjs(a.entry.date)),
-	);
+	const sortedPostsData = await getPosts();
 	return (
 		<section id="posts" className="space-y-4">
 			<Link
@@ -63,10 +55,10 @@ async function Page(): Promise<JSX.Element> {
 							<div className="z-10 space-y-4">
 								<div className="space-y-2">
 									<p className="font-medium leading-snug text-foreground">
-										{post.entry.title}
+										{post.title}
 									</p>
 									<p className="text-justify">
-										{post.entry.description}
+										{post.description}
 									</p>
 								</div>
 							</div>

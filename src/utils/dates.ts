@@ -1,18 +1,9 @@
 import dayjs from "dayjs";
 
-export function formatDateToShortOrPresent(dateString: string | null): string {
-	if (!dateString) return "PRESENT";
-	const parsedDate = dayjs(dateString);
-
-	const formattedDate = parsedDate.format("MMM YYYY");
-	return formattedDate;
+function formatMonth(date: Date | undefined): string {
+	return date ? dayjs(date).format("MMM YYYY") : "PRESENT";
 }
 
-export function formatDateRange(
-	startDate: string | null,
-	endDate: string | null,
-): string {
-	return `${formatDateToShortOrPresent(
-		startDate,
-	)} - ${formatDateToShortOrPresent(endDate)}`;
+export function formatDateRange(start: Date, end: Date | undefined): string {
+	return `${formatMonth(start)} - ${formatMonth(end)}`;
 }

@@ -1,14 +1,7 @@
-import { createReader } from "@keystatic/core/reader";
-import config from "../../../keystatic.config";
-import DocumentRendererWrapper from "../document-renderer-wrapper";
-
-const reader = createReader(process.cwd(), config);
+import Markdown from "@/components/markdown";
+import { getAbout } from "@/lib/content";
 
 async function About(): Promise<JSX.Element> {
-	const aboutData = await reader.singletons.about.read({
-		resolveLinkedFiles: true,
-	});
-
 	return (
 		<section className="space-y-4">
 			<h2
@@ -17,10 +10,7 @@ async function About(): Promise<JSX.Element> {
 			>
 				About
 			</h2>
-
-			{aboutData?.description ? (
-				<DocumentRendererWrapper content={aboutData.description} />
-			) : null}
+			<Markdown source={await getAbout()} />
 		</section>
 	);
 }

@@ -1,0 +1,98 @@
+import { readFile, readdir } from "node:fs/promises";
+import { join } from "node:path";
+import { cache } from "react";
+import YAML from "yaml";
+import { z } from "zod";
+
+const root = join(process.cwd(), "content");
+
+const date = z.coerce.date();
+
+const postSchema = z.object({
+	title: z.string(),
+	description: z.string(),
+	date,
+	cover: z.string().optional(),
+});
+
+const projectSchema = z.object({
+	name: z.string(),
+	url: z.string().url(),
+	repo: z.string().url().optional(),
+	image: z.string().optional(),
+});
+
+const experienceSchema = z.object({
+	role: z.string(),
+	company: z.string(),
+	url: z.string().url(),
+	start: date,
+	end: date.optional(),
+	tags: z.array(z.string()).default([]),
+});
+
+export type Post = z.infer<typeof postSchema> & { slug: string; body: string };
+export type Project = z.infer<typeof projectSchema> & {
+	slug: string;
+	body: string;
+};
+export type Experience = z.infer<typeof experienceSchema> & {
+	slug: string;
+	body: string;
+};
+
+/** Split a markdown file into its frontmatter and body. */
+function parse(source: string): { data: unknown; body: string } {
+	const match = /^---\n([\s\S]*?)\n---\n?/.exec(source);
+	if (!match) return { data: {}, body: source };
+	return {
+		data: YAML.parse(match[1] ?? ""),
+		body: source.slice(match[0].length).trim(),
+	};
+}
+
+async function collection<T extends z.ZodTypeAny>(
+	dir: string,
+	schema: T,
+): Promise<(z.infer<T> & { slug: string; body: string })[]> {
+	const files = (await readdir(join(root, dir))).filter((f) =>
+		f.endsWith(".md"),
+	);
+	return Promise.all(
+		files.map(async (file) => {
+			const path = join(root, dir, file);
+			const { data, body } = parse(await readFile(path, "utf8"));
+			const result = schema.safeParse(data);
+			if (!result.success) {
+				throw new Error(`Invalid frontmatter in ${path}: ${result.error}`);
+			}
+			return { ...result.data, slug: file.replace(/\.md$/, ""), body };
+		}),
+	);
+}
+
+/** Posts, newest first. */
+export const getPosts = cache(async (): Promise<Post[]> => {
+	const posts = await collection("posts", postSchema);
+	return posts.sort((a, b) => b.date.getTime() - a.date.getTime());
+});
+
+export const getPost = cache(
+	async (slug: string): Promise<Post | undefined> =>
+		(await getPosts()).find((post) => post.slug === slug),
+);
+
+export const getProjects = cache(
+	(): Promise<Project[]> => collection("projects", projectSchema),
+);
+
+/** Experiences, latest start first. */
+export const getExperiences = cache(async (): Promise<Experience[]> => {
+	const items = await collection("experiences", experienceSchema);
+	return items.sort((a, b) => b.start.getTime() - a.start.getTime());
+});
+
+export const getAbout = cache(
+	async (): Promise<string> =>
+		parse(await readFile(join(root, "about.md"), "utf8")).body,
+);

@@ -2,19 +2,11 @@ import { Badge } from "@/components/ui/badge";
 import { LinkTag } from "@/components/ui/typography/link-tag";
 import { siteConfig } from "@/lib/config";
 import { formatDateRange } from "@/utils/dates";
-import { createReader } from "@keystatic/core/reader";
-import dayjs from "dayjs";
+import { getExperiences } from "@/lib/content";
 import { TbExternalLink } from "react-icons/tb";
-import config from "../../../keystatic.config";
-
-const reader = createReader(process.cwd(), config);
 
 async function Experiences(): Promise<JSX.Element> {
-	const experiencesData = await reader.collections.experiences.all();
-
-	const sortedExperiencesDataByDate = experiencesData.sort((a, b) =>
-		dayjs(b.entry.startDate).diff(dayjs(a.entry.startDate)),
-	);
+	const sortedExperiencesDataByDate = await getExperiences();
 
 	return (
 		<section className="space-y-4">
@@ -33,33 +25,31 @@ async function Experiences(): Promise<JSX.Element> {
 						<a
 							target="_blank"
 							rel="noreferrer noopener"
-							href={experience.entry.link ?? undefined}
+							href={experience.url}
 							className="group/list relative grid rounded sm:grid-cols-12 md:gap-4"
 						>
 							<span className="absolute -inset-x-4 -inset-y-2.5 hidden rounded-md transition-all md:-inset-x-6 md:-inset-y-4 lg:block lg:group-hover/list:bg-foreground/5 lg:group-hover/list:backdrop-blur-md" />
 							<header
 								className="z-10 mb-2 mt-1 text-xs font-semibold uppercase tracking-wide text-muted-foreground sm:col-span-4"
 								aria-label={formatDateRange(
-									experience.entry.startDate,
-									experience.entry.endDate.value,
+									experience.start, experience.end
 								)}
 							>
 								{formatDateRange(
-									experience.entry.startDate,
-									experience.entry.endDate.value,
+									experience.start, experience.end
 								)}
 							</header>
 							<div className="z-10 space-y-4 sm:col-span-8">
 								<div className="space-y-2">
 									<p className="font-medium leading-snug text-foreground">
-										{experience.entry.title}
+										{experience.role} · {experience.company}
 									</p>
 									<p className="text-justify">
-										{experience.entry.description}
+										{experience.body}
 									</p>
 								</div>
 								<div className="flex flex-wrap gap-2">
-									{experience.entry.tags.map((tag) => (
+									{experience.tags.map((tag) => (
 										<Badge key={tag} variant="secondary">
 											{tag}
 										</Badge>

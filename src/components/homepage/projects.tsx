@@ -1,11 +1,8 @@
 import CoverImage from "@/components/cover-image";
-import { createReader } from "@keystatic/core/reader";
-import config from "../../../keystatic.config";
-
-const reader = createReader(process.cwd(), config);
+import { getProjects } from "@/lib/content";
 
 async function Projects(): Promise<JSX.Element> {
-	const projectsData = await reader.collections.projects.all();
+	const projectsData = await getProjects();
 
 	return (
 		<section className="space-y-4">
@@ -24,28 +21,28 @@ async function Projects(): Promise<JSX.Element> {
 						<a
 							target="_blank"
 							rel="noreferrer noopener"
-							href={project.entry.link ?? undefined}
+							href={project.url}
 							className="group/list relative grid rounded sm:grid-cols-12 md:gap-4"
 						>
 							<span className="absolute -inset-x-4 -inset-y-2.5 hidden rounded-md transition-all md:-inset-x-6 md:-inset-y-4 lg:block lg:group-hover/list:bg-foreground/5 lg:group-hover/list:backdrop-blur-md" />
 							<header
 								className="z-10 mb-2 mt-1 text-xs font-semibold uppercase tracking-wide text-muted-foreground sm:col-span-4"
-								aria-label={project.entry.name}
+								aria-label={project.name}
 							>
-								{project.entry.image ? (
+								{project.image ? (
 									<CoverImage
-										title={project.entry.name}
-										src={project.entry.image}
+										title={project.name}
+										src={project.image}
 									/>
 								) : null}
 							</header>
 							<div className="z-10 space-y-4 sm:col-span-8">
 								<div className="space-y-2">
 									<p className="font-medium leading-snug text-foreground">
-										{project.entry.name}
+										{project.name}
 									</p>
 									<p className="text-justify">
-										{project.entry.description}
+										{project.body}
 									</p>
 								</div>
 							</div>

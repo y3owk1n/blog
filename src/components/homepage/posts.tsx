@@ -1,16 +1,8 @@
-import { createReader } from "@keystatic/core/reader";
-import dayjs from "dayjs";
+import { getPosts } from "@/lib/content";
 import Link from "next/link";
-import config from "../../../keystatic.config";
-
-const reader = createReader(process.cwd(), config);
 
 async function Posts(): Promise<JSX.Element> {
-	const postsData = await reader.collections.posts.all();
-
-	const sortedPostsData = postsData.sort((a, b) =>
-		dayjs(b.entry.date).diff(dayjs(a.entry.date)),
-	);
+	const sortedPostsData = await getPosts();
 
 	const firstThreePosts = sortedPostsData.slice(0, 3);
 
@@ -36,10 +28,10 @@ async function Posts(): Promise<JSX.Element> {
 							<div className="z-10 space-y-4">
 								<div className="space-y-2">
 									<p className="font-medium leading-snug text-foreground">
-										{post.entry.title}
+										{post.title}
 									</p>
 									<p className="text-justify">
-										{post.entry.description}
+										{post.description}
 									</p>
 								</div>
 							</div>

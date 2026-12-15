@@ -6,8 +6,8 @@ Kyle Wong's personal site and blog, served at https://www.kylewong.my. One
 Next.js app (App Router) with a home page (about, experiences, projects,
 posts), a post index and a page per post.
 
-Content lives in the repo. Keystatic edits it today (`keystatic.config.ts`,
-`/keystatic`), and the site reads it with the Keystatic reader.
+Content is plain markdown in `content/`, read at build time by
+`src/lib/content.ts`. There is no CMS. Every page is static.
 
 This file is the source of truth. `CLAUDE.md` is a symlink to it, so edit
 `AGENTS.md`. `README.md` is out of date.
@@ -15,13 +15,19 @@ This file is the source of truth. `CLAUDE.md` is a symlink to it, so edit
 ## Layout
 
 ```text
-src/app/(main)/        site routes: home, /posts, /posts/[slug]
-src/app/(keystatic)/   Keystatic admin UI
-src/app/api/           Keystatic API and the OG image route
-src/components/        site components, shadcn ones in ui/
-src/contents/          content: about, experiences, projects, posts
-public/keystatic/      images for posts and projects
+content/about.md          about text
+content/posts/*.md        posts, the file name is the URL slug
+content/projects/*.md     projects, the body is the description
+content/experiences/*.md  jobs, the body is the description
+src/lib/content.ts        loads and validates content (zod)
+src/lib/markdown.ts       markdown to HTML (GFM, shiki)
+src/app/(main)/           site routes: home, /posts, /posts/[slug]
+src/app/api/og-image/     OG image route
+public/images/            images for posts and projects
 ```
+
+Frontmatter is validated by the schemas in `src/lib/content.ts`. A bad
+field fails the build. Renaming a post file changes its URL.
 
 ## Commands
 

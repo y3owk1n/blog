@@ -1,20 +1,15 @@
 import { siteConfig } from "@/lib/config";
 import { generateCustomMetadata } from "@/utils/generate-custom-metadata";
-import { createReader } from "@keystatic/core/reader";
+import { getPost } from "@/lib/content";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import config from "../../../../../keystatic.config";
-
-const reader = createReader(process.cwd(), config);
 
 export async function generateMetadata({
 	params,
 }: {
 	params: { slug: string };
 }): Promise<Metadata> {
-	const post = await reader.collections.posts.read(params.slug, {
-		resolveLinkedFiles: true,
-	});
+	const post = await getPost(params.slug);
 	//
 	if (!post) return notFound();
 

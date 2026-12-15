@@ -31,9 +31,6 @@ jobs:
             - shell: bash
               run: pnpm install
 
-            - name: Copy test envs
-              run: cat .env.example > .env
-
             - name: Run Lint
               run: pnpm lint
 
