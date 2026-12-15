@@ -98,7 +98,7 @@ function Portrait() {
 		<div className="pointer-events-none mb-6 h-28 md:absolute md:inset-y-0 md:right-0 md:mb-0 md:h-auto">
 			<Image
 				alt="Kyle Wong"
-				className={`${img} dark:hidden`}
+				className={`${img} dark:hidden print:!block`}
 				height={568}
 				priority
 				src="/images/portrait-light.svg"
@@ -106,7 +106,7 @@ function Portrait() {
 			/>
 			<Image
 				alt="Kyle Wong"
-				className={`${img} hidden dark:block`}
+				className={`${img} hidden dark:block print:!hidden`}
 				height={568}
 				priority
 				src="/images/portrait-dark.svg"
@@ -172,6 +172,18 @@ export default async function Home() {
 				<p className="mt-2 font-mono text-[clamp(1.2rem,3vw,1.5rem)] leading-tight">
 					<Typed play="load" text={about.code} />
 				</p>
+				{/* The links, spelled out, for the printed CV. */}
+				<p className="mt-4 hidden max-w-[60%] flex-wrap gap-x-6 text-mute print:flex">
+					{[site.url, site.links.github, site.links.linkedin].map(
+						(u) => (
+							<span key={u}>
+								{u
+									.replace(/^https:\/\/(www\.)?/, "")
+									.replace(/\/$/, "")}
+							</span>
+						)
+					)}
+				</p>
 			</header>
 
 			<Markdown className="mt-12" source={about.body} />
@@ -210,7 +222,7 @@ export default async function Home() {
 				<OpenSource projects={projects.filter((p) => p.repo)} />
 			</Section>
 
-			<Section title="Writing">
+			<Section className="print:hidden" title="Writing">
 				<ol className="space-y-3">
 					{posts.slice(0, 4).map((post) => (
 						<DatedRow date={formatMonth(post.date)} key={post.slug}>

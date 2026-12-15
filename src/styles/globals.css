@@ -462,3 +462,63 @@
 		opacity: 0;
 	}
 }
+
+/*
+ * Print. The home page prints as a CV: light colours, final states, no
+ * footer or writing list, and the links spelled out under the name.
+ */
+@media print {
+	@page {
+		margin: 14mm 16mm;
+	}
+
+	:root,
+	:root[data-theme="dark"] {
+		--paper: #fff;
+		--ink: #1b2220;
+		--mute: #4a5551;
+		--rule: #d5dbd8;
+		--mark: #f3d54e;
+		--mark-ink: #1b2220;
+		color-scheme: light;
+	}
+
+	html {
+		font-size: 9.5pt;
+		print-color-adjust: exact;
+		-webkit-print-color-adjust: exact;
+	}
+
+	*,
+	::before,
+	::after {
+		/* biome-ignore lint/complexity/noImportantStyles: beats every animation rule */
+		animation: none !important;
+		/* biome-ignore lint/complexity/noImportantStyles: same */
+		transition: none !important;
+	}
+
+	[data-theme="dark"] .shiki,
+	[data-theme="dark"] .shiki span {
+		color: var(--shiki-light);
+	}
+
+	main section {
+		margin-top: 2.25rem;
+	}
+
+	main section > h2 {
+		margin-bottom: 1rem;
+		break-after: avoid;
+	}
+
+	li,
+	pre {
+		break-inside: avoid;
+	}
+
+	.link,
+	.prose a {
+		text-decoration: none;
+	}
+}

@@ -10,15 +10,17 @@ const voices = {
 export function Section({
 	title,
 	voice = "marketing",
+	className = "",
 	children,
 }: {
 	title: string;
 	voice?: keyof typeof voices;
+	className?: string;
 	children: React.ReactNode;
 }) {
 	const id = title.toLowerCase().replaceAll(" ", "-");
 	return (
-		<section aria-labelledby={id} className="mt-28">
+		<section aria-labelledby={id} className={`mt-28 ${className}`}>
 			<h2 className={`mb-8 ${voices[voice]}`} id={id}>
 				{voice === "code" ? (
 					<Typed play="scroll" text={title} />
