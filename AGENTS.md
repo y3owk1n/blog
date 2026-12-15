@@ -59,6 +59,9 @@ visitor picks one with the footer toggle. `src/lib/theme.ts` sets
 `data-theme` on `<html>` before paint, and the `dark:` variant and the
 dark tokens key off it.
 
+A post with `draft: true` shows in dev only, and stays out of the
+production build, the feed, the sitemap and `llms.txt`.
+
 Frontmatter is validated by the schemas in `src/lib/content.ts`. A bad
 field fails the build. Renaming a post file changes its URL.
 

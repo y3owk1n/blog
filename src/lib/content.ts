@@ -13,6 +13,8 @@ const postSchema = z.object({
 	description: z.string(),
 	date,
 	cover: z.string().optional(),
+	// Shown in dev only, left out of the production build.
+	draft: z.boolean().optional(),
 });
 
 const projectSchema = z.object({
@@ -76,10 +78,12 @@ async function collection<T extends z.ZodType<object>>(
 	);
 }
 
-/** Posts, newest first. */
+/** Posts, newest first. Drafts only in dev. */
 export const getPosts = cache(async (): Promise<Post[]> => {
 	const posts = await collection("posts", postSchema);
-	return posts.sort((a, b) => b.date.getTime() - a.date.getTime());
+	return posts
+		.filter((p) => !p.draft || process.env.NODE_ENV === "development")
+		.sort((a, b) => b.date.getTime() - a.date.getTime());
 });
 
 export const getPost = cache(
