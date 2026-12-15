@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Fragment } from "react";
 import { Markdown } from "@/components/markdown";
@@ -78,6 +79,31 @@ function ProjectList({ projects }: { projects: Project[] }) {
 	);
 }
 
+/** The photo as halftone dots, in ink for light mode and in light for dark. */
+function Portrait() {
+	const img = "h-full w-auto";
+	return (
+		<div className="pointer-events-none mb-6 h-28 sm:absolute sm:top-0 sm:right-0 sm:mb-0 sm:h-64">
+			<Image
+				alt="Kyle Wong"
+				className={`${img} dark:hidden`}
+				height={568}
+				priority
+				src="/images/portrait-light.svg"
+				width={352}
+			/>
+			<Image
+				alt=""
+				className={`${img} hidden dark:block`}
+				height={568}
+				priority
+				src="/images/portrait-dark.svg"
+				width={352}
+			/>
+		</div>
+	);
+}
+
 export default async function Home() {
 	const [about, experiences, projects, posts] = await Promise.all([
 		getAbout(),
@@ -88,7 +114,8 @@ export default async function Home() {
 
 	return (
 		<>
-			<header>
+			<header className="relative">
+				<Portrait />
 				<h1 className="display text-[clamp(3.75rem,15vw,8rem)]">
 					<Marker play="load" text={site.name} />
 				</h1>
