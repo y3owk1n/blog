@@ -158,6 +158,36 @@
 		margin-top: 0.5em;
 	}
 
+	& :is(h2, h3)[id] {
+		scroll-margin-top: 2rem;
+	}
+
+	/* A # after each post heading, shown on hover. Clicking copies the link. */
+	& .anchor {
+		margin-left: 0.4em;
+		font-family: var(--font-mono);
+		font-weight: 400;
+		color: var(--mute);
+		text-decoration: none;
+		opacity: 0;
+		transition: opacity 150ms ease;
+	}
+
+	@media (hover: hover) and (pointer: fine) {
+		& :is(h2, h3):hover .anchor {
+			opacity: 1;
+		}
+	}
+
+	& .anchor[data-copied] {
+		opacity: 1;
+	}
+
+	& .anchor[data-copied]::after {
+		content: " copied";
+		font-size: 0.75em;
+	}
+
 	& a {
 		@apply link;
 	}

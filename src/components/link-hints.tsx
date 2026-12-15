@@ -31,7 +31,9 @@ function isTyping(target: EventTarget | null): boolean {
 function visibleTargets(): HTMLElement[] {
 	const { innerWidth, innerHeight } = window;
 	return [
-		...document.querySelectorAll<HTMLElement>("a[href], button"),
+		...document.querySelectorAll<HTMLElement>(
+			"a[href]:not([aria-hidden='true']), button"
+		),
 	].filter((el) => {
 		const r = el.getBoundingClientRect();
 		return (

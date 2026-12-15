@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { HeadingLinks } from "@/components/heading-links";
 import { JsonLd } from "@/components/json-ld";
 import { Markdown } from "@/components/markdown";
 import { getPost, getPosts } from "@/lib/content";
@@ -100,7 +101,8 @@ export default async function Post({ params }: PageProps<"/posts/[slug]">) {
 					</time>
 				</p>
 			</header>
-			<Markdown source={post.body} />
+			<Markdown anchors source={post.body} />
+			<HeadingLinks />
 			<p className="mt-16 text-[0.94rem]">
 				<Link className="link" href="/posts">
 					All posts
