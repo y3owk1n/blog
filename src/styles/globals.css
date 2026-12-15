@@ -8,6 +8,7 @@
 	--mark: #f3d54e;
 	--mark-ink: #1b2220;
 	--ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+	--ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
 	color-scheme: light;
 }
 
@@ -508,6 +509,28 @@
 	}
 }
 
+/* A post title moves between the list and the post (TitleMorph). */
+::view-transition-group(.morph) {
+	animation-duration: 400ms;
+	animation-timing-function: var(--ease-in-out);
+}
+
+/* The two titles break lines differently, so they swap early in the move. */
+::view-transition-old(.morph),
+::view-transition-new(.morph) {
+	animation-duration: 150ms;
+}
+
+::view-transition-image-pair(.morph) {
+	animation-name: via-blur;
+}
+
+@keyframes via-blur {
+	30% {
+		filter: blur(2px);
+	}
+}
+
 @media (prefers-reduced-motion: reduce) {
 	.marker-load::before,
 	.marker-load::after,
@@ -522,6 +545,13 @@
 
 	.rise {
 		animation-name: fade;
+	}
+
+	::view-transition-group(*),
+	::view-transition-image-pair(*),
+	::view-transition-old(*),
+	::view-transition-new(*) {
+		animation: none;
 	}
 }
 

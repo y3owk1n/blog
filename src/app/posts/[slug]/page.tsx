@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { HeadingLinks } from "@/components/heading-links";
 import { JsonLd } from "@/components/json-ld";
 import { Markdown } from "@/components/markdown";
+import { TitleMorph } from "@/components/title-morph";
 import { getPost, getPosts } from "@/lib/content";
 import { formatDay } from "@/lib/format";
 import { ogImage, pageMetadata, personId, site } from "@/lib/site";
@@ -92,9 +93,11 @@ export default async function Post({ params }: PageProps<"/posts/[slug]">) {
 				{site.name}
 			</Link>
 			<header className="mt-10 mb-10 max-w-[36rem]">
-				<h1 className="display text-balance text-[clamp(2.5rem,7vw,3.75rem)]">
-					<span className="read-mark">{post.title}</span>
-				</h1>
+				<TitleMorph slug={slug}>
+					<h1 className="display text-balance text-[clamp(2.5rem,7vw,3.75rem)]">
+						<span className="read-mark">{post.title}</span>
+					</h1>
+				</TitleMorph>
 				<p className="mt-5 text-mute text-sm">
 					<time dateTime={post.date.toISOString()}>
 						{formatDay(post.date)}

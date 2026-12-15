@@ -7,6 +7,7 @@ import { Markdown } from "@/components/markdown";
 import { Marker } from "@/components/marker";
 import { Portrait } from "@/components/portrait";
 import { DatedRow, Section } from "@/components/section";
+import { TitleMorph } from "@/components/title-morph";
 import { Typed } from "@/components/typed";
 import {
 	getAbout,
@@ -222,9 +223,16 @@ export default async function Home() {
 				<ol className="space-y-3">
 					{posts.slice(0, 4).map((post) => (
 						<DatedRow date={formatMonth(post.date)} key={post.slug}>
-							<Link className="link" href={`/posts/${post.slug}`}>
-								{post.title}
-							</Link>
+							<TitleMorph slug={post.slug}>
+								<span className="block w-fit">
+									<Link
+										className="link"
+										href={`/posts/${post.slug}`}
+									>
+										{post.title}
+									</Link>
+								</span>
+							</TitleMorph>
 						</DatedRow>
 					))}
 				</ol>
