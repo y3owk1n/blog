@@ -53,10 +53,10 @@ function parse(source: string): { data: unknown; body: string } {
 
 async function collection<T extends z.ZodType<object>>(
 	dir: string,
-	schema: T,
+	schema: T
 ): Promise<(z.infer<T> & { slug: string; body: string })[]> {
 	const files = (await readdir(join(root, dir))).filter((f) =>
-		f.endsWith(".md"),
+		f.endsWith(".md")
 	);
 	return Promise.all(
 		files.map(async (file) => {
@@ -65,11 +65,11 @@ async function collection<T extends z.ZodType<object>>(
 			const result = schema.safeParse(data);
 			if (!result.success) {
 				throw new Error(
-					`Invalid frontmatter in ${path}: ${result.error}`,
+					`Invalid frontmatter in ${path}: ${result.error}`
 				);
 			}
 			return { ...result.data, slug: file.replace(/\.md$/, ""), body };
-		}),
+		})
 	);
 }
 
@@ -81,11 +81,11 @@ export const getPosts = cache(async (): Promise<Post[]> => {
 
 export const getPost = cache(
 	async (slug: string): Promise<Post | undefined> =>
-		(await getPosts()).find((post) => post.slug === slug),
+		(await getPosts()).find((post) => post.slug === slug)
 );
 
 export const getProjects = cache(
-	(): Promise<Project[]> => collection("projects", projectSchema),
+	(): Promise<Project[]> => collection("projects", projectSchema)
 );
 
 /** Experiences, latest start first. */
@@ -105,5 +105,5 @@ export const getAbout = cache(
 			throw new Error(`Invalid frontmatter in ${path}: ${result.error}`);
 		}
 		return { ...result.data, body };
-	},
+	}
 );

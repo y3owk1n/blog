@@ -73,7 +73,7 @@ export function LinkHints() {
 							x: r.left,
 							y: r.top,
 						};
-					}),
+					})
 				);
 				return;
 			}

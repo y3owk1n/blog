@@ -3,7 +3,7 @@ import { site } from "@/lib/site";
 
 export async function GET(
 	_request: Request,
-	{ params }: RouteContext<"/api/og-image/[text]">,
+	{ params }: RouteContext<"/api/og-image/[text]">
 ): Promise<ImageResponse> {
 	const { text } = await params;
 
@@ -44,6 +44,6 @@ export async function GET(
 				}}
 			/>
 		</div>,
-		{ width: 1200, height: 630 },
+		{ width: 1200, height: 630 }
 	);
 }
