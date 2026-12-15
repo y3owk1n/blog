@@ -12,7 +12,7 @@ const links = [
 export function SiteFooter() {
 	return (
 		<footer className="mt-24 flex flex-wrap items-baseline justify-between gap-x-8 gap-y-3 border-t border-rule pt-6 text-sm text-mute">
-			<ul className="flex gap-5">
+			<ul className="flex flex-wrap gap-x-5 gap-y-2">
 				{links.map((l) => (
 					<li key={l.href}>
 						<a
