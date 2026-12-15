@@ -12,4 +12,4 @@ I lead the marketing team and set what we measure. We're always experimenting ag
 
 When I'm not working, I'm usually indulging in my creative pursuits. I'm really passionate about music, singing, web and system programming.
 
-Recent side project that I am working on is a cross platform system-wide keyboard navigation tool - [Neru](https://github.com/y3owk1n/neru), and it's open source and getting it's popularity and momentum.
+After hours I build open source tools, mostly for people who live on the keyboard. The best known is [Neru](https://github.com/y3owk1n/neru), which lets you click anything on macOS, Linux and Windows without touching the mouse. Lately I've been working on [oku](https://github.com/y3owk1n/oku), which sets up a whole machine from one file, and [fude](https://github.com/y3owk1n/fude), a modal text editor with everything built in.
