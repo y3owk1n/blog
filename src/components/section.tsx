@@ -7,8 +7,11 @@ export function Section({
 }) {
 	const id = title.toLowerCase().replaceAll(" ", "-");
 	return (
-		<section aria-labelledby={id} className="mt-20">
-			<h2 className="mb-6 font-semibold" id={id}>
+		<section aria-labelledby={id} className="mt-28">
+			<h2
+				className="mb-8 font-bold font-mono text-[clamp(2rem,6vw,3.25rem)] leading-none tracking-[-0.045em]"
+				id={id}
+			>
 				{title}
 			</h2>
 			{children}

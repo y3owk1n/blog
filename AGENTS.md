@@ -34,7 +34,8 @@ Projects with a `repo` list under Open source, the rest under Client work.
 The design is quiet except for a keyboard layer, drawn in JetBrains Mono
 and the highlighter yellow (`--mark`):
 
-- each page title ends in a blinking block cursor (`.cursor`)
+- page titles and section headings are set large in mono, and each page
+  title ends in a blinking block cursor (`.cursor`)
 - links highlight like a visual selection on hover and focus (`link`)
 - press `f` and every visible link gets a home-row label, as in Neru
   (`src/components/link-hints.tsx`)
