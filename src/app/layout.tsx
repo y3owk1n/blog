@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Instrument_Sans, JetBrains_Mono } from "next/font/google";
 import Script from "next/script";
+import { ConsoleNote } from "@/components/console-note";
 import { LinkHints } from "@/components/link-hints";
 import { SiteFooter } from "@/components/site-footer";
 import { ogImage, site } from "@/lib/site";
@@ -76,6 +77,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
 					<SiteFooter />
 				</div>
 				<LinkHints />
+				<ConsoleNote />
 				{process.env.NODE_ENV === "production" && (
 					<Script
 						data-website-id="420ddc93-aa75-44aa-89a8-096469720716"
