@@ -71,7 +71,6 @@ and a block cursor on the code line (`.cursor`).
   once per visit (`Hello`)
 - a post title moves from the list into the post heading (`TitleMorph`,
   a React `ViewTransition`)
-- post code blocks have a copy button (`.copy`, `CopyButtons`)
 - the feed has a CSS stylesheet (`public/feed.css`) so it reads as a page
   in a browser. Browsers dropped XSLT, so keep it CSS. It is served as
   `application/xml` because Firefox downloads `application/rss+xml`
