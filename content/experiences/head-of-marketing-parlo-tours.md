@@ -4,11 +4,11 @@ company: Parlo Tours
 url: https://parlotours.com.my
 start: 2026-10-01
 tags:
-  - Brand & Positioning
+  - Marketing Transformation
   - Digital Marketing & Strategy
-  - Google & Facebook Ads
-  - Social Media
+  - Brand & Positioning
+  - Partnerships
   - Team Management
 ---
 
-Lead marketing for guided group tours departing from Kuala Lumpur, from brand and campaigns to digital ads and social media. Build the website and marketing tools in-house where it helps.
+Lead marketing across group and private tours, corporate travel and partnerships. Moving the company from traditional travel agency marketing to a modern approach.
