@@ -93,7 +93,7 @@ export default async function Post({ params }: PageProps<"/posts/[slug]">) {
 			</Link>
 			<header className="mt-10 mb-10 max-w-[36rem]">
 				<h1 className="display text-balance text-[clamp(2.5rem,7vw,3.75rem)]">
-					{post.title}
+					<span className="read-mark">{post.title}</span>
 				</h1>
 				<p className="mt-5 text-mute text-sm">
 					<time dateTime={post.date.toISOString()}>

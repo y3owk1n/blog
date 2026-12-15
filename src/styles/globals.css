@@ -415,6 +415,31 @@
 	}
 }
 
+/*
+ * A post title's highlighter underline fills as the reader scrolls, line
+ * by line, so it doubles as reading progress. Without scroll timelines it
+ * stays full.
+ */
+.read-mark {
+	padding-bottom: 0.04em;
+	background:
+		linear-gradient(var(--mark), var(--mark)) left bottom / 100% 0.12em
+		no-repeat;
+}
+
+@keyframes read {
+	from {
+		background-size: 0% 0.12em;
+	}
+}
+
+@supports (animation-timeline: scroll()) {
+	.read-mark {
+		animation: read linear both;
+		animation-timeline: scroll(root);
+	}
+}
+
 @media (prefers-reduced-motion: reduce) {
 	.marker-load::before,
 	.marker-load::after,
