@@ -30,8 +30,9 @@ export const metadata: Metadata = {
 	title: { default: site.title, template: `%s - ${site.name}` },
 	description: site.description,
 	authors: [{ name: site.name, url: site.url }],
+	// Shared defaults only. Pages set their own canonical and Open Graph
+	// with pageMetadata, so pages without one (the 404) claim no URL.
 	alternates: {
-		canonical: "/",
 		types: {
 			"application/rss+xml": [
 				{ url: "/feed.xml", title: `Writing by ${site.name}` },
@@ -39,22 +40,12 @@ export const metadata: Metadata = {
 		},
 	},
 	openGraph: {
-		type: "profile",
-		firstName: "Kyle",
-		lastName: "Wong",
+		type: "website",
 		locale: site.locale,
 		siteName: site.name,
-		title: site.title,
-		description: site.description,
-		url: "/",
 		images: [ogImage(site.title)],
 	},
-	twitter: {
-		card: "summary_large_image",
-		title: site.title,
-		description: site.description,
-		images: [ogImage(site.title)],
-	},
+	twitter: { card: "summary_large_image" },
 	manifest: "/site.webmanifest",
 	formatDetection: { email: false, address: false, telephone: false },
 };

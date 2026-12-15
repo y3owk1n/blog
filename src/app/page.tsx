@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { Fragment } from "react";
@@ -14,7 +15,7 @@ import {
 	type Project,
 } from "@/lib/content";
 import { formatMonth, formatYears } from "@/lib/format";
-import { personId, site } from "@/lib/site";
+import { pageMetadata, personId, site } from "@/lib/site";
 
 /** Tools as name, what it does, and one real command. Plugins share a row. */
 function OpenSource({ projects }: { projects: Project[] }) {
@@ -80,6 +81,16 @@ function ProjectList({ projects }: { projects: Project[] }) {
 	);
 }
 
+export const metadata: Metadata = {
+	...pageMetadata({
+		title: site.title,
+		description: site.description,
+		path: "/",
+		openGraph: { type: "profile", firstName: "Kyle", lastName: "Wong" },
+	}),
+	title: { absolute: site.title },
+};
+
 /** The photo as halftone dots, in ink for light mode and in light for dark. */
 function Portrait() {
 	const img = "h-full w-auto";
@@ -94,7 +105,7 @@ function Portrait() {
 				width={352}
 			/>
 			<Image
-				alt=""
+				alt="Kyle Wong"
 				className={`${img} hidden dark:block`}
 				height={568}
 				priority

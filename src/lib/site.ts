@@ -5,7 +5,7 @@ export const site = {
 	name: "Kyle Wong",
 	title: "Kyle Wong - Head of Marketing and Programmer",
 	description:
-		"Kyle Wong is Head of Marketing at Parlo Tours, a listed travel company in Malaysia. He sets marketing strategy by day and builds open source tools like Neru after hours.",
+		"Kyle Wong is Head of Marketing at Parlo Tours, a listed travel company in Malaysia, and builds open source tools like Neru after hours.",
 	locale: "en_US",
 	url:
 		process.env.NODE_ENV === "development"
