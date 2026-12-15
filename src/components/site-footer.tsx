@@ -1,3 +1,4 @@
+import { LocalTime } from "@/components/local-time";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { site } from "@/lib/site";
 
@@ -27,13 +28,16 @@ export function SiteFooter() {
 					<ThemeToggle />
 				</li>
 			</ul>
-			<p className="hidden [@media(hover:hover)]:block">
-				Press{" "}
-				<kbd className="rounded-[3px] bg-mark px-1 font-mono text-[0.75rem] font-semibold text-mark-ink">
-					f
-				</kbd>{" "}
-				to jump to any link.
-			</p>
+			<div className="flex flex-wrap gap-x-8 gap-y-3">
+				<LocalTime />
+				<p className="hidden [@media(hover:hover)]:block">
+					Press{" "}
+					<kbd className="rounded-[3px] bg-mark px-1 font-mono text-[0.75rem] font-semibold text-mark-ink">
+						f
+					</kbd>{" "}
+					to jump to any link.
+				</p>
+			</div>
 		</footer>
 	);
 }
