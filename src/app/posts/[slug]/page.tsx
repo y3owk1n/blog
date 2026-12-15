@@ -48,6 +48,7 @@ export default async function Post({ params }: PageProps<"/posts/[slug]">) {
 			<header className="mt-10 mb-10 max-w-[36rem]">
 				<h1 className="text-balance font-semibold text-[2.1rem] leading-tight tracking-[-0.02em]">
 					{post.title}
+					<span aria-hidden className="cursor" />
 				</h1>
 				<p className="mt-3 text-mute text-sm">
 					<time dateTime={post.date.toISOString()}>

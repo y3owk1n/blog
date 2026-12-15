@@ -63,11 +63,36 @@
 	text-decoration-color: color-mix(in oklab, currentColor 35%, transparent);
 	text-decoration-thickness: 1px;
 	text-underline-offset: 0.2em;
-	transition: text-decoration-color 120ms;
+	border-radius: 2px;
+	box-decoration-break: clone;
+	-webkit-box-decoration-break: clone;
 
-	&:hover {
-		text-decoration-color: currentColor;
+	/* Highlighted like a visual selection. */
+	&:hover,
+	&:focus-visible {
+		background: var(--mark);
+		color: var(--mark-ink);
+		box-shadow: 0 0 0 2px var(--mark);
+		text-decoration-color: transparent;
+		outline: none;
 	}
+}
+
+/* A block cursor, as in Neovim's normal mode. */
+@keyframes blink {
+	50% {
+		opacity: 0;
+	}
+}
+
+.cursor {
+	display: inline-block;
+	width: 0.55em;
+	height: 0.82em;
+	margin-left: 0.08em;
+	vertical-align: -0.04em;
+	background: var(--mark);
+	animation: blink 1.1s steps(1) infinite;
 }
 
 /* Posts and the about text, rendered from markdown. */
@@ -189,7 +214,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-	.hint {
+	.hint,
+	.cursor {
 		animation: none;
 	}
 }

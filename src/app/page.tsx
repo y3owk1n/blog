@@ -37,10 +37,11 @@ export default async function Home() {
 	return (
 		<>
 			<header>
-				<h1 className="font-semibold text-[2.1rem] leading-tight tracking-[-0.02em]">
+				<h1 className="font-bold font-mono text-[clamp(3rem,11vw,6.5rem)] leading-[0.95] tracking-[-0.05em]">
 					{site.name}
+					<span aria-hidden className="cursor" />
 				</h1>
-				<p className="mt-2 max-w-[32rem] text-balance text-[1.3rem] text-mute leading-snug tracking-[-0.01em]">
+				<p className="mt-6 max-w-[34rem] text-pretty text-[1.3rem] text-mute leading-snug tracking-[-0.01em]">
 					{about.headline}
 				</p>
 			</header>

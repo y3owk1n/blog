@@ -31,9 +31,15 @@ public/images/            images for posts and projects
 
 Projects with a `repo` list under Open source, the rest under Client work.
 
-The site has one signature detail: press `f` and every visible link gets a
-home-row label, as in Neru (`src/components/link-hints.tsx`). Keep the rest
-plain. Light and dark follow the system.
+The design is quiet except for a keyboard layer, drawn in JetBrains Mono
+and the highlighter yellow (`--mark`):
+
+- each page title ends in a blinking block cursor (`.cursor`)
+- links highlight like a visual selection on hover and focus (`link`)
+- press `f` and every visible link gets a home-row label, as in Neru
+  (`src/components/link-hints.tsx`)
+
+Keep everything else plain. Light and dark follow the system.
 
 Frontmatter is validated by the schemas in `src/lib/content.ts`. A bad
 field fails the build. Renaming a post file changes its URL.

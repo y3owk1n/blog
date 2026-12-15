@@ -18,8 +18,9 @@ export default async function Posts() {
 			<Link className="link text-mute" href="/">
 				{site.name}
 			</Link>
-			<h1 className="mt-10 mb-10 font-semibold text-[2.1rem] leading-tight tracking-[-0.02em]">
+			<h1 className="mt-10 mb-12 font-bold font-mono text-[clamp(2.5rem,8vw,4.5rem)] leading-[0.95] tracking-[-0.05em]">
 				Writing
+				<span aria-hidden className="cursor" />
 			</h1>
 			<ol className="space-y-3">
 				{posts.map((post) => (
