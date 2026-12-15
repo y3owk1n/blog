@@ -13,7 +13,7 @@ oku exec -- pnpm install
 oku exec -- pnpm dev
 ```
 
-`pnpm build`, `pnpm typecheck` and `pnpm lint` are the checks CI runs.
+CI runs `pnpm lint` and `pnpm typecheck` on pull requests, and Vercel runs `pnpm build`. A merge to `main` deploys to production.
 
 ## Write a post
 

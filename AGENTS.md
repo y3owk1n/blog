@@ -94,8 +94,8 @@ pnpm format
 - Each commit is one logical change and passes `pnpm build`,
   `pnpm typecheck` and `pnpm lint`.
 - Never push unless asked.
-- A pushed tag deploys to production on Vercel
-  (`.github/workflows/production-by-tag.yml`). Never create a tag.
+- Vercel builds every push. A merge to `main` deploys to production,
+  so merging is releasing. Other branches get a preview.
 
 ## Off-limits
 
