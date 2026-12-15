@@ -1,3 +1,4 @@
+import { ThemeToggle } from "@/components/theme-toggle";
 import { site } from "@/lib/site";
 
 const links = [
@@ -17,6 +18,9 @@ export function SiteFooter() {
 						</a>
 					</li>
 				))}
+				<li>
+					<ThemeToggle />
+				</li>
 			</ul>
 			<p className="hidden [@media(hover:hover)]:block">
 				Press{" "}

@@ -11,17 +11,18 @@
 	color-scheme: light;
 }
 
-@media (prefers-color-scheme: dark) {
-	:root {
-		--paper: #141918;
-		--ink: #e3e8e5;
-		--mute: #8d9a95;
-		--rule: #29312f;
-		--mark: #e9c843;
-		--mark-ink: #141918;
-		color-scheme: dark;
-	}
+/* The theme script sets data-theme from the saved choice or the system. */
+:root[data-theme="dark"] {
+	--paper: #141918;
+	--ink: #e3e8e5;
+	--mute: #8d9a95;
+	--rule: #29312f;
+	--mark: #e9c843;
+	--mark-ink: #141918;
+	color-scheme: dark;
 }
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 @theme inline {
 	--color-paper: var(--paper);
@@ -225,11 +226,9 @@
 	background-color: transparent;
 }
 
-@media (prefers-color-scheme: dark) {
-	.shiki,
-	.shiki span {
-		color: var(--shiki-dark);
-	}
+[data-theme="dark"] .shiki,
+[data-theme="dark"] .shiki span {
+	color: var(--shiki-dark);
 }
 
 /* A block cursor for the code voice, as in Neovim's normal mode. */

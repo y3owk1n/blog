@@ -4,6 +4,7 @@ import Script from "next/script";
 import { LinkHints } from "@/components/link-hints";
 import { SiteFooter } from "@/components/site-footer";
 import { site } from "@/lib/site";
+import { themeScript } from "@/lib/theme";
 import "@/styles/globals.css";
 
 const sans = Instrument_Sans({
@@ -45,7 +46,17 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
 	return (
-		<html className={`${sans.variable} ${mono.variable}`} lang="en">
+		<html
+			className={`${sans.variable} ${mono.variable}`}
+			lang="en"
+			suppressHydrationWarning
+		>
+			<head>
+				<script
+					// biome-ignore lint/security/noDangerouslySetInnerHtml: our own script, it must run before paint
+					dangerouslySetInnerHTML={{ __html: themeScript }}
+				/>
+			</head>
 			<body>
 				<a
 					className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:bg-mark focus:px-2 focus:text-mark-ink"

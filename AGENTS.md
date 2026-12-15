@@ -54,7 +54,10 @@ line types (`Typed play="load"`). Section headings play with the scroll
 headings type (`Typed play="scroll"`). Keyboard actions never animate.
 Everything rests in its final state under reduced motion.
 
-Keep everything else plain. Light and dark follow the system.
+Keep everything else plain. Light and dark follow the system until a
+visitor picks one with the footer toggle. `src/lib/theme.ts` sets
+`data-theme` on `<html>` before paint, and the `dark:` variant and the
+dark tokens key off it.
 
 Frontmatter is validated by the schemas in `src/lib/content.ts`. A bad
 field fails the build. Renaming a post file changes its URL.
