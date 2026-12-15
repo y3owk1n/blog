@@ -1,14 +1,22 @@
+const voices = {
+	marketing: "display text-[clamp(2.5rem,8vw,4rem)]",
+	code: "font-bold font-mono text-[clamp(2rem,6.5vw,3.25rem)] leading-none tracking-[-0.045em]",
+};
+
+/** The heading typeface says which side of the work a section is. */
 export function Section({
 	title,
+	voice = "marketing",
 	children,
 }: {
 	title: string;
+	voice?: keyof typeof voices;
 	children: React.ReactNode;
 }) {
 	const id = title.toLowerCase().replaceAll(" ", "-");
 	return (
 		<section aria-labelledby={id} className="mt-28">
-			<h2 className="display mb-8 text-[clamp(2.5rem,8vw,4rem)]" id={id}>
+			<h2 className={`mb-8 ${voices[voice]}`} id={id}>
 				{title}
 			</h2>
 			{children}

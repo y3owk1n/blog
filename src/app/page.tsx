@@ -11,7 +11,7 @@ import {
 import { formatMonth, formatYears } from "@/lib/format";
 import { site } from "@/lib/site";
 
-function SideProjects({ projects }: { projects: Project[] }) {
+function OpenSource({ projects }: { projects: Project[] }) {
 	return (
 		<ul className="grid gap-x-8 gap-y-5 sm:grid-cols-2">
 			{projects.map((p) => (
@@ -55,8 +55,12 @@ export default async function Home() {
 				<h1 className="display text-[clamp(3.75rem,15vw,8rem)]">
 					<span className="marker">{site.name}</span>
 				</h1>
-				<p className="mt-6 max-w-[34rem] text-pretty text-[1.3rem] text-mute leading-snug tracking-[-0.01em]">
-					{about.headline}
+				<p className="mt-7 font-medium text-[clamp(1.4rem,3.5vw,1.75rem)] leading-tight tracking-[-0.01em]">
+					{about.role}
+				</p>
+				<p className="mt-2 font-mono text-[clamp(1.2rem,3vw,1.5rem)] leading-tight tracking-[-0.02em]">
+					{about.code}
+					<span aria-hidden className="cursor" />
 				</p>
 			</header>
 
@@ -88,8 +92,12 @@ export default async function Home() {
 				</p>
 			</Section>
 
-			<Section title="Client work">
+			<Section title="Client work" voice="code">
 				<ProjectList projects={projects.filter((p) => !p.repo)} />
+			</Section>
+
+			<Section title="Open source" voice="code">
+				<OpenSource projects={projects.filter((p) => p.repo)} />
 			</Section>
 
 			<Section title="Writing">
@@ -107,10 +115,6 @@ export default async function Home() {
 						All {posts.length} posts
 					</Link>
 				</p>
-			</Section>
-
-			<Section title="Side projects">
-				<SideProjects projects={projects.filter((p) => p.repo)} />
 			</Section>
 		</>
 	);

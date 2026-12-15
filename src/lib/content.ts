@@ -94,7 +94,7 @@ export const getExperiences = cache(async (): Promise<Experience[]> => {
 	return items.sort((a, b) => b.start.getTime() - a.start.getTime());
 });
 
-const aboutSchema = z.object({ headline: z.string() });
+const aboutSchema = z.object({ role: z.string(), code: z.string() });
 
 export const getAbout = cache(
 	async (): Promise<z.infer<typeof aboutSchema> & { body: string }> => {

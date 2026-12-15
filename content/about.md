@@ -1,5 +1,7 @@
 ---
-headline: Head of Marketing at Traworld. I lead growth and digital marketing, and build open-source tools on the side.
+# The hero says both sides, one line each.
+role: Head of Marketing at Traworld.
+code: Programmer after hours.
 ---
 
 Hey there! I'm a 34-year-old technology enthusiast who's currently engaged. I have a real passion for combining marketing and technology to create amazing experiences that drive results. Over the past seven years, I've been working in the data-driven Growth and Digital Marketing world, and I've helped to drive revenue growth across a range of industries. Most recently, I've been working with [**Traworld**](https://www.traworld.com/), a fast-growing Corporate Culture B2B Provider in Malaysia.

@@ -15,7 +15,7 @@ This file is the source of truth. `CLAUDE.md` is a symlink to it, so edit
 ## Layout
 
 ```text
-content/about.md          headline (frontmatter) and about text
+content/about.md          hero lines (frontmatter) and about text
 content/posts/*.md        posts, the file name is the URL slug
 content/projects/*.md     projects, the body is the description
 content/experiences/*.md  jobs, the body is the description
@@ -29,12 +29,14 @@ src/styles/globals.css    colour tokens, prose styles, shiki themes
 public/images/            images for posts and projects
 ```
 
-Projects with a `repo` list under Side projects, the rest under Client work.
+Projects with a `repo` list under Open source, the rest under Client work.
 
-The site leads with marketing (Work, Client work, Writing), with open
-source last as Side projects. Headings use Instrument Sans condensed and
-bold (`display`), and the name has a highlighter stroke (`.marker`) in
-the yellow `--mark`. Two quiet nods to the keyboard tools:
+The site has two voices, one per side of the work. Marketing is set in
+Instrument Sans condensed and bold (`display`). Code is set in JetBrains
+Mono. The hero says both (`role` and `code` in `about.md`), and each
+section heading uses the voice of its content (`voice` on `Section`).
+Yellow (`--mark`) marks both: a highlighter stroke on the name
+(`.marker`) and a block cursor on the code line (`.cursor`).
 
 - links highlight in yellow on hover and focus (`link`)
 - press `f` and every visible link gets a home-row label, as in Neru
