@@ -2,6 +2,10 @@
 # The hero says both sides, one line each.
 role: Head of Marketing at Parlo Tours.
 code: Programmer after hours.
+# What I'm focused on right now. Update the date when you change it.
+now:
+  text: Settling in at Parlo Tours and setting the marketing plan for 2027.
+  updated: 2026-12-15
 ---
 
 At [**Parlo Tours**](https://parlotours.com.my/), a listed travel company in Malaysia, I'm taking marketing from the traditional travel agency playbook to a modern one, across group and private tours, corporate travel and partnerships.

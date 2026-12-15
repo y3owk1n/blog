@@ -163,7 +163,18 @@ export default async function Home() {
 				</p>
 			</header>
 
-			<Markdown className="mt-12" source={about.body} />
+			{about.now && (
+				<p className="mt-12 max-w-[36rem]">
+					<span className="font-medium">Now.</span> {about.now.text}{" "}
+					<span className="whitespace-nowrap text-mute text-sm">
+						Updated {formatMonth(about.now.updated)}
+					</span>
+				</p>
+			)}
+			<Markdown
+				className={about.now ? "mt-6" : "mt-12"}
+				source={about.body}
+			/>
 
 			<Section title="Work">
 				<ol className="space-y-6">

@@ -1,11 +1,13 @@
-import { getExperiences, getPosts, getProjects } from "@/lib/content";
+import { getAbout, getExperiences, getPosts, getProjects } from "@/lib/content";
+import { formatMonth } from "@/lib/format";
 import { site } from "@/lib/site";
 
 export const dynamic = "force-static";
 
 /** A plain summary for AI assistants, as proposed at llmstxt.org. */
 export async function GET() {
-	const [experiences, projects, posts] = await Promise.all([
+	const [about, experiences, projects, posts] = await Promise.all([
+		getAbout(),
 		getExperiences(),
 		getProjects(),
 		getPosts(),
@@ -16,7 +18,7 @@ export async function GET() {
 	const text = `# ${site.name}
 
 > ${site.description}
-
+${about.now ? `\nNow (${formatMonth(about.now.updated)}): ${about.now.text}\n` : ""}
 ## Work
 
 ${experiences
