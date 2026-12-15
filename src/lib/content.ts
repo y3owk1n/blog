@@ -118,3 +118,20 @@ export const getAbout = cache(
 		return { ...result.data, body };
 	}
 );
+
+const pageSchema = z.object({ title: z.string(), description: z.string() });
+
+/** A standalone page from content/<name>.md, such as the colophon. */
+export const getPage = cache(
+	async (
+		name: string
+	): Promise<z.infer<typeof pageSchema> & { body: string }> => {
+		const path = join(root, `${name}.md`);
+		const { data, body } = parse(await readFile(path, "utf8"));
+		const result = pageSchema.safeParse(data);
+		if (!result.success) {
+			throw new Error(`Invalid frontmatter in ${path}: ${result.error}`);
+		}
+		return { ...result.data, body };
+	}
+);

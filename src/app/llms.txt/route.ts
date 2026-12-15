@@ -41,6 +41,7 @@ ${posts
 ## Links
 
 - [Home](${site.url})
+- [Colophon, how this site is made](${site.url}/colophon)
 - [GitHub](${site.links.github})
 - [LinkedIn](${site.links.linkedin})
 `;

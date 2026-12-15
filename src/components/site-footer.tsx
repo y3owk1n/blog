@@ -6,7 +6,7 @@ const links = [
 	{ label: "GitHub", href: site.links.github, me: true },
 	{ label: "LinkedIn", href: site.links.linkedin, me: true },
 	{ label: "RSS", href: "/feed.xml", me: false },
-	{ label: "Source", href: site.links.source, me: false },
+	{ label: "Colophon", href: "/colophon", me: false },
 ];
 
 export function SiteFooter() {
