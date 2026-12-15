@@ -189,7 +189,7 @@ export default async function Home() {
 				</p>
 			</Section>
 
-			<Section title="Client work" voice="code">
+			<Section className="print:hidden" title="Client work" voice="code">
 				<ProjectList projects={projects.filter((p) => !p.repo)} />
 			</Section>
 

@@ -501,7 +501,7 @@
 
 /*
  * Print. The home page prints as a CV: light colours, final states, no
- * footer or writing list, and the links spelled out under the name.
+ * footer, client work or writing, and the links spelled out under the name.
  */
 @media print {
 	@page {
