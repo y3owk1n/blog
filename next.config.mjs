@@ -1,29 +1,8 @@
-await import("./src/env.js");
-
 /** @type {import("next").NextConfig} */
 const config = {
-	swcMinify: true,
 	reactStrictMode: true,
-	images: {
-		remotePatterns: [
-			{
-				protocol: "http",
-				hostname: "localhost",
-				port: "3000",
-				pathname: "/**",
-			},
-			{
-				protocol: "https",
-				hostname: "www.kylewong.my",
-			},
-			{
-				protocol: "https",
-				hostname: "images.unsplash.com",
-				port: "",
-				pathname: "/**",
-			},
-		],
-	},
+	// lets `next dev` serve its scripts to other machines on the tailnet
+	allowedDevOrigins: ["**.ts.net"],
 };
 
 export default config;

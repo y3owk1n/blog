@@ -1,5 +1,32 @@
-## A place for me to write and store most information that i need
+# kylewong.my
 
-Hi, I'm Kyle. I've left this blog untouched for almost a year, but I'm re-activating it. Meanwhile, I decided to move my blog to a Next.js site.
+My personal site and blog, at [www.kylewong.my](https://www.kylewong.my). I'm Head of Marketing at Parlo Tours, and I write code after hours.
 
-Honestly, nothing really fancy, but for now, I am looking to start writing more about what I do and like - mainly about digital marketing, programming or even some random things that I have yet to know about.
+Next.js, with every page static. Posts, projects and roles are plain markdown in `content/`, read at build time. There is no CMS.
+
+## Run it
+
+Tools are pinned with [oku](https://github.com/y3owk1n/oku).
+
+```bash
+oku exec -- pnpm install
+oku exec -- pnpm dev
+```
+
+`pnpm build`, `pnpm typecheck` and `pnpm lint` are the checks CI runs.
+
+## Write a post
+
+Add `content/posts/<slug>.md`. The file name is the URL.
+
+```markdown
+---
+title: A title
+description: One or two sentences for search results and the feed.
+date: 2026-12-15
+---
+
+The post, in markdown.
+```
+
+A bad or missing field fails the build. [AGENTS.md](AGENTS.md) has the rest: the layout, the design and the house rules.

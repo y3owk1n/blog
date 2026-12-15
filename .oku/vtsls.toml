@@ -1,0 +1,22 @@
+[package]
+name = "vtsls"
+homepage = "https://www.npmjs.com/package/@vtsls/language-server"
+
+[version]
+from = "npm"
+repo = "@vtsls/language-server"
+
+[runtime]
+deps = [{ ref = "./node.toml", version = "26" }]
+
+[build]
+deps = [{ ref = "./node.toml", version = "26" }]
+
+[[build.step]]
+vendor = "npm"
+package = "@vtsls/language-server"
+
+[[build.step]]
+install = { bin = [
+  { name = "vtsls", run = "{{dep.node.prefix}}/bin/node", args = ["{{prefix}}/lib/node_modules/@vtsls/language-server/bin/vtsls.js"] },
+] }

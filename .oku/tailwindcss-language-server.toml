@@ -1,0 +1,27 @@
+[package]
+name = "tailwindcss-language-server"
+homepage = "https://www.npmjs.com/package/@tailwindcss/language-server"
+
+[version]
+from = "npm"
+repo = "@tailwindcss/language-server"
+
+[runtime]
+deps = [{ ref = "./node.toml", version = "26" }]
+
+[[artifact]]
+match = { os = "windows" }
+url = "https://registry.npmjs.org/@tailwindcss/language-server/-/language-server-{{version}}.tgz"
+strip = 1
+bin = [
+  { name = "css-language-server", run = "{{dep.node.prefix}}/bin/node.exe", args = ["{{pkg}}/bin/css-language-server"] },
+  { name = "tailwindcss-language-server", run = "{{dep.node.prefix}}/bin/node.exe", args = ["{{pkg}}/bin/tailwindcss-language-server"] },
+]
+
+[[artifact]]
+url = "https://registry.npmjs.org/@tailwindcss/language-server/-/language-server-{{version}}.tgz"
+strip = 1
+bin = [
+  { name = "css-language-server", run = "{{dep.node.prefix}}/bin/node", args = ["{{pkg}}/bin/css-language-server"] },
+  { name = "tailwindcss-language-server", run = "{{dep.node.prefix}}/bin/node", args = ["{{pkg}}/bin/tailwindcss-language-server"] },
+]

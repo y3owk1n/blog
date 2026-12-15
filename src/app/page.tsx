@@ -1,0 +1,231 @@
+import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
+import { Fragment } from "react";
+import { JsonLd } from "@/components/json-ld";
+import { Markdown } from "@/components/markdown";
+import { Marker } from "@/components/marker";
+import { DatedRow, Section } from "@/components/section";
+import { Typed } from "@/components/typed";
+import {
+	getAbout,
+	getExperiences,
+	getPosts,
+	getProjects,
+	type Project,
+} from "@/lib/content";
+import { formatMonth, formatYears } from "@/lib/format";
+import { pageMetadata, personId, site } from "@/lib/site";
+
+/** Tools as name, what it does, and one real command. Plugins share a row. */
+function OpenSource({ projects }: { projects: Project[] }) {
+	const tools = projects
+		.filter((p) => p.command)
+		.sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
+	const plugins = projects.filter((p) => !p.command);
+	const row = "grid gap-x-6 gap-y-1 sm:grid-cols-[7rem_1fr]";
+	return (
+		<ul className="space-y-6">
+			{tools.map((p) => (
+				<li className={row} key={p.slug}>
+					<a
+						className="link justify-self-start font-medium font-mono"
+						href={p.url}
+					>
+						{p.name}
+					</a>
+					<div>
+						<p>{p.body}</p>
+						<code className="mt-1 block pl-[2ch] font-mono text-mute text-sm [text-indent:-2ch]">
+							<span aria-hidden>$ </span>
+							{p.command}
+						</code>
+					</div>
+				</li>
+			))}
+			<li className={row}>
+				<span className="font-mono text-mute">*.nvim</span>
+				<div>
+					<p>{plugins.length} plugins for Neovim.</p>
+					<p className="mt-1 font-mono text-sm">
+						{plugins.map((p, i) => (
+							<Fragment key={p.slug}>
+								{i > 0 && ", "}
+								<a
+									className="link whitespace-nowrap"
+									href={p.url}
+								>
+									{p.name.replace(/\.nvim$/, "")}
+								</a>
+							</Fragment>
+						))}
+					</p>
+				</div>
+			</li>
+		</ul>
+	);
+}
+
+function ProjectList({ projects }: { projects: Project[] }) {
+	return (
+		<ul className="space-y-4">
+			{projects.map((p) => (
+				<li key={p.slug}>
+					<a className="link font-medium" href={p.url}>
+						{p.name}
+					</a>
+					<p className="text-[0.94rem] text-mute">{p.body}</p>
+				</li>
+			))}
+		</ul>
+	);
+}
+
+export const metadata: Metadata = {
+	...pageMetadata({
+		title: site.title,
+		description: site.description,
+		path: "/",
+		openGraph: { type: "profile", firstName: "Kyle", lastName: "Wong" },
+	}),
+	title: { absolute: site.title },
+};
+
+/** The photo as halftone dots, in ink for light mode and in light for dark. */
+function Portrait() {
+	const img = "h-full w-auto";
+	return (
+		<div className="pointer-events-none mb-6 h-28 md:absolute md:inset-y-0 md:right-0 md:mb-0 md:h-auto">
+			<Image
+				alt="Kyle Wong"
+				className={`${img} dark:hidden`}
+				height={568}
+				priority
+				src="/images/portrait-light.svg"
+				width={352}
+			/>
+			<Image
+				alt="Kyle Wong"
+				className={`${img} hidden dark:block`}
+				height={568}
+				priority
+				src="/images/portrait-dark.svg"
+				width={352}
+			/>
+		</div>
+	);
+}
+
+export default async function Home() {
+	const [about, experiences, projects, posts] = await Promise.all([
+		getAbout(),
+		getExperiences(),
+		getProjects(),
+		getPosts(),
+	]);
+
+	const current = experiences.find((e) => !e.end);
+
+	return (
+		<>
+			<JsonLd
+				data={{
+					"@context": "https://schema.org",
+					"@type": "ProfilePage",
+					url: site.url,
+					name: site.title,
+					description: site.description,
+					inLanguage: "en",
+					mainEntity: {
+						"@type": "Person",
+						"@id": personId,
+						name: site.name,
+						url: site.url,
+						image: `${site.url}${site.photo}`,
+						description: site.description,
+						jobTitle: current?.role,
+						worksFor: current && {
+							"@type": "Organization",
+							name: current.company,
+							url: current.url,
+						},
+						knowsAbout: [
+							"Marketing strategy",
+							"Digital marketing",
+							"Growth marketing",
+							"Brand strategy",
+							"Marketing technology",
+							"Software development",
+						],
+						sameAs: [site.links.github, site.links.linkedin],
+					},
+				}}
+			/>
+			<header className="relative">
+				<Portrait />
+				<h1 className="display text-[clamp(3.75rem,15vw,8rem)]">
+					<Marker play="load" text={site.name} />
+				</h1>
+				<p className="rise mt-7 font-medium text-[clamp(1.4rem,3.5vw,1.75rem)] leading-tight tracking-[-0.01em]">
+					{about.role}
+				</p>
+				<p className="mt-2 font-mono text-[clamp(1.2rem,3vw,1.5rem)] leading-tight">
+					<Typed play="load" text={about.code} />
+				</p>
+			</header>
+
+			<Markdown className="mt-12" source={about.body} />
+
+			<Section title="Work">
+				<ol className="space-y-6">
+					{experiences.map((e) => (
+						<DatedRow
+							date={formatYears(e.start, e.end)}
+							key={e.slug}
+						>
+							<p className="font-medium">
+								{e.role},{" "}
+								<a className="link" href={e.url}>
+									{e.company}
+								</a>
+							</p>
+							<p className="mt-1 max-w-[36rem] text-[0.94rem] text-mute">
+								{e.body}
+							</p>
+						</DatedRow>
+					))}
+				</ol>
+				<p className="mt-6 text-[0.94rem] sm:pl-[8.5rem]">
+					<a className="link" href={site.links.linkedin}>
+						Full history on LinkedIn
+					</a>
+				</p>
+			</Section>
+
+			<Section title="Client work" voice="code">
+				<ProjectList projects={projects.filter((p) => !p.repo)} />
+			</Section>
+
+			<Section title="Open source" voice="code">
+				<OpenSource projects={projects.filter((p) => p.repo)} />
+			</Section>
+
+			<Section title="Writing">
+				<ol className="space-y-3">
+					{posts.slice(0, 4).map((post) => (
+						<DatedRow date={formatMonth(post.date)} key={post.slug}>
+							<Link className="link" href={`/posts/${post.slug}`}>
+								{post.title}
+							</Link>
+						</DatedRow>
+					))}
+				</ol>
+				<p className="mt-6 text-[0.94rem] sm:pl-[8.5rem]">
+					<Link className="link" href="/posts">
+						All {posts.length} posts
+					</Link>
+				</p>
+			</Section>
+		</>
+	);
+}

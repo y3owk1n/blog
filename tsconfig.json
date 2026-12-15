@@ -2,14 +2,8 @@
 	"$schema": "https://json.schemastore.org/tsconfig",
 	"display": "Default",
 	"compilerOptions": {
-		"baseUrl": "src",
 		"paths": {
-			"@/components/*": ["./components/*"],
-			"@/contents/*": ["./contents/*"],
-			"@/lib/*": ["./lib/*"],
-			"@/styles/*": ["./styles/*"],
-			"@/types/*": ["./types/*"],
-			"@/utils/*": ["./utils/*"]
+			"@/*": ["./src/*"]
 		},
 		"composite": false,
 		"esModuleInterop": true,
@@ -26,26 +20,30 @@
 		"checkJs": true,
 		"noUncheckedIndexedAccess": true,
 		"strictNullChecks": true,
-		"plugins": [{ "name": "next" }],
+		"plugins": [
+			{
+				"name": "next"
+			}
+		],
 		"declaration": false,
 		"declarationMap": false,
 		"incremental": true,
-		"jsx": "preserve",
+		"jsx": "react-jsx",
 		"lib": ["dom", "dom.iterable", "esnext"],
 		"module": "esnext",
 		"noEmit": true,
 		"resolveJsonModule": true,
 		"strict": true,
-		"target": "ES6"
+		"target": "ES2022"
 	},
 	"include": [
 		"next-env.d.ts",
 		"**/*.ts",
 		"**/*.tsx",
-		"**/*.cjs",
 		"**/*.js",
 		"**/*.json",
-		".next/types/**/*.ts"
+		".next/types/**/*.ts",
+		".next/dev/types/**/*.ts"
 	],
 	"exclude": ["node_modules"]
 }

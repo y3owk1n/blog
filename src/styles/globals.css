@@ -1,94 +1,403 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
 
-@layer base {
-	:root {
-		--background: 0 0% 100%;
-		--foreground: 222.2 47.4% 11.2%;
+:root {
+	--paper: #f6f7f5;
+	--ink: #1b2220;
+	--mute: #5d6964;
+	--rule: #dde2df;
+	--mark: #f3d54e;
+	--mark-ink: #1b2220;
+	--ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+	color-scheme: light;
+}
 
-		--muted: 210 40% 96.1%;
-		--muted-foreground: 215.4 16.3% 46.9%;
+/* The theme script sets data-theme from the saved choice or the system. */
+:root[data-theme="dark"] {
+	--paper: #141918;
+	--ink: #e3e8e5;
+	--mute: #8d9a95;
+	--rule: #29312f;
+	--mark: #e9c843;
+	--mark-ink: #141918;
+	color-scheme: dark;
+}
 
-		--popover: 0 0% 100%;
-		--popover-foreground: 222.2 47.4% 11.2%;
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
-		--card: 0 0% 100%;
-		--card-foreground: 222.2 47.4% 11.2%;
-
-		--border: 214.3 31.8% 91.4%;
-		--input: 214.3 31.8% 91.4%;
-
-		--primary: 222.2 47.4% 11.2%;
-		--primary-foreground: 210 40% 98%;
-
-		--secondary: 210 40% 96.1%;
-		--secondary-foreground: 222.2 47.4% 11.2%;
-
-		--accent: 210 40% 96.1%;
-		--accent-foreground: 222.2 47.4% 11.2%;
-
-		--destructive: 0 100% 50%;
-		--destructive-foreground: 210 40% 98%;
-
-		--ring: 215 20.2% 65.1%;
-
-		--radius: 0.5rem;
-	}
-
-	.dark {
-		--background: 224 71% 4%;
-		--foreground: 213 31% 91%;
-
-		--muted: 223 47% 11%;
-		--muted-foreground: 215.4 16.3% 56.9%;
-
-		--popover: 224 71% 4%;
-		--popover-foreground: 215 20.2% 65.1%;
-
-		--card: 224 71% 4%;
-		--card-foreground: 213 31% 91%;
-
-		--border: 216 34% 17%;
-		--input: 216 34% 17%;
-
-		--primary: 210 40% 98%;
-		--primary-foreground: 222.2 47.4% 1.2%;
-
-		--secondary: 222.2 47.4% 11.2%;
-		--secondary-foreground: 210 40% 98%;
-
-		--accent: 216 34% 17%;
-		--accent-foreground: 210 40% 98%;
-
-		--destructive: 0 63% 31%;
-		--destructive-foreground: 210 40% 98%;
-
-		--ring: 216 34% 17%;
-
-		--radius: 0.5rem;
-	}
+@theme inline {
+	--color-paper: var(--paper);
+	--color-ink: var(--ink);
+	--color-mute: var(--mute);
+	--color-rule: var(--rule);
+	--color-mark: var(--mark);
+	--color-mark-ink: var(--mark-ink);
+	--font-sans: var(--font-instrument), ui-sans-serif, system-ui, sans-serif;
+	--font-mono: var(--font-jetbrains), ui-monospace, monospace;
 }
 
 @layer base {
-	* {
-		@apply border-border;
-	}
-
-	html,
-	body,
-	#__next {
-		margin: 0;
-		width: 100%;
-		height: 100%;
-	}
-
 	html {
-		@apply scroll-smooth;
+		background: var(--paper);
+		color: var(--ink);
+		font-size: 106.25%; /* 17px */
+		-webkit-text-size-adjust: 100%;
 	}
 
 	body {
-		@apply bg-background text-foreground;
-		font-feature-settings: "rlig" 1, "calt" 1;
+		@apply font-sans antialiased;
+		line-height: 1.6;
+	}
+
+	::selection {
+		background: var(--mark);
+		color: var(--mark-ink);
+	}
+
+	:focus-visible {
+		outline: 2px solid var(--ink);
+		outline-offset: 3px;
+		border-radius: 2px;
+	}
+}
+
+@utility link {
+	text-decoration-line: underline;
+	text-decoration-color: color-mix(in oklab, currentColor 35%, transparent);
+	text-decoration-thickness: 1px;
+	text-underline-offset: 0.2em;
+	border-radius: 2px;
+	padding: 0 2px;
+	margin: 0 -2px;
+	box-decoration-break: clone;
+	-webkit-box-decoration-break: clone;
+	background:
+		linear-gradient(var(--mark), var(--mark)) left / 0% 100% no-repeat;
+
+	/* A marker fills it in on hover. Focus is instant, it comes from keys. */
+	@media (hover: hover) and (pointer: fine) {
+		transition: background-size 180ms var(--ease-out);
+
+		&:hover {
+			background-size: 100% 100%;
+			color: var(--mark-ink);
+			text-decoration-color: transparent;
+		}
+	}
+
+	&:focus-visible {
+		background-size: 100% 100%;
+		color: var(--mark-ink);
+		text-decoration-color: transparent;
+		outline: none;
+		transition: none;
+	}
+}
+
+/* Big condensed headings, set like campaign type. */
+@utility display {
+	font-weight: 700;
+	font-stretch: 75%;
+	letter-spacing: -0.02em;
+	line-height: 0.95;
+}
+
+/* A highlighter stroke behind the text, for the marketing voice. */
+.marker {
+	position: relative;
+	isolation: isolate;
+	display: inline-block;
+}
+
+.marker::before {
+	content: "";
+	position: absolute;
+	inset: 55% -0.05em 10%;
+	z-index: -1;
+	background: var(--mark);
+}
+
+/* A dark copy of the text, shown only inside the stroke. */
+.marker::after {
+	content: attr(data-text) / "";
+	position: absolute;
+	inset: 0;
+	color: var(--mark-ink);
+	clip-path: inset(55% 0 10% 0);
+	pointer-events: none;
+}
+
+/* Posts and the about text, rendered from markdown. */
+@utility prose {
+	max-width: 36rem;
+
+	& > * + * {
+		margin-top: 1.1em;
+	}
+
+	& h2 {
+		margin-top: 2.2em;
+		font-size: 1.25rem;
+		font-weight: 600;
+		line-height: 1.3;
+		letter-spacing: -0.01em;
+	}
+
+	& h3 {
+		margin-top: 1.8em;
+		font-weight: 600;
+	}
+
+	& h2 + *,
+	& h3 + * {
+		margin-top: 0.5em;
+	}
+
+	& a {
+		@apply link;
+	}
+
+	& strong {
+		font-weight: 600;
+	}
+
+	& ul,
+	& ol {
+		padding-left: 1.25em;
+	}
+
+	& ul {
+		list-style: disc;
+	}
+
+	& ol {
+		list-style: decimal;
+	}
+
+	& li + li,
+	& li > ul,
+	& li > ol {
+		margin-top: 0.35em;
+	}
+
+	& li::marker {
+		color: var(--mute);
+	}
+
+	& blockquote {
+		border-left: 2px solid var(--rule);
+		padding-left: 1em;
+		color: var(--mute);
+	}
+
+	& hr {
+		border: 0;
+		border-top: 1px solid var(--rule);
+		margin: 2.5em 0;
+	}
+
+	& img {
+		max-width: 100%;
+		border-radius: 4px;
+	}
+
+	& :not(pre) > code {
+		font-family: var(--font-mono);
+		font-size: 0.85em;
+		background: color-mix(in oklab, var(--rule) 60%, transparent);
+		padding: 0.1em 0.3em;
+		border-radius: 3px;
+	}
+
+	& pre {
+		font-family: var(--font-mono);
+		font-size: 0.8rem;
+		line-height: 1.6;
+		padding: 1em 1.1em;
+		border: 1px solid var(--rule);
+		border-radius: 4px;
+		overflow-x: auto;
+	}
+}
+
+/* shiki writes both themes as variables, pick one by the color scheme. */
+.shiki,
+.shiki span {
+	color: var(--shiki-light);
+	background-color: transparent;
+}
+
+[data-theme="dark"] .shiki,
+[data-theme="dark"] .shiki span {
+	color: var(--shiki-dark);
+}
+
+/* A block cursor for the code voice, as in Neovim's normal mode. */
+.cursor {
+	display: inline-block;
+	width: 0.55em;
+	height: 1.05em;
+	margin-left: 0.15em;
+	vertical-align: -0.18em;
+	background: var(--mark);
+}
+
+/*
+ * Motion. The marketing voice draws a highlighter stroke, the code voice
+ * types itself out. The hero plays once on load. Section headings play
+ * with the scroll, so scrolling back rewinds them.
+ */
+
+@keyframes draw {
+	from {
+		clip-path: inset(0 100% 0 0);
+	}
+	to {
+		clip-path: inset(0 0 0 0);
+	}
+}
+
+@keyframes draw-ink {
+	from {
+		clip-path: inset(55% 100% 10% 0);
+	}
+	to {
+		clip-path: inset(55% 0 10% 0);
+	}
+}
+
+@keyframes rise {
+	from {
+		opacity: 0;
+		transform: translateY(0.4em);
+	}
+}
+
+@keyframes type-text {
+	from {
+		clip-path: inset(0 100% 0 0);
+	}
+	to {
+		clip-path: inset(0 0 0 0);
+	}
+}
+
+/* The cursor starts on the first character and steps along with the text. */
+@keyframes type-cursor {
+	from {
+		transform: translateX(calc(var(--n) * -1ch - 0.15em));
+	}
+}
+
+@keyframes type-cursor-out {
+	from {
+		transform: translateX(calc(var(--n) * -1ch - 0.15em));
+		opacity: 1;
+	}
+	95% {
+		opacity: 1;
+	}
+	to {
+		transform: none;
+		opacity: 0;
+	}
+}
+
+@keyframes blink {
+	50% {
+		opacity: 0;
+	}
+}
+
+.typed {
+	display: inline-block;
+	white-space: nowrap;
+}
+
+.typed-text {
+	display: inline-block;
+}
+
+.marker-load::before {
+	animation: draw 700ms var(--ease-out) 150ms both;
+}
+
+.marker-load::after {
+	animation: draw-ink 700ms var(--ease-out) 150ms both;
+}
+
+.rise {
+	animation: rise 600ms var(--ease-out) 450ms both;
+}
+
+.typed-load {
+	--type: calc(var(--n) * 45ms);
+}
+
+.typed-load .typed-text {
+	animation: type-text var(--type) steps(var(--n), end) 900ms both;
+}
+
+.typed-load .cursor {
+	animation:
+		type-cursor var(--type) steps(var(--n), end) 900ms both,
+		blink 1.1s steps(1) calc(900ms + var(--type)) infinite;
+}
+
+/* Without scroll timelines, headings stay drawn and typed. */
+.typed-scroll .cursor {
+	opacity: 0;
+}
+
+@supports (animation-timeline: view()) {
+	.marker-scroll::before,
+	.marker-scroll::after,
+	.typed-scroll .typed-text,
+	.typed-scroll .cursor {
+		animation-fill-mode: both;
+		animation-timeline: view();
+		animation-range: entry 60% cover 40%;
+	}
+
+	.marker-scroll::before {
+		animation-name: draw;
+		animation-timing-function: linear;
+	}
+
+	.marker-scroll::after {
+		animation-name: draw-ink;
+		animation-timing-function: linear;
+	}
+
+	.typed-scroll .typed-text {
+		animation-name: type-text;
+		animation-timing-function: steps(var(--n), end);
+	}
+
+	.typed-scroll .cursor {
+		animation-name: type-cursor-out;
+		animation-timing-function: steps(var(--n), end);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.marker-load::before,
+	.marker-load::after,
+	.marker-scroll::before,
+	.marker-scroll::after,
+	.typed-load .typed-text,
+	.typed-load .cursor,
+	.typed-scroll .typed-text,
+	.typed-scroll .cursor {
+		animation: none;
+	}
+
+	.rise {
+		animation-name: fade;
+	}
+}
+
+@keyframes fade {
+	from {
+		opacity: 0;
 	}
 }

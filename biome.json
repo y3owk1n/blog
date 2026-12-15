@@ -1,44 +1,119 @@
 {
 	"$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
-	"vcs": {
-		"enabled": false,
-		"clientKind": "git",
-		"useIgnoreFile": false
-	},
-	"files": {
-		"ignoreUnknown": true,
-		"ignore": [
-			"node_modules/**",
-			".turbo/**",
-			".next/**",
-			"public/**",
-			"dist/**",
-			"next-env.d.ts",
-			"*.lock",
-			"*.log",
-			".gitignore",
-			".npmignore",
-			".DS_store",
-			".eslintignore"
-		]
-	},
-	"organizeImports": {
-		"enabled": true
-	},
 	"formatter": {
 		"enabled": true,
+		"useEditorconfig": true,
 		"formatWithErrors": true,
-		"indentStyle": "tab",
-		"indentWidth": 4,
-		"lineWidth": 80
+		"attributePosition": "auto",
+		"bracketSpacing": true
+	},
+	"assist": {
+		"actions": {
+			"source": {
+				"organizeImports": "on",
+				"useSortedAttributes": "on",
+				"useSortedKeys": "off"
+			}
+		}
 	},
 	"linter": {
 		"enabled": true,
+		"domains": {
+			"next": "all",
+			"react": "all",
+			"project": "all"
+		},
 		"rules": {
-			"recommended": true,
+			"preset": "recommended",
 			"a11y": {
 				"noSvgWithoutTitle": "off"
+			},
+			"suspicious": {
+				"noImportCycles": "error"
+			},
+			"correctness": {
+				"useImportExtensions": "off",
+				"noUnresolvedImports": "off",
+				"noUndeclaredDependencies": "off"
+			},
+			"performance": {
+				"noImgElement": "off",
+				"noJsxPropsBind": "off",
+				"noBarrelFile": "error",
+				"noReExportAll": "error"
+			},
+			"style": {
+				"useComponentExportOnlyModules": "off"
 			}
 		}
-	}
+	},
+	"javascript": {
+		"formatter": {
+			"arrowParentheses": "always",
+			"bracketSameLine": false,
+			"jsxQuoteStyle": "double",
+			"quoteProperties": "asNeeded",
+			"quoteStyle": "double",
+			"semicolons": "always",
+			"trailingCommas": "es5"
+		}
+	},
+	"css": {
+		"formatter": {
+			"quoteStyle": "double"
+		},
+		"parser": {
+			"allowWrongLineComments": false,
+			"cssModules": false,
+			"tailwindDirectives": true
+		}
+	},
+	"json": {
+		"assist": {
+			"enabled": false
+		},
+		"formatter": {
+			"enabled": true
+		},
+		"parser": {
+			"allowComments": false,
+			"allowTrailingCommas": false
+		}
+	},
+	"vcs": {
+		"enabled": false,
+		"clientKind": "git",
+		"useIgnoreFile": true,
+		"defaultBranch": "main"
+	},
+	"files": {
+		"ignoreUnknown": true,
+		"includes": [
+			"**",
+			"!**/generated",
+			"!**/node_modules",
+			"!**/.turbo",
+			"!**/.next",
+			"!**/public",
+			"!**/dist",
+			"!**/next-env.d.ts",
+			"!**/*.lock",
+			"!**/*.log",
+			"!**/.gitignore",
+			"!**/.npmignore",
+			"!**/.DS_store",
+			"!**/*.md"
+		]
+	},
+	"overrides": [
+		{
+			"includes": ["pnpm-workspace.yaml"],
+			"yaml": {
+				"formatter": {
+					"indentWidth": 2,
+					"quoteStyle": "single"
+				}
+			}
+		}
+	]
 }
