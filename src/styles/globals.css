@@ -415,6 +415,11 @@
 		blink 1.1s steps(1) calc(900ms + var(--type)) infinite;
 }
 
+/* The hello for visitors from a known source, after the hero plays. */
+.hello {
+	animation: fade 400ms var(--ease-out) 1200ms both;
+}
+
 /* Without scroll timelines, headings stay drawn and typed. */
 .typed-scroll .cursor {
 	opacity: 0;

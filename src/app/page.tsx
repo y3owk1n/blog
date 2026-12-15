@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Fragment } from "react";
+import { Hello } from "@/components/hello";
 import { JsonLd } from "@/components/json-ld";
 import { Markdown } from "@/components/markdown";
 import { Marker } from "@/components/marker";
@@ -137,6 +138,7 @@ export default async function Home() {
 				}}
 			/>
 			<header className="relative">
+				<Hello />
 				<Portrait />
 				<h1 className="display text-[clamp(3.75rem,15vw,8rem)]">
 					<Marker play="load" text={site.name} />
