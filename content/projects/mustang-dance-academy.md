@@ -4,4 +4,4 @@ url: https://www.mustangdanceacademy.com/
 image: /images/projects/mustang-dance-academy.jpg
 ---
 
-Dance Academy in Malaysia that consist of marketing, admin, student, instructor, and merchant portals.
+A dance academy in Malaysia. The marketing site, plus portals for admins, students, instructors and merchants.

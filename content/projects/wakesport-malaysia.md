@@ -4,4 +4,4 @@ url: https://www.wakesportmalaysia.com/
 image: /images/projects/wakesport-malaysia.jpg
 ---
 
-A marketing site for Wakesport Malaysia, a wake surfing pioneer in Malaysia.
+Marketing site for Wakesport Malaysia, the pioneer of wake surfing in the country.
