@@ -39,15 +39,6 @@ export const metadata: Metadata = {
 		images: [`/api/og-image/${encodeURIComponent(site.title)}`],
 	},
 	twitter: { card: "summary_large_image" },
-	icons: {
-		other: [
-			{
-				rel: "mask-icon",
-				url: "/safari-pinned-tab.svg",
-				color: "#1b2220",
-			},
-		],
-	},
 	manifest: "/site.webmanifest",
 	formatDetection: { email: false, address: false, telephone: false },
 };
