@@ -19,7 +19,7 @@ export default async function Posts() {
 				{site.name}
 			</Link>
 			<h1 className="display mt-10 mb-12 text-[clamp(3rem,11vw,6rem)]">
-				Writing
+				<span className="marker marker-load">Writing</span>
 			</h1>
 			<ol className="space-y-3">
 				{posts.map((post) => (

@@ -1,6 +1,8 @@
+import { Typed } from "@/components/typed";
+
 const voices = {
 	marketing: "display text-[clamp(2.5rem,8vw,4rem)]",
-	code: "font-bold font-mono text-[clamp(2rem,6.5vw,3.25rem)] leading-none tracking-[-0.045em]",
+	code: "font-bold font-mono text-[clamp(1.9rem,6vw,3rem)] leading-none",
 };
 
 /** The heading typeface says which side of the work a section is. */
@@ -17,7 +19,11 @@ export function Section({
 	return (
 		<section aria-labelledby={id} className="mt-28">
 			<h2 className={`mb-8 ${voices[voice]}`} id={id}>
-				{title}
+				{voice === "code" ? (
+					<Typed play="scroll" text={title} />
+				) : (
+					<span className="marker marker-scroll">{title}</span>
+				)}
 			</h2>
 			{children}
 		</section>

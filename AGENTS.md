@@ -38,9 +38,17 @@ section heading uses the voice of its content (`voice` on `Section`).
 Yellow (`--mark`) marks both: a highlighter stroke on the name
 (`.marker`) and a block cursor on the code line (`.cursor`).
 
-- links highlight in yellow on hover and focus (`link`)
+- links fill with yellow on hover, like a marker, and instantly on focus
+  (`link`)
 - press `f` and every visible link gets a home-row label, as in Neru
   (`src/components/link-hints.tsx`)
+
+Motion follows the voices, all in CSS (`globals.css`, "Motion"). The
+hero plays once on load: the stroke draws, the role rises, the code
+line types (`Typed play="load"`). Section headings play with the scroll
+(scroll timelines), so marketing headings draw their stroke and code
+headings type (`Typed play="scroll"`). Keyboard actions never animate.
+Everything rests in its final state under reduced motion.
 
 Keep everything else plain. Light and dark follow the system.
 
