@@ -21,9 +21,12 @@ A photo of me, redrawn as halftone dots like a portrait in a printed ad. A small
 
 - Press `f` and every link on screen gets a short label. Type it to follow the link. It's the idea behind Neru, my best known open source tool.
 - On a post, the title's underline fills as you read, and every heading has a link you can copy.
+- Click a post title and it moves into place as the heading of the post.
+- Commands and code blocks have a copy button.
 - Mistype a post's address and the 404 page guesses what you meant.
 - Print the home page and you get a CV.
 - Open the browser console. There's a note for you.
+- Open the RSS feed in a browser and it reads like a page, not a wall of XML.
 
 ## Under the hood
 

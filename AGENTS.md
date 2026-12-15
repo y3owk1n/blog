@@ -25,7 +25,7 @@ src/lib/markdown.ts       markdown to HTML (GFM, shiki)
 src/lib/site.ts           name, URL, links, pageMetadata, ogImage
 src/lib/theme.ts          head script that sets data-theme before paint
 src/app/                  routes: home, /posts, /posts/[slug], /colophon, 404
-src/app/feed.xml/         RSS, every post in full
+src/app/feed.xml/         RSS, every post in full (styled by public/feed.css)
 src/app/llms.txt/         plain summary for AI assistants
 src/app/api/og-image/     share card: marker name, title, portrait
 src/components/           link hints, markdown, sections, portrait,
@@ -69,6 +69,12 @@ and a block cursor on the code line (`.cursor`).
 - the 404 suggests the closest post (`DidYouMean`)
 - visitors from LinkedIn, GitHub and the like get a hello above the name,
   once per visit (`Hello`)
+- a post title moves from the list into the post heading (`TitleMorph`,
+  a React `ViewTransition`)
+- commands and post code blocks have a copy button (`.copy`, `CopyButtons`)
+- the feed has a CSS stylesheet (`public/feed.css`) so it reads as a page
+  in a browser. Browsers dropped XSLT, so keep it CSS. It is served as
+  `application/xml` because Firefox downloads `application/rss+xml`
 
 The colophon lists these. Update it when you add or remove one.
 
