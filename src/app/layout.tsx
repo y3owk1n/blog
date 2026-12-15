@@ -3,7 +3,7 @@ import { Instrument_Sans, JetBrains_Mono } from "next/font/google";
 import Script from "next/script";
 import { LinkHints } from "@/components/link-hints";
 import { SiteFooter } from "@/components/site-footer";
-import { site } from "@/lib/site";
+import { ogImage, site } from "@/lib/site";
 import { themeScript } from "@/lib/theme";
 import "@/styles/globals.css";
 
@@ -32,14 +32,22 @@ export const metadata: Metadata = {
 	authors: [{ name: site.name, url: site.url }],
 	alternates: { canonical: "/" },
 	openGraph: {
-		type: "website",
-		locale: "en_US",
+		type: "profile",
+		firstName: "Kyle",
+		lastName: "Wong",
+		locale: site.locale,
 		siteName: site.name,
 		title: site.title,
 		description: site.description,
-		images: [`/api/og-image/${encodeURIComponent(site.title)}`],
+		url: "/",
+		images: [ogImage(site.title)],
 	},
-	twitter: { card: "summary_large_image" },
+	twitter: {
+		card: "summary_large_image",
+		title: site.title,
+		description: site.description,
+		images: [ogImage(site.title)],
+	},
 	manifest: "/site.webmanifest",
 	formatDetection: { email: false, address: false, telephone: false },
 };

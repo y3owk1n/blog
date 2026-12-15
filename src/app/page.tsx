@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Fragment } from "react";
+import { JsonLd } from "@/components/json-ld";
 import { Markdown } from "@/components/markdown";
 import { Marker } from "@/components/marker";
 import { DatedRow, Section } from "@/components/section";
@@ -13,7 +14,7 @@ import {
 	type Project,
 } from "@/lib/content";
 import { formatMonth, formatYears } from "@/lib/format";
-import { site } from "@/lib/site";
+import { personId, site } from "@/lib/site";
 
 /** Tools as name, what it does, and one real command. Plugins share a row. */
 function OpenSource({ projects }: { projects: Project[] }) {
@@ -112,8 +113,43 @@ export default async function Home() {
 		getPosts(),
 	]);
 
+	const current = experiences.find((e) => !e.end);
+
 	return (
 		<>
+			<JsonLd
+				data={{
+					"@context": "https://schema.org",
+					"@type": "ProfilePage",
+					url: site.url,
+					name: site.title,
+					description: site.description,
+					inLanguage: "en",
+					mainEntity: {
+						"@type": "Person",
+						"@id": personId,
+						name: site.name,
+						url: site.url,
+						image: `${site.url}${site.photo}`,
+						description: site.description,
+						jobTitle: current?.role,
+						worksFor: current && {
+							"@type": "Organization",
+							name: current.company,
+							url: current.url,
+						},
+						knowsAbout: [
+							"Marketing strategy",
+							"Digital marketing",
+							"Growth marketing",
+							"Brand strategy",
+							"Marketing technology",
+							"Software development",
+						],
+						sameAs: [site.links.github, site.links.linkedin],
+					},
+				}}
+			/>
 			<header className="relative">
 				<Portrait />
 				<h1 className="display text-[clamp(3.75rem,15vw,8rem)]">

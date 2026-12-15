@@ -1,9 +1,10 @@
 import Link from "next/link";
+import { JsonLd } from "@/components/json-ld";
 import { Marker } from "@/components/marker";
 import { DatedRow } from "@/components/section";
 import { getPosts } from "@/lib/content";
 import { formatMonth } from "@/lib/format";
-import { pageMetadata, site } from "@/lib/site";
+import { pageMetadata, personId, site } from "@/lib/site";
 
 export const metadata = pageMetadata({
 	title: "Writing",
@@ -16,6 +17,26 @@ export default async function Posts() {
 
 	return (
 		<>
+			<JsonLd
+				data={{
+					"@context": "https://schema.org",
+					"@type": "Blog",
+					url: `${site.url}/posts`,
+					name: `Writing by ${site.name}`,
+					inLanguage: "en",
+					author: {
+						"@type": "Person",
+						"@id": personId,
+						name: site.name,
+					},
+					blogPost: posts.map((post) => ({
+						"@type": "BlogPosting",
+						headline: post.title,
+						url: `${site.url}/posts/${post.slug}`,
+						datePublished: post.date.toISOString(),
+					})),
+				}}
+			/>
 			<Link className="link text-mute" href="/">
 				{site.name}
 			</Link>

@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 
 export const site = {
+	photo: "/images/kyle-wong.png",
 	name: "Kyle Wong",
 	title: "Kyle Wong - Head of Marketing and Programmer",
 	description:
-		"Kyle Wong leads marketing at Parlo Tours in Malaysia, and writes code after hours.",
+		"Kyle Wong is Head of Marketing at Parlo Tours, a listed travel company in Malaysia. He sets marketing strategy by day and builds open source tools like Neru after hours.",
+	locale: "en_US",
 	url:
 		process.env.NODE_ENV === "development"
 			? "http://localhost:3000"
@@ -16,22 +18,48 @@ export const site = {
 	},
 };
 
-/** Metadata for one page, with an OG image of its title. */
+/** The id that ties every page's structured data to one person. */
+export const personId = `${site.url}/#person`;
+
+/** The OG image for a title, 1200 by 630. */
+export function ogImage(title: string) {
+	return {
+		url: `/api/og-image/${encodeURIComponent(title)}`,
+		width: 1200,
+		height: 630,
+		alt: title,
+	};
+}
+
+/**
+ * Metadata for one page. Next replaces openGraph rather than merging it
+ * with the layout's, so every page sets the shared fields again.
+ */
 export function pageMetadata({
 	title,
 	description,
 	path,
+	openGraph = { type: "website" },
 }: {
 	title: string;
 	description: string;
 	path: string;
+	openGraph?: NonNullable<Metadata["openGraph"]>;
 }): Metadata {
-	const image = `/api/og-image/${encodeURIComponent(title)}`;
+	const image = ogImage(title);
 	return {
 		title,
 		description,
 		alternates: { canonical: path },
-		openGraph: { title, description, url: path, images: [image] },
+		openGraph: {
+			...openGraph,
+			title,
+			description,
+			url: path,
+			siteName: site.name,
+			locale: site.locale,
+			images: [image],
+		},
 		twitter: {
 			card: "summary_large_image",
 			title,

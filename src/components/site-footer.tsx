@@ -2,9 +2,9 @@ import { ThemeToggle } from "@/components/theme-toggle";
 import { site } from "@/lib/site";
 
 const links = [
-	{ label: "GitHub", href: site.links.github },
-	{ label: "LinkedIn", href: site.links.linkedin },
-	{ label: "Source", href: site.links.source },
+	{ label: "GitHub", href: site.links.github, me: true },
+	{ label: "LinkedIn", href: site.links.linkedin, me: true },
+	{ label: "Source", href: site.links.source, me: false },
 ];
 
 export function SiteFooter() {
@@ -13,7 +13,11 @@ export function SiteFooter() {
 			<ul className="flex gap-5">
 				{links.map((l) => (
 					<li key={l.href}>
-						<a className="link" href={l.href}>
+						<a
+							className="link"
+							href={l.href}
+							rel={l.me ? "me" : undefined}
+						>
 							{l.label}
 						</a>
 					</li>
