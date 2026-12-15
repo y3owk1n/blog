@@ -36,7 +36,7 @@ Instrument Sans condensed and bold (`display`). Code is set in JetBrains
 Mono. The hero says both (`role` and `code` in `about.md`), and each
 section heading uses the voice of its content (`voice` on `Section`).
 Yellow (`--mark`) marks both: a highlighter stroke on the name
-(`.marker`) and a block cursor on the code line (`.cursor`).
+(`Marker`, where the letters switch to dark ink inside the stroke) and a block cursor on the code line (`.cursor`).
 
 - links fill with yellow on hover, like a marker, and instantly on focus
   (`link`)

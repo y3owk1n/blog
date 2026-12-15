@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Marker } from "@/components/marker";
 import { DatedRow } from "@/components/section";
 import { getPosts } from "@/lib/content";
 import { formatMonth } from "@/lib/format";
@@ -19,7 +20,7 @@ export default async function Posts() {
 				{site.name}
 			</Link>
 			<h1 className="display mt-10 mb-12 text-[clamp(3rem,11vw,6rem)]">
-				<span className="marker marker-load">Writing</span>
+				<Marker play="load" text="Writing" />
 			</h1>
 			<ol className="space-y-3">
 				{posts.map((post) => (

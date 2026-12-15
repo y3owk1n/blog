@@ -1,3 +1,4 @@
+import { Marker } from "@/components/marker";
 import { Typed } from "@/components/typed";
 
 const voices = {
@@ -22,7 +23,7 @@ export function Section({
 				{voice === "code" ? (
 					<Typed play="scroll" text={title} />
 				) : (
-					<span className="marker marker-scroll">{title}</span>
+					<Marker play="scroll" text={title} />
 				)}
 			</h2>
 			{children}

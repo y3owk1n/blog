@@ -115,6 +115,16 @@
 	background: var(--mark);
 }
 
+/* A dark copy of the text, shown only inside the stroke. */
+.marker::after {
+	content: attr(data-text) / "";
+	position: absolute;
+	inset: 0;
+	color: var(--mark-ink);
+	clip-path: inset(55% 0 10% 0);
+	pointer-events: none;
+}
+
 /* Posts and the about text, rendered from markdown. */
 @utility prose {
 	max-width: 36rem;
@@ -247,6 +257,15 @@
 	}
 }
 
+@keyframes draw-ink {
+	from {
+		clip-path: inset(55% 100% 10% 0);
+	}
+	to {
+		clip-path: inset(55% 0 10% 0);
+	}
+}
+
 @keyframes rise {
 	from {
 		opacity: 0;
@@ -303,6 +322,10 @@
 	animation: draw 700ms var(--ease-out) 150ms both;
 }
 
+.marker-load::after {
+	animation: draw-ink 700ms var(--ease-out) 150ms both;
+}
+
 .rise {
 	animation: rise 600ms var(--ease-out) 450ms both;
 }
@@ -328,6 +351,7 @@
 
 @supports (animation-timeline: view()) {
 	.marker-scroll::before,
+	.marker-scroll::after,
 	.typed-scroll .typed-text,
 	.typed-scroll .cursor {
 		animation-fill-mode: both;
@@ -337,6 +361,11 @@
 
 	.marker-scroll::before {
 		animation-name: draw;
+		animation-timing-function: linear;
+	}
+
+	.marker-scroll::after {
+		animation-name: draw-ink;
 		animation-timing-function: linear;
 	}
 
@@ -353,7 +382,9 @@
 
 @media (prefers-reduced-motion: reduce) {
 	.marker-load::before,
+	.marker-load::after,
 	.marker-scroll::before,
+	.marker-scroll::after,
 	.typed-load .typed-text,
 	.typed-load .cursor,
 	.typed-scroll .typed-text,

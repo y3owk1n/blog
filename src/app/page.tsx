@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Markdown } from "@/components/markdown";
+import { Marker } from "@/components/marker";
 import { DatedRow, Section } from "@/components/section";
 import { Typed } from "@/components/typed";
 import {
@@ -54,7 +55,7 @@ export default async function Home() {
 		<>
 			<header>
 				<h1 className="display text-[clamp(3.75rem,15vw,8rem)]">
-					<span className="marker marker-load">{site.name}</span>
+					<Marker play="load" text={site.name} />
 				</h1>
 				<p className="rise mt-7 font-medium text-[clamp(1.4rem,3.5vw,1.75rem)] leading-tight tracking-[-0.01em]">
 					{about.role}
