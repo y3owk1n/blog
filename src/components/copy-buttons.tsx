@@ -3,8 +3,8 @@
 import { useEffect } from "react";
 
 /**
- * Clicking a .copy button copies its data-copy text, or the code block
- * next to it, and says "copied" for a moment.
+ * Clicking a .copy button copies the code block next to it and says
+ * "copied" for a moment.
  */
 export function CopyButtons() {
 	useEffect(() => {
@@ -15,9 +15,7 @@ export function CopyButtons() {
 			);
 			if (!button) return;
 			const text =
-				button.dataset.copy ??
-				button.parentElement?.querySelector("pre")?.textContent ??
-				"";
+				button.parentElement?.querySelector("pre")?.textContent ?? "";
 			navigator.clipboard?.writeText(text.trimEnd()).then(() => {
 				button.textContent = "copied";
 				clearTimeout(timers.get(button));

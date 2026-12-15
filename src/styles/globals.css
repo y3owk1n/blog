@@ -292,7 +292,7 @@
 	}
 }
 
-/* A quiet "copy" in the code voice, on commands and code blocks. */
+/* A quiet "copy" in the code voice, on post code blocks. */
 .copy {
 	font-family: var(--font-mono);
 	font-size: 0.75rem;
