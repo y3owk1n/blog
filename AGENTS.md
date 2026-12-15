@@ -15,16 +15,25 @@ This file is the source of truth. `CLAUDE.md` is a symlink to it, so edit
 ## Layout
 
 ```text
-content/about.md          about text
+content/about.md          headline (frontmatter) and about text
 content/posts/*.md        posts, the file name is the URL slug
 content/projects/*.md     projects, the body is the description
 content/experiences/*.md  jobs, the body is the description
 src/lib/content.ts        loads and validates content (zod)
 src/lib/markdown.ts       markdown to HTML (GFM, shiki)
-src/app/(main)/           site routes: home, /posts, /posts/[slug]
+src/lib/site.ts           name, URL, links, per-page metadata
+src/app/                  routes: home, /posts, /posts/[slug]
 src/app/api/og-image/     OG image route
+src/components/           link hints, markdown, sections, footer
+src/styles/globals.css    colour tokens, prose styles, shiki themes
 public/images/            images for posts and projects
 ```
+
+Projects with a `repo` list under Open source, the rest under Client work.
+
+The site has one signature detail: press `f` and every visible link gets a
+home-row label, as in Neru (`src/components/link-hints.tsx`). Keep the rest
+plain. Light and dark follow the system.
 
 Frontmatter is validated by the schemas in `src/lib/content.ts`. A bad
 field fails the build. Renaming a post file changes its URL.
@@ -55,3 +64,21 @@ pnpm format
   in `.env.example`.
 - `pnpm-lock.yaml` and `oku.lock` change only as a side effect of a pnpm or
   oku command.
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->

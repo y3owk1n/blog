@@ -94,7 +94,16 @@ export const getExperiences = cache(async (): Promise<Experience[]> => {
 	return items.sort((a, b) => b.start.getTime() - a.start.getTime());
 });
 
+const aboutSchema = z.object({ headline: z.string() });
+
 export const getAbout = cache(
-	async (): Promise<string> =>
-		parse(await readFile(join(root, "about.md"), "utf8")).body,
+	async (): Promise<z.infer<typeof aboutSchema> & { body: string }> => {
+		const path = join(root, "about.md");
+		const { data, body } = parse(await readFile(path, "utf8"));
+		const result = aboutSchema.safeParse(data);
+		if (!result.success) {
+			throw new Error(`Invalid frontmatter in ${path}: ${result.error}`);
+		}
+		return { ...result.data, body };
+	},
 );

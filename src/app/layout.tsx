@@ -1,11 +1,80 @@
-export default function RootLayout({
-	children,
-}: {
-	children: React.ReactNode;
-}) {
+import type { Metadata, Viewport } from "next";
+import { Instrument_Sans, JetBrains_Mono } from "next/font/google";
+import Script from "next/script";
+import { LinkHints } from "@/components/link-hints";
+import { SiteFooter } from "@/components/site-footer";
+import { site } from "@/lib/site";
+import "@/styles/globals.css";
+
+const sans = Instrument_Sans({
+	subsets: ["latin"],
+	variable: "--font-instrument",
+});
+
+const mono = JetBrains_Mono({
+	subsets: ["latin"],
+	variable: "--font-jetbrains",
+});
+
+export const viewport: Viewport = {
+	themeColor: [
+		{ media: "(prefers-color-scheme: light)", color: "#f6f7f5" },
+		{ media: "(prefers-color-scheme: dark)", color: "#141918" },
+	],
+};
+
+export const metadata: Metadata = {
+	metadataBase: new URL(site.url),
+	title: { default: site.title, template: `%s - ${site.name}` },
+	description: site.description,
+	authors: [{ name: site.name, url: site.url }],
+	alternates: { canonical: "/" },
+	openGraph: {
+		type: "website",
+		locale: "en_US",
+		siteName: site.name,
+		title: site.title,
+		description: site.description,
+		images: [`/api/og-image/${encodeURIComponent(site.title)}`],
+	},
+	twitter: { card: "summary_large_image" },
+	icons: {
+		other: [
+			{
+				rel: "mask-icon",
+				url: "/safari-pinned-tab.svg",
+				color: "#1b2220",
+			},
+		],
+	},
+	manifest: "/site.webmanifest",
+	formatDetection: { email: false, address: false, telephone: false },
+};
+
+export default function RootLayout({ children }: LayoutProps<"/">) {
 	return (
-		<html lang="en" suppressHydrationWarning>
-			<body>{children}</body>
+		<html className={`${sans.variable} ${mono.variable}`} lang="en">
+			<body>
+				<a
+					className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:bg-mark focus:px-2 focus:text-mark-ink"
+					href="#content"
+				>
+					Skip to content
+				</a>
+				<div className="mx-auto max-w-[46rem] px-6 pt-16 pb-12 sm:px-10 sm:pt-24 lg:mr-auto lg:ml-[max(4rem,calc(50vw-34rem))]">
+					{/* biome-ignore lint/correctness/useUniqueElementIds: the skip link targets this one main */}
+					<main id="content">{children}</main>
+					<SiteFooter />
+				</div>
+				<LinkHints />
+				{process.env.NODE_ENV === "production" && (
+					<Script
+						data-website-id="420ddc93-aa75-44aa-89a8-096469720716"
+						src="https://5oddwdpyqe.kylewong.my/script.js"
+						strategy="lazyOnload"
+					/>
+				)}
+			</body>
 		</html>
 	);
 }

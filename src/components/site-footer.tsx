@@ -1,47 +1,30 @@
-import { siteConfig } from "@/lib/config";
-import { githubRepo } from "@/lib/constants";
+import { site } from "@/lib/site";
 
-function SiteFooter() {
+const links = [
+	{ label: "GitHub", href: site.links.github },
+	{ label: "LinkedIn", href: site.links.linkedin },
+	{ label: "Source", href: site.links.source },
+];
+
+export function SiteFooter() {
 	return (
-		<footer>
-			<p className="text-center text-sm leading-loose md:text-left">
-				Built by{" "}
-				<a
-					href={siteConfig.links.github}
-					target="_blank"
-					rel="noreferrer noopener"
-					className="group font-medium text-foreground transition-all duration-300 ease-in-out"
-				>
-					<span className="bg-linear-to-r from-foreground to-foreground bg-size-[0%_2px] bg-bottom-left bg-no-repeat pb-1 transition-all duration-500 ease-out group-hover:bg-size-[100%_2px]">
-						Kyle
-					</span>
-				</a>
-				. Hosted on{" "}
-				<a
-					href="https://vercel.com"
-					target="_blank"
-					rel="noreferrer noopener"
-					className="group font-medium text-foreground transition-all duration-300 ease-in-out"
-				>
-					<span className="bg-linear-to-r from-foreground to-foreground bg-size-[0%_2px] bg-bottom-left bg-no-repeat pb-1 transition-all duration-500 ease-out group-hover:bg-size-[100%_2px]">
-						Vercel
-					</span>
-				</a>
-				. The source code is available on{" "}
-				<a
-					href={githubRepo}
-					target="_blank"
-					rel="noreferrer noopener"
-					className="group font-medium text-foreground transition-all duration-300 ease-in-out"
-				>
-					<span className="bg-linear-to-r from-foreground to-foreground bg-size-[0%_2px] bg-bottom-left bg-no-repeat pb-1 transition-all duration-500 ease-out group-hover:bg-size-[100%_2px]">
-						GitHub
-					</span>
-				</a>
-				.
+		<footer className="mt-24 flex flex-wrap items-baseline justify-between gap-x-8 gap-y-3 border-t border-rule pt-6 text-sm text-mute">
+			<ul className="flex gap-5">
+				{links.map((l) => (
+					<li key={l.href}>
+						<a className="link" href={l.href}>
+							{l.label}
+						</a>
+					</li>
+				))}
+			</ul>
+			<p className="hidden [@media(hover:hover)]:block">
+				Press{" "}
+				<kbd className="rounded-[3px] bg-mark px-1 font-mono text-[0.75rem] font-semibold text-mark-ink">
+					f
+				</kbd>{" "}
+				to jump to any link.
 			</p>
 		</footer>
 	);
 }
-
-export default SiteFooter;
