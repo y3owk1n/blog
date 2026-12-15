@@ -1,43 +1,21 @@
----
 name: CI
+
 on:
     pull_request:
-        branches: ["*"]
+
+permissions:
+    contents: read
+
 jobs:
-    build:
+    check:
         runs-on: ubuntu-latest
-        permissions:
-            contents: write
         steps:
-            - name: Checkout
-              uses: actions/checkout@v4
-              with:
-                  repository: ${{ github.event.pull_request.head.repo.full_name }}
-                  ref: ${{ github.head_ref }}
-
-            - uses: pnpm/action-setup@v4
-            - uses: actions/setup-node@v4
-              with:
-                  node-version: 20
-                  cache: "pnpm"
-
-            - uses: actions/cache@v4
-              with:
-                  path: .turbo
-                  key: ${{ runner.os }}-turbo-${{ github.sha }}
-                  restore-keys: |
-                      ${{ runner.os }}-turbo-
-
-            - shell: bash
-              run: pnpm install
-
-            - name: Run Lint
-              run: pnpm lint
-
-            - name: Run Formatting
-              run: pnpm format
-
-            - name: Commit changes
-              uses: stefanzweifel/git-auto-commit-action@v4
-              with:
-                  commit_message: Apply formatting changes
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+            # The tag pins oku as well as the action.
+            - uses: y3owk1n/oku@v0.18.5
+              env:
+                  GITHUB_TOKEN: ${{ github.token }}
+            - run: pnpm install --frozen-lockfile
+            - run: pnpm exec biome ci .
+            - run: pnpm typecheck
+            - run: pnpm build
