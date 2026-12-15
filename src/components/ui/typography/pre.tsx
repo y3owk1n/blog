@@ -1,9 +1,6 @@
 import { cn } from "@/utils/cn";
 
-function Pre({
-	className,
-	...props
-}: React.HTMLAttributes<HTMLPreElement>): JSX.Element {
+function Pre({ className, ...props }: React.HTMLAttributes<HTMLPreElement>) {
 	return (
 		<pre
 			{...props}

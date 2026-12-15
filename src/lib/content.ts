@@ -1,4 +1,4 @@
-import { readFile, readdir } from "node:fs/promises";
+import { readdir, readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { cache } from "react";
 import YAML from "yaml";
@@ -17,15 +17,15 @@ const postSchema = z.object({
 
 const projectSchema = z.object({
 	name: z.string(),
-	url: z.string().url(),
-	repo: z.string().url().optional(),
+	url: z.url(),
+	repo: z.url().optional(),
 	image: z.string().optional(),
 });
 
 const experienceSchema = z.object({
 	role: z.string(),
 	company: z.string(),
-	url: z.string().url(),
+	url: z.url(),
 	start: date,
 	end: date.optional(),
 	tags: z.array(z.string()).default([]),
@@ -51,7 +51,7 @@ function parse(source: string): { data: unknown; body: string } {
 	};
 }
 
-async function collection<T extends z.ZodTypeAny>(
+async function collection<T extends z.ZodType<object>>(
 	dir: string,
 	schema: T,
 ): Promise<(z.infer<T> & { slug: string; body: string })[]> {
@@ -64,7 +64,9 @@ async function collection<T extends z.ZodTypeAny>(
 			const { data, body } = parse(await readFile(path, "utf8"));
 			const result = schema.safeParse(data);
 			if (!result.success) {
-				throw new Error(`Invalid frontmatter in ${path}: ${result.error}`);
+				throw new Error(
+					`Invalid frontmatter in ${path}: ${result.error}`,
+				);
 			}
 			return { ...result.data, slug: file.replace(/\.md$/, ""), body };
 		}),

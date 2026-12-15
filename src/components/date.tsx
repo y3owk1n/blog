@@ -1,6 +1,6 @@
 import dayjs from "dayjs";
 
-function PublishedDate({ date }: { date: Date }): JSX.Element {
+function PublishedDate({ date }: { date: Date }) {
 	return (
 		<time dateTime={date.toISOString()}>
 			{dayjs(date).format("MMMM D, YYYY")}

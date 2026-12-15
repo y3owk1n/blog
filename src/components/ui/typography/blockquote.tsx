@@ -1,10 +1,10 @@
-import { cn } from "@/utils/cn";
 import type React from "react";
+import { cn } from "@/utils/cn";
 
 function Blockquote({
 	className,
 	...props
-}: React.HTMLAttributes<HTMLElement>): JSX.Element {
+}: React.HTMLAttributes<HTMLElement>) {
 	return (
 		<blockquote
 			{...props}

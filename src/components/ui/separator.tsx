@@ -1,8 +1,8 @@
 "use client";
 
-import { cn } from "@/utils/cn";
 import * as SeparatorPrimitive from "@radix-ui/react-separator";
 import * as React from "react";
+import { cn } from "@/utils/cn";
 
 const Separator = React.forwardRef<
 	React.ElementRef<typeof SeparatorPrimitive.Root>,
@@ -18,9 +18,7 @@ const Separator = React.forwardRef<
 			orientation={orientation}
 			className={cn(
 				"bg-slate-200 dark:bg-slate-800",
-				orientation === "horizontal"
-					? "h-[1px] w-full"
-					: "h-full w-[1px]",
+				orientation === "horizontal" ? "h-px w-full" : "h-full w-px",
 				className,
 			)}
 			{...props}

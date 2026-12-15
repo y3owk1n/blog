@@ -1,7 +1,6 @@
 import type { MetadataRoute } from "next";
 import { getPosts } from "@/lib/content";
 
-
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 	const dateNow = new Date();
 

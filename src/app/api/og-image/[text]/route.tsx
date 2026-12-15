@@ -1,12 +1,10 @@
-import { ImageResponse } from "@vercel/og";
-
-export const runtime = "edge";
+import { ImageResponse } from "next/og";
 
 export async function GET(
 	_request: Request,
-	{ params }: { params: { text?: string } },
+	{ params }: RouteContext<"/api/og-image/[text]">,
 ): Promise<ImageResponse> {
-	const text = params.text;
+	const { text } = await params;
 
 	return new ImageResponse(
 		<div

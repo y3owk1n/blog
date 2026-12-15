@@ -1,6 +1,6 @@
 import { renderMarkdown } from "@/lib/markdown";
 
-async function Markdown({ source }: { source: string }): Promise<JSX.Element> {
+async function Markdown({ source }: { source: string }) {
 	const html = await renderMarkdown(source);
 	return (
 		<div

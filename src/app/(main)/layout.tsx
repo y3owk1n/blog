@@ -4,11 +4,11 @@ import SiteHeader from "@/components/site-header";
 import SkipToContent from "@/components/skip-to-content";
 import { siteConfig } from "@/lib/config";
 import "@/styles/globals.css";
-import { cn } from "@/utils/cn";
-import { getBaseUrl } from "@/utils/get-base-url";
 import type { Metadata } from "next";
 import { Inter as FontSans } from "next/font/google";
 import Script from "next/script";
+import { cn } from "@/utils/cn";
+import { getBaseUrl } from "@/utils/get-base-url";
 import RootProviders from "./root-providers";
 
 export const viewport = {
@@ -95,7 +95,7 @@ export default function RootLayout({
 	children,
 }: {
 	children: React.ReactNode;
-}): JSX.Element {
+}) {
 	const isDev = process.env.NODE_ENV === "development";
 
 	return (
@@ -116,7 +116,7 @@ export default function RootLayout({
 			>
 				<RootProviders>
 					<CustomCursor />
-					<div className="mx-auto min-h-screen max-w-screen-xl px-6 py-12 font-sans md:px-12 md:py-20 lg:px-24 lg:py-0">
+					<div className="mx-auto min-h-screen max-w-(--breakpoint-xl) px-6 py-12 font-sans md:px-12 md:py-20 lg:px-24 lg:py-0">
 						<SkipToContent />
 						<div className="lg:flex lg:justify-between lg:gap-4">
 							<SiteHeader />

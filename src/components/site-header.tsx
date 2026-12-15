@@ -1,13 +1,13 @@
+import { AiFillGithub, AiFillLinkedin } from "react-icons/ai";
 import { siteConfig } from "@/lib/config";
 import { cn } from "@/utils/cn";
-import { AiFillGithub, AiFillLinkedin } from "react-icons/ai";
 import DarkModeToggle from "./dark-mode-toggle";
 import SiteNav from "./site-nav";
 import TraworldHover from "./traworld-hover";
 import { Avatar, AvatarFallback, AvatarImage } from "./ui/avatar";
 import { buttonVariants } from "./ui/button";
 
-function SiteHeader(): JSX.Element {
+function SiteHeader() {
 	return (
 		<header className="lg:sticky lg:top-0 lg:flex lg:max-h-screen lg:w-1/2 lg:flex-col lg:justify-between lg:py-24">
 			<div>

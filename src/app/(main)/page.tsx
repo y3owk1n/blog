@@ -3,7 +3,7 @@ import Experiences from "@/components/homepage/experiences";
 import Posts from "@/components/homepage/posts";
 import Projects from "@/components/homepage/projects";
 
-function Page(): JSX.Element {
+function Page() {
 	return (
 		<>
 			<About />

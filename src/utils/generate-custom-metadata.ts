@@ -1,5 +1,5 @@
-import { siteConfig } from "@/lib/config";
 import type { Metadata } from "next";
+import { siteConfig } from "@/lib/config";
 import { getBaseUrl } from "./get-base-url";
 
 export function generateCustomMetadata({

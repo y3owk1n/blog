@@ -7,23 +7,29 @@
 	},
 	"files": {
 		"ignoreUnknown": true,
-		"ignore": [
-			"node_modules/**",
-			".turbo/**",
-			".next/**",
-			"public/**",
-			"dist/**",
-			"next-env.d.ts",
-			"*.lock",
-			"*.log",
-			".gitignore",
-			".npmignore",
-			".DS_store",
-			".eslintignore"
+		"includes": [
+			"**",
+			"!**/node_modules",
+			"!**/.turbo",
+			"!**/.next",
+			"!**/public",
+			"!**/dist",
+			"!**/next-env.d.ts",
+			"!**/*.lock",
+			"!**/*.log",
+			"!**/.gitignore",
+			"!**/.npmignore",
+			"!**/.DS_store",
+			"!**/.eslintignore",
+			"!**/*.md"
 		]
 	},
-	"organizeImports": {
-		"enabled": true
+	"assist": {
+		"actions": {
+			"source": {
+				"organizeImports": "on"
+			}
+		}
 	},
 	"formatter": {
 		"enabled": true,
@@ -35,10 +41,26 @@
 	"linter": {
 		"enabled": true,
 		"rules": {
-			"recommended": true,
+			"preset": "recommended",
 			"a11y": {
 				"noSvgWithoutTitle": "off"
 			}
 		}
-	}
+	},
+	"css": {
+		"parser": {
+			"tailwindDirectives": true
+		}
+	},
+	"overrides": [
+		{
+			"includes": ["pnpm-workspace.yaml"],
+			"yaml": {
+				"formatter": {
+					"indentWidth": 2,
+					"quoteStyle": "single"
+				}
+			}
+		}
+	]
 }

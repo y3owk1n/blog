@@ -1,3 +1,4 @@
+import { CalendarDaysIcon } from "@heroicons/react/20/solid";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import {
 	HoverCard,
@@ -5,9 +6,8 @@ import {
 	HoverCardTrigger,
 } from "@/components/ui/hover-card";
 import { LinkTag } from "@/components/ui/typography/link-tag";
-import { CalendarDaysIcon } from "@heroicons/react/20/solid";
 
-function TraworldHover(): JSX.Element {
+function TraworldHover() {
 	return (
 		<HoverCard>
 			<HoverCardTrigger asChild>

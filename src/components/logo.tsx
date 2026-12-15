@@ -4,7 +4,7 @@ interface LogoProps {
 	className?: string;
 }
 
-export function Logo({ className }: LogoProps): JSX.Element {
+export function Logo({ className }: LogoProps) {
 	return (
 		<svg
 			xmlns="http://www.w3.org/2000/svg"

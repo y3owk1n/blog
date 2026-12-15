@@ -1,11 +1,9 @@
+import { ChevronLeftIcon } from "@heroicons/react/20/solid";
+import Link from "next/link";
 import { siteConfig } from "@/lib/config";
+import { getPosts } from "@/lib/content";
 import { cn } from "@/utils/cn";
 import { generateCustomMetadata } from "@/utils/generate-custom-metadata";
-import { ChevronLeftIcon } from "@heroicons/react/20/solid";
-import { getPosts } from "@/lib/content";
-import Link from "next/link";
-
-// export const runtime = "edge";
 
 const title = "Post List";
 const description = "A list for all my blogs and sharings";
@@ -22,7 +20,7 @@ export const metadata = generateCustomMetadata({
 	slug,
 });
 
-async function Page(): Promise<JSX.Element> {
+async function Page() {
 	const sortedPostsData = await getPosts();
 	return (
 		<section id="posts" className="space-y-4">
@@ -45,7 +43,7 @@ async function Page(): Promise<JSX.Element> {
 				{sortedPostsData.map((post) => (
 					<li
 						key={post.slug}
-						className="mb-12 transition-all duration-100 lg:hover:!opacity-100 lg:group-hover/container:opacity-50"
+						className="mb-12 transition-all duration-100 lg:hover:opacity-100! lg:group-hover/container:opacity-50"
 					>
 						<Link
 							href={`/posts/${post.slug}`}

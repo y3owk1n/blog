@@ -1,7 +1,7 @@
 import Markdown from "@/components/markdown";
 import { getAbout } from "@/lib/content";
 
-async function About(): Promise<JSX.Element> {
+async function About() {
 	return (
 		<section className="space-y-4">
 			<h2

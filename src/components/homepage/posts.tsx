@@ -1,7 +1,7 @@
-import { getPosts } from "@/lib/content";
 import Link from "next/link";
+import { getPosts } from "@/lib/content";
 
-async function Posts(): Promise<JSX.Element> {
+async function Posts() {
 	const sortedPostsData = await getPosts();
 
 	const firstThreePosts = sortedPostsData.slice(0, 3);
@@ -18,7 +18,7 @@ async function Posts(): Promise<JSX.Element> {
 				{firstThreePosts.map((post) => (
 					<li
 						key={post.slug}
-						className="mb-12 transition-all duration-100 lg:hover:!opacity-100 lg:group-hover/container:opacity-50"
+						className="mb-12 transition-all duration-100 lg:hover:opacity-100! lg:group-hover/container:opacity-50"
 					>
 						<Link
 							href={`/posts/${post.slug}`}
@@ -44,7 +44,7 @@ async function Posts(): Promise<JSX.Element> {
 				className="group font-medium text-foreground transition-all duration-300 ease-in-out"
 				href="/posts"
 			>
-				<span className="bg-gradient-to-r from-foreground to-foreground bg-[length:0%_2px] bg-left-bottom bg-no-repeat pb-1 transition-all duration-500 ease-out group-hover:bg-[length:100%_2px]">
+				<span className="bg-linear-to-r from-foreground to-foreground bg-size-[0%_2px] bg-bottom-left bg-no-repeat pb-1 transition-all duration-500 ease-out group-hover:bg-size-[100%_2px]">
 					More Posts
 				</span>
 			</Link>

@@ -4,7 +4,7 @@ function LinkTag({
 	className,
 	children,
 	...props
-}: React.AnchorHTMLAttributes<HTMLAnchorElement>): JSX.Element {
+}: React.AnchorHTMLAttributes<HTMLAnchorElement>) {
 	return (
 		<a
 			{...props}
@@ -14,7 +14,7 @@ function LinkTag({
 		>
 			<span
 				className={cn(
-					"w-fit bg-gradient-to-r from-foreground to-foreground bg-[length:0%_2px] bg-left-bottom bg-no-repeat pb-1 transition-all duration-500 ease-out group-hover:bg-[length:100%_2px]",
+					"w-fit bg-linear-to-r from-foreground to-foreground bg-size-[0%_2px] bg-bottom-left bg-no-repeat pb-1 transition-all duration-500 ease-out group-hover:bg-size-[100%_2px]",
 					className,
 				)}
 			>

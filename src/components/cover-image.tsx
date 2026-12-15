@@ -1,6 +1,6 @@
-import { cn } from "@/utils/cn";
 import Image from "next/image";
 import Link from "next/link";
+import { cn } from "@/utils/cn";
 import { AspectRatio } from "./ui/aspect-ratio";
 
 interface CoverImageProps {
@@ -10,12 +10,7 @@ interface CoverImageProps {
 	isEager?: boolean;
 }
 
-function CoverImage({
-	title,
-	src,
-	slug,
-	isEager = false,
-}: CoverImageProps): JSX.Element {
+function CoverImage({ title, src, slug, isEager = false }: CoverImageProps) {
 	const image = (
 		<AspectRatio ratio={2 / 1}>
 			<Image
@@ -23,7 +18,7 @@ function CoverImage({
 				loading={isEager ? "eager" : "lazy"}
 				className={cn(
 					"object-cover",
-					"rounded-md shadow-sm",
+					"rounded-md shadow-xs",
 					slug && "transition-shadow duration-200 hover:shadow-lg",
 				)}
 				alt={`Cover Image for ${title}`}

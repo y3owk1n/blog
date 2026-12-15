@@ -1,9 +1,9 @@
 "use client";
 
-import { cn } from "@/utils/cn";
 import Link from "next/link";
 import { useParams } from "next/navigation";
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
+import { cn } from "@/utils/cn";
 
 const nav = [
 	{ fragment: "#about", label: "About" },
@@ -12,11 +12,11 @@ const nav = [
 	{ fragment: "#posts", label: "Posts" },
 ];
 
-function SiteNav(): JSX.Element {
+function SiteNav() {
 	const [hash, setHash] = useState("");
 	const params = useParams();
 
-	// biome-ignore lint/correctness/useExhaustiveDependencies: <explanation>
+	// biome-ignore lint/correctness/useExhaustiveDependencies: re-read the hash when params change
 	useEffect(() => {
 		setHash(window.location.hash);
 	}, [params]);
@@ -32,7 +32,7 @@ function SiteNav(): JSX.Element {
 						>
 							<span
 								className={cn(
-									"bg-gradient-to-r from-muted-foreground to-muted-foreground bg-[length:0%_2px] bg-left-bottom bg-no-repeat pb-1 text-muted-foreground transition-all duration-500 ease-out group-hover:bg-[length:100%_2px]",
+									"bg-linear-to-r from-muted-foreground to-muted-foreground bg-size-[0%_2px] bg-bottom-left bg-no-repeat pb-1 text-muted-foreground transition-all duration-500 ease-out group-hover:bg-size-[100%_2px]",
 									hash === item.fragment &&
 										"from-foreground to-foreground text-foreground",
 								)}

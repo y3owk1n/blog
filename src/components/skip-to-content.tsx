@@ -1,7 +1,6 @@
 import Link from "next/link";
-import React from "react";
 
-function SkipToContent(): JSX.Element {
+function SkipToContent() {
 	return (
 		<Link
 			href="/#content"

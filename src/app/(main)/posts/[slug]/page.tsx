@@ -1,27 +1,17 @@
+import { ChevronLeftIcon } from "@heroicons/react/20/solid";
+import Link from "next/link";
+import { notFound } from "next/navigation";
 import PublishedDate from "@/components/date";
 import Markdown from "@/components/markdown";
 import { getPost, getPosts } from "@/lib/content";
 import { cn } from "@/utils/cn";
-import { ChevronLeftIcon } from "@heroicons/react/20/solid";
-import Link from "next/link";
-import { notFound } from "next/navigation";
 
-// export const runtime = "edge";
-
-interface PageProps {
-	params: {
-		slug: string;
-	};
-}
-
-export async function generateStaticParams(): Promise<PageProps["params"][]> {
+export async function generateStaticParams(): Promise<{ slug: string }[]> {
 	return (await getPosts()).map(({ slug }) => ({ slug }));
 }
 
-export default async function Page({
-	params,
-}: PageProps): Promise<JSX.Element> {
-	const slug = params.slug;
+export default async function Page({ params }: PageProps<"/posts/[slug]">) {
+	const { slug } = await params;
 	const post = await getPost(slug);
 
 	if (!post) {

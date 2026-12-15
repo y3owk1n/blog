@@ -1,8 +1,7 @@
 import { siteConfig } from "@/lib/config";
 import { githubRepo } from "@/lib/constants";
-import React from "react";
 
-function SiteFooter(): JSX.Element {
+function SiteFooter() {
 	return (
 		<footer>
 			<p className="text-center text-sm leading-loose md:text-left">
@@ -13,7 +12,7 @@ function SiteFooter(): JSX.Element {
 					rel="noreferrer noopener"
 					className="group font-medium text-foreground transition-all duration-300 ease-in-out"
 				>
-					<span className="bg-gradient-to-r from-foreground to-foreground bg-[length:0%_2px] bg-left-bottom bg-no-repeat pb-1 transition-all duration-500 ease-out group-hover:bg-[length:100%_2px]">
+					<span className="bg-linear-to-r from-foreground to-foreground bg-size-[0%_2px] bg-bottom-left bg-no-repeat pb-1 transition-all duration-500 ease-out group-hover:bg-size-[100%_2px]">
 						Kyle
 					</span>
 				</a>
@@ -24,7 +23,7 @@ function SiteFooter(): JSX.Element {
 					rel="noreferrer noopener"
 					className="group font-medium text-foreground transition-all duration-300 ease-in-out"
 				>
-					<span className="bg-gradient-to-r from-foreground to-foreground bg-[length:0%_2px] bg-left-bottom bg-no-repeat pb-1 transition-all duration-500 ease-out group-hover:bg-[length:100%_2px]">
+					<span className="bg-linear-to-r from-foreground to-foreground bg-size-[0%_2px] bg-bottom-left bg-no-repeat pb-1 transition-all duration-500 ease-out group-hover:bg-size-[100%_2px]">
 						Vercel
 					</span>
 				</a>
@@ -35,7 +34,7 @@ function SiteFooter(): JSX.Element {
 					rel="noreferrer noopener"
 					className="group font-medium text-foreground transition-all duration-300 ease-in-out"
 				>
-					<span className="bg-gradient-to-r from-foreground to-foreground bg-[length:0%_2px] bg-left-bottom bg-no-repeat pb-1 transition-all duration-500 ease-out group-hover:bg-[length:100%_2px]">
+					<span className="bg-linear-to-r from-foreground to-foreground bg-size-[0%_2px] bg-bottom-left bg-no-repeat pb-1 transition-all duration-500 ease-out group-hover:bg-size-[100%_2px]">
 						GitHub
 					</span>
 				</a>
