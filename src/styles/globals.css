@@ -78,21 +78,25 @@
 	}
 }
 
-/* A block cursor, as in Neovim's normal mode. */
-@keyframes blink {
-	50% {
-		opacity: 0;
-	}
+/* Big condensed headings, set like campaign type. */
+@utility display {
+	font-weight: 700;
+	font-stretch: 75%;
+	letter-spacing: -0.02em;
+	line-height: 0.95;
 }
 
-.cursor {
-	display: inline-block;
-	width: 0.55em;
-	height: 0.82em;
-	margin-left: 0.08em;
-	vertical-align: -0.04em;
-	background: var(--mark);
-	animation: blink 1.1s steps(1) infinite;
+/* A highlighter stroke behind the text. */
+.marker {
+	background: linear-gradient(
+		transparent 55%,
+		var(--mark) 55%,
+		var(--mark) 90%,
+		transparent 90%
+	);
+	box-decoration-break: clone;
+	-webkit-box-decoration-break: clone;
+	padding: 0 0.05em;
 }
 
 /* Posts and the about text, rendered from markdown. */
@@ -214,8 +218,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-	.hint,
-	.cursor {
+	.hint {
 		animation: none;
 	}
 }

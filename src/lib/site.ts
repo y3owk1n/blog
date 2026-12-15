@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 
 export const site = {
 	name: "Kyle Wong",
-	title: "Kyle Wong - Digital Marketer, Web Developer.",
+	title: "Kyle Wong - Head of Marketing",
 	description:
-		"Kyle Wong is a digital marketer and web developer based in Malaysia.",
+		"Kyle Wong leads marketing at Traworld in Malaysia, and builds open-source tools on the side.",
 	url:
 		process.env.NODE_ENV === "development"
 			? "http://localhost:3000"

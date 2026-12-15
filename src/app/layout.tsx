@@ -8,6 +8,7 @@ import "@/styles/globals.css";
 
 const sans = Instrument_Sans({
 	subsets: ["latin"],
+	axes: ["wdth"],
 	variable: "--font-instrument",
 });
 
