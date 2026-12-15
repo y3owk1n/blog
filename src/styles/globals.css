@@ -60,7 +60,7 @@
 
 @utility link {
 	text-decoration-line: underline;
-	text-decoration-color: var(--rule);
+	text-decoration-color: color-mix(in oklab, currentColor 35%, transparent);
 	text-decoration-thickness: 1px;
 	text-underline-offset: 0.2em;
 	transition: text-decoration-color 120ms;
