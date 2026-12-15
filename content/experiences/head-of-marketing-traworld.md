@@ -1,15 +1,15 @@
 ---
-role: Head Of Marketing
+role: Head of Marketing
 company: Traworld
 url: https://www.traworld.com
 start: 2022-08-01
 end: 2026-09-30
 tags:
-  - Digital Marketing & Strategy
-  - Google & Facebook Ads
-  - Social Media
-  - Budget Planning
-  - Team Management
+  - Marketing Strategy
+  - Budget Ownership
+  - Brand Direction
+  - Growth Planning
+  - Team Leadership
 ---
 
-Handle big to small marketing matters from social media, branding, digital ads to event planning & coordination in the company. Work on some tech aspects of things if required. Participate, advise and plan on company future marketing, goals and directions.
+Owned the marketing strategy, budget and team for a fast-growing corporate culture B2B provider. Set the direction across brand, digital, social and events, and shaped the company's growth plans with the leadership team. Promoted from Senior Digital Marketer.

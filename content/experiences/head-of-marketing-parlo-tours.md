@@ -1,5 +1,5 @@
 ---
-role: Head Of Marketing
+role: Head of Marketing
 company: Parlo Tours
 url: https://parlotours.com.my
 start: 2026-10-01

@@ -5,11 +5,10 @@ url: https://www.legend-park.com
 start: 2019-01-01
 end: 2020-06-30
 tags:
-  - Digital Marketing & Strategy
-  - Google & Facebook Ads
-  - Social Media
-  - Sales
+  - Sales & Marketing
+  - Partnerships
+  - China Market
   - Event Management
 ---
 
-Manage and execute every sales and marketing plan of a Virtual Reality Theme Park business in Macau - Legend Heroes Park. As working in an international business company, I had a chance to connect and work with a lot of big companies, such as Samsung HK, AirAsia, Klook, and involves in various China Marketing Strategies.
+Planned and ran sales and marketing for a virtual reality theme park in Macau, including campaigns for the China market and partnerships with companies such as Samsung HK, AirAsia and Klook.
