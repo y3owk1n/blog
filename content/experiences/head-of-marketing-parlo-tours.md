@@ -4,11 +4,11 @@ company: Parlo Tours
 url: https://parlotours.com.my
 start: 2026-10-01
 tags:
+  - Marketing Strategy
   - Marketing Transformation
-  - Digital Marketing & Strategy
-  - Brand & Positioning
+  - Brand Direction
   - Partnerships
-  - Team Management
+  - Team Leadership
 ---
 
-Lead marketing across group and private tours, corporate travel and partnerships. Moving the company from traditional travel agency marketing to a modern approach.
+Set the marketing strategy and direction across group and private tours, corporate travel and partnerships. Leading the company's shift from traditional travel agency marketing to a modern approach, and directing the brand and website.

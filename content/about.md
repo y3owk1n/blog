@@ -4,7 +4,7 @@ role: Head of Marketing at Parlo Tours.
 code: Programmer after hours.
 ---
 
-Hey there! I'm a 34-year-old technology enthusiast who's currently engaged. I have a real passion for combining marketing and technology to create amazing experiences that drive results. Over the past seven years, I've been working in the data-driven Growth and Digital Marketing world, and I've helped to drive revenue growth across a range of industries. Most recently, I joined [**Parlo Tours**](https://parlotours.com.my/), a listed travel company in Malaysia, after four years leading marketing at [**Traworld**](https://www.traworld.com/). My job there is to take its marketing from the traditional travel agency playbook to a modern one.
+Hey there! I'm a 34-year-old technology enthusiast who's currently engaged. I have a real passion for combining marketing and technology to create amazing experiences that drive results. Over the past seven years, I've been working in the data-driven Growth and Digital Marketing world, and I've helped to drive revenue growth across a range of industries. Most recently, I joined [**Parlo Tours**](https://parlotours.com.my/), a listed travel company in Malaysia, after four years leading marketing at [**Traworld**](https://www.traworld.com/). I lead its marketing strategy, taking the company from the traditional travel agency playbook to a modern one.
 
 My approach to marketing is to take a full-funnel and holistic view of things. I use marketing technology, automation, and analytics to optimize the customer experience throughout their entire lifecycle. This allows me to deliver 1:1 hyper-personalized campaigns at scale.
 
