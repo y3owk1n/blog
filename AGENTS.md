@@ -63,8 +63,8 @@ and a block cursor on the code line (`.cursor`).
 - a post title's underline fills as you read (`.read-mark`)
 - post headings get a `#` on hover that copies the section link
   (`anchors` on `Markdown`, `HeadingLinks`)
-- the footer shows my time in Malaysia, the console has a note for
-  people who read the source
+- the footer shows my time in Malaysia (asleep from 1am to 7am), the
+  console has a note for people who read the source
 - the home page prints as a CV ("Print" in `globals.css`)
 - the 404 suggests the closest post (`DidYouMean`)
 - visitors from LinkedIn, GitHub and the like get a hello above the name,

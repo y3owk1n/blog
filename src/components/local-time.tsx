@@ -9,6 +9,18 @@ const clock = new Intl.DateTimeFormat("en-GB", {
 	timeZone: "Asia/Kuala_Lumpur",
 });
 
+const hour = new Intl.DateTimeFormat("en-GB", {
+	hour: "numeric",
+	hourCycle: "h23",
+	timeZone: "Asia/Kuala_Lumpur",
+});
+
+// From 1am to 7am a reply can wait.
+const asleep = (date: Date) => {
+	const h = Number(hour.format(date));
+	return h >= 1 && h < 7;
+};
+
 /** My time of day, so a visitor knows when I'm likely to reply. */
 export function LocalTime() {
 	const [now, setNow] = useState<Date>();
@@ -25,5 +37,10 @@ export function LocalTime() {
 
 	// The page is static, so the time only exists in the browser.
 	if (!now) return null;
-	return <p>{clock.format(now).toLowerCase()} in Malaysia</p>;
+	return (
+		<p>
+			{clock.format(now).toLowerCase()} in Malaysia
+			{asleep(now) ? ", I'm probably asleep" : ""}
+		</p>
+	);
 }
