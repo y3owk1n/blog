@@ -3,6 +3,7 @@ role: Head Of Marketing
 company: Traworld
 url: https://www.traworld.com
 start: 2022-08-01
+end: 2026-09-30
 tags:
   - Digital Marketing & Strategy
   - Google & Facebook Ads
