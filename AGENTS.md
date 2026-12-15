@@ -21,13 +21,23 @@ content/projects/*.md     projects, the body is the description
 content/experiences/*.md  jobs, the body is the description
 src/lib/content.ts        loads and validates content (zod)
 src/lib/markdown.ts       markdown to HTML (GFM, shiki)
-src/lib/site.ts           name, URL, links, per-page metadata
-src/app/                  routes: home, /posts, /posts/[slug]
+src/lib/site.ts           name, URL, links, pageMetadata, ogImage
+src/lib/theme.ts          head script that sets data-theme before paint
+src/app/                  routes: home, /posts, /posts/[slug], 404
+src/app/feed.xml/         RSS, every post in full
+src/app/llms.txt/         plain summary for AI assistants
 src/app/api/og-image/     OG image route
-src/components/           link hints, markdown, sections, footer
+src/components/           link hints, markdown, sections, theme toggle,
+                          JSON-LD, footer
 src/styles/globals.css    colour tokens, prose styles, shiki themes
-public/images/            images for posts and projects
+public/images/            images for posts and projects, the portrait
+scripts/halftone.mjs      redraws the portrait as halftone SVGs
 ```
+
+SEO: every page sets its metadata with `pageMetadata`, because Next
+replaces `openGraph` rather than merging it with the layout's. The home
+page carries a ProfilePage and Person (`personId`), posts carry a
+BlogPosting, via `JsonLd`.
 
 Projects with a `repo` list under Open source, the rest under Client work.
 Open source tools have a `command` (one real example from the README)
