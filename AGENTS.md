@@ -30,6 +30,9 @@ public/images/            images for posts and projects
 ```
 
 Projects with a `repo` list under Open source, the rest under Client work.
+Open source tools have a `command` (one real example from the README)
+and an `order`, Neru first. Repos without a `command` share one
+`*.nvim` row.
 
 The site has two voices, one per side of the work. Marketing is set in
 Instrument Sans condensed and bold (`display`). Code is set in JetBrains

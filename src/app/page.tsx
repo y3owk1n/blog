@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Fragment } from "react";
 import { Markdown } from "@/components/markdown";
 import { Marker } from "@/components/marker";
 import { DatedRow, Section } from "@/components/section";
@@ -13,17 +14,51 @@ import {
 import { formatMonth, formatYears } from "@/lib/format";
 import { site } from "@/lib/site";
 
+/** Tools as name, what it does, and one real command. Plugins share a row. */
 function OpenSource({ projects }: { projects: Project[] }) {
+	const tools = projects
+		.filter((p) => p.command)
+		.sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
+	const plugins = projects.filter((p) => !p.command);
+	const row = "grid gap-x-6 gap-y-1 sm:grid-cols-[7rem_1fr]";
 	return (
-		<ul className="grid gap-x-8 gap-y-5 sm:grid-cols-2">
-			{projects.map((p) => (
-				<li key={p.slug}>
-					<a className="link font-medium text-[0.94rem]" href={p.url}>
+		<ul className="space-y-6">
+			{tools.map((p) => (
+				<li className={row} key={p.slug}>
+					<a
+						className="link justify-self-start font-medium font-mono"
+						href={p.url}
+					>
 						{p.name}
 					</a>
-					<p className="text-mute text-sm">{p.body}</p>
+					<div>
+						<p>{p.body}</p>
+						<code className="mt-1 block pl-[2ch] font-mono text-mute text-sm [text-indent:-2ch]">
+							<span aria-hidden>$ </span>
+							{p.command}
+						</code>
+					</div>
 				</li>
 			))}
+			<li className={row}>
+				<span className="font-mono text-mute">*.nvim</span>
+				<div>
+					<p>{plugins.length} plugins for Neovim.</p>
+					<p className="mt-1 font-mono text-sm">
+						{plugins.map((p, i) => (
+							<Fragment key={p.slug}>
+								{i > 0 && ", "}
+								<a
+									className="link whitespace-nowrap"
+									href={p.url}
+								>
+									{p.name.replace(/\.nvim$/, "")}
+								</a>
+							</Fragment>
+						))}
+					</p>
+				</div>
+			</li>
 		</ul>
 	);
 }

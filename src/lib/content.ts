@@ -20,6 +20,9 @@ const projectSchema = z.object({
 	url: z.url(),
 	repo: z.url().optional(),
 	image: z.string().optional(),
+	// Open source tools only. One real command, and where it sits in the list.
+	command: z.string().optional(),
+	order: z.number().int().optional(),
 });
 
 const experienceSchema = z.object({
