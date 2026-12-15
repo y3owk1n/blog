@@ -1,0 +1,81 @@
+/* Shown when someone opens /feed.xml in a browser. Feed readers ignore it. */
+rss {
+	--paper: #f6f7f5;
+	--ink: #1b2220;
+	--mute: #5d6964;
+	--rule: #dde2df;
+	--mark: #f3d54e;
+	display: block;
+	max-width: 38rem;
+	margin: 0 auto;
+	padding: 4rem 1.5rem 6rem;
+	font: 400 1.0625rem/1.6 ui-sans-serif, system-ui, sans-serif;
+	background: var(--paper);
+	color: var(--ink);
+}
+
+@media (prefers-color-scheme: dark) {
+	rss {
+		--paper: #141918;
+		--ink: #e3e8e5;
+		--mute: #8d9a95;
+		--rule: #29312f;
+		--mark: #e9c843;
+	}
+}
+
+channel > *,
+item > * {
+	display: none;
+}
+
+channel > title {
+	display: block;
+	width: fit-content;
+	font-weight: 800;
+	font-stretch: condensed;
+	font-size: clamp(2.25rem, 8vw, 3.5rem);
+	line-height: 1.05;
+	background: linear-gradient(var(--mark), var(--mark)) 0 90% / 100% 0.3em
+		no-repeat;
+}
+
+channel > description {
+	display: block;
+	margin-top: 1.25rem;
+	color: var(--mute);
+}
+
+channel > description::after {
+	content: "This is an RSS feed. Paste this page's address into a feed reader to get new posts as they come out.";
+	display: block;
+	margin-top: 1.25rem;
+	color: var(--ink);
+}
+
+item {
+	display: block;
+	margin-top: 2rem;
+	padding-top: 2rem;
+	border-top: 1px solid var(--rule);
+}
+
+item > title {
+	display: block;
+	font-weight: 600;
+	font-size: 1.15rem;
+	line-height: 1.35;
+}
+
+item > link {
+	display: block;
+	margin-top: 0.25rem;
+	font: 0.8rem/1.5 ui-monospace, monospace;
+	color: var(--mute);
+	overflow-wrap: anywhere;
+}
+
+item > description {
+	display: block;
+	margin-top: 0.5rem;
+}
