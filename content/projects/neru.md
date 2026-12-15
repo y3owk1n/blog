@@ -5,4 +5,4 @@ repo: https://github.com/y3owk1n/neru
 image: /images/projects/neru.jpg
 ---
 
-Keyboard-driven navigation for macOS - Navigate and click without touching your mouse 🖱️ Open source alternative to homerow, vimac, shortcat and mouseless in macos.
+Hints, grids and vim keys for your whole desktop. Click anything in any app without touching the mouse.
