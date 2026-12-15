@@ -30,7 +30,14 @@ export const metadata: Metadata = {
 	title: { default: site.title, template: `%s - ${site.name}` },
 	description: site.description,
 	authors: [{ name: site.name, url: site.url }],
-	alternates: { canonical: "/" },
+	alternates: {
+		canonical: "/",
+		types: {
+			"application/rss+xml": [
+				{ url: "/feed.xml", title: `Writing by ${site.name}` },
+			],
+		},
+	},
 	openGraph: {
 		type: "profile",
 		firstName: "Kyle",

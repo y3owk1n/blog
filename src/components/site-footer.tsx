@@ -4,6 +4,7 @@ import { site } from "@/lib/site";
 const links = [
 	{ label: "GitHub", href: site.links.github, me: true },
 	{ label: "LinkedIn", href: site.links.linkedin, me: true },
+	{ label: "RSS", href: "/feed.xml", me: false },
 	{ label: "Source", href: site.links.source, me: false },
 ];
 
