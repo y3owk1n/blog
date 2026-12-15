@@ -95,7 +95,7 @@ export const metadata: Metadata = {
 function Portrait() {
 	const img = "h-full w-auto";
 	return (
-		<div className="pointer-events-none mb-6 h-28 sm:absolute sm:top-0 sm:right-0 sm:mb-0 sm:h-64">
+		<div className="pointer-events-none mb-6 h-28 md:absolute md:inset-y-0 md:right-0 md:mb-0 md:h-auto">
 			<Image
 				alt="Kyle Wong"
 				className={`${img} dark:hidden`}
