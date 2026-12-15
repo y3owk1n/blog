@@ -40,6 +40,14 @@ function OpenSource({ projects }: { projects: Project[] }) {
 						<code className="mt-1 block pl-[2ch] font-mono text-mute text-sm [text-indent:-2ch]">
 							<span aria-hidden>$ </span>
 							{p.command}
+							<button
+								aria-live="polite"
+								className="copy ml-[1.5ch]"
+								data-copy={p.command}
+								type="button"
+							>
+								copy
+							</button>
 						</code>
 					</div>
 				</li>

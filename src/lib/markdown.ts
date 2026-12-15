@@ -18,7 +18,45 @@ const base = unified()
 
 const plain = base().use(rehypeStringify);
 
-// Posts get an id and a # link on every heading.
+type Node = {
+	type: string;
+	tagName?: string;
+	properties?: Record<string, unknown>;
+	children?: Node[];
+};
+
+// Wrap each code block with a copy button (CopyButtons does the copying).
+function copyButtons() {
+	const wrap = (node: Node) => {
+		node.children = node.children?.map((child) => {
+			if (child.tagName !== "pre") {
+				wrap(child);
+				return child;
+			}
+			return {
+				type: "element",
+				tagName: "div",
+				properties: { className: ["code"] },
+				children: [
+					child,
+					{
+						type: "element",
+						tagName: "button",
+						properties: {
+							type: "button",
+							className: ["copy"],
+							ariaLive: "polite",
+						},
+						children: [{ type: "text", value: "copy" } as Node],
+					},
+				],
+			};
+		});
+	};
+	return wrap;
+}
+
+// Posts get an id and a # link on every heading, and copyable code.
 const withAnchors = base()
 	.use(rehypeSlug)
 	.use(rehypeAutolinkHeadings, {
@@ -26,6 +64,7 @@ const withAnchors = base()
 		properties: { className: ["anchor"], ariaHidden: "true", tabIndex: -1 },
 		content: { type: "text", value: "#" },
 	})
+	.use(copyButtons)
 	.use(rehypeStringify);
 
 /** Render trusted markdown from the repo to HTML. */

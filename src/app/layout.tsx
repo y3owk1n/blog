@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Instrument_Sans, JetBrains_Mono } from "next/font/google";
 import { ConsoleNote } from "@/components/console-note";
+import { CopyButtons } from "@/components/copy-buttons";
 import { LinkHints } from "@/components/link-hints";
 import { SiteFooter } from "@/components/site-footer";
 import { ogImage, site } from "@/lib/site";
@@ -77,6 +78,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
 				</div>
 				<LinkHints />
 				<ConsoleNote />
+				<CopyButtons />
 			</body>
 		</html>
 	);

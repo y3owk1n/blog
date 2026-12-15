@@ -291,6 +291,33 @@
 	}
 }
 
+/* A quiet "copy" in the code voice, on commands and code blocks. */
+.copy {
+	font-family: var(--font-mono);
+	font-size: 0.75rem;
+	color: var(--mute);
+	cursor: pointer;
+	transition: color 150ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+	.copy:hover {
+		color: var(--ink);
+	}
+}
+
+.code {
+	position: relative;
+}
+
+.code > .copy {
+	position: absolute;
+	top: 0.6em;
+	right: 0.7em;
+	padding: 0 0.3em;
+	background: var(--paper);
+}
+
 /* shiki writes both themes as variables, pick one by the color scheme. */
 .shiki,
 .shiki span {
@@ -561,5 +588,9 @@
 	.link,
 	.prose a {
 		text-decoration: none;
+	}
+
+	.copy {
+		display: none;
 	}
 }
