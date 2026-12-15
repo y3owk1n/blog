@@ -16,7 +16,7 @@ export const formatDay = (date: Date): string => day.format(date);
 /** Mar 2025 */
 export const formatMonth = (date: Date): string => month.format(date);
 
-/** 2021–2022, or 2022–now when there is no end. */
+/** Year range, ending in "now" when there is no end. */
 export function formatYears(start: Date, end?: Date): string {
 	const from = start.getUTCFullYear();
 	if (!end) return `${from}–now`;

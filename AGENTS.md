@@ -47,21 +47,23 @@ the command with `oku exec --`.
 pnpm install
 pnpm dev
 pnpm build
+pnpm typecheck
 pnpm lint      # biome
 pnpm format
 ```
 
 ## Git
 
-- Each commit is one logical change and passes `pnpm build` and `pnpm lint`.
+- Each commit is one logical change and passes `pnpm build`,
+  `pnpm typecheck` and `pnpm lint`.
 - Never push unless asked.
 - A pushed tag deploys to production on Vercel
   (`.github/workflows/production-by-tag.yml`). Never create a tag.
 
 ## Off-limits
 
-- `.env` files: never commit, print or copy values. Document a new variable
-  in `.env.example`.
+- `.env` files: never commit, print or copy values. The site needs no
+  environment variables today.
 - `pnpm-lock.yaml` and `oku.lock` change only as a side effect of a pnpm or
   oku command.
 
