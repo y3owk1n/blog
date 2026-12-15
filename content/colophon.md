@@ -25,6 +25,7 @@ A photo of me, redrawn as halftone dots like a portrait in a printed ad. A small
 - Mistype a post's address and the 404 page guesses what you meant.
 - Print the home page and you get a CV.
 - Open the browser console. There's a note for you.
+- Run `curl -L kylewong.my` in a terminal and you get a card instead of HTML.
 - Open the RSS feed in a browser and it reads like a page, not a wall of XML.
 
 ## Under the hood

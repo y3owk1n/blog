@@ -27,6 +27,7 @@ src/lib/theme.ts          head script that sets data-theme before paint
 src/app/                  routes: home, /posts, /posts/[slug], /colophon, 404
 src/app/feed.xml/         RSS, every post in full (styled by public/feed.css)
 src/app/llms.txt/         plain summary for AI assistants
+src/app/card.txt/         text card for curl (rewrite in next.config.mjs)
 src/app/api/og-image/     share card: marker name, title, portrait
 src/components/           link hints, markdown, sections, portrait,
                           theme toggle, JSON-LD, footer
@@ -71,6 +72,8 @@ and a block cursor on the code line (`.cursor`).
   once per visit (`Hello`)
 - a post title moves from the list into the post heading (`TitleMorph`,
   a React `ViewTransition`)
+- `curl` on the home page gets a text card in the site's colours. The
+  domain redirects, so it takes `curl -L kylewong.my`
 - the feed has a CSS stylesheet (`public/feed.css`) so it reads as a page
   in a browser. Browsers dropped XSLT, so keep it CSS. It is served as
   `application/xml` because Firefox downloads `application/rss+xml`
