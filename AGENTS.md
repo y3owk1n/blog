@@ -15,7 +15,8 @@ This file is the source of truth. `CLAUDE.md` is a symlink to it, so edit
 ## Layout
 
 ```text
-content/about.md          hero lines (frontmatter) and about text
+content/about.md          hero lines and the now line (frontmatter), about text
+content/colophon.md       how the site is made, at /colophon
 content/posts/*.md        posts, the file name is the URL slug
 content/projects/*.md     projects, the body is the description
 content/experiences/*.md  jobs, the body is the description
@@ -23,7 +24,7 @@ src/lib/content.ts        loads and validates content (zod)
 src/lib/markdown.ts       markdown to HTML (GFM, shiki)
 src/lib/site.ts           name, URL, links, pageMetadata, ogImage
 src/lib/theme.ts          head script that sets data-theme before paint
-src/app/                  routes: home, /posts, /posts/[slug], 404
+src/app/                  routes: home, /posts, /posts/[slug], /colophon, 404
 src/app/feed.xml/         RSS, every post in full
 src/app/llms.txt/         plain summary for AI assistants
 src/app/api/og-image/     share card: marker name, title, portrait
@@ -65,6 +66,11 @@ and a block cursor on the code line (`.cursor`).
 - the footer shows my time in Malaysia, the console has a note for
   people who read the source
 - the home page prints as a CV ("Print" in `globals.css`)
+- the 404 suggests the closest post (`DidYouMean`)
+- visitors from LinkedIn, GitHub and the like get a hello above the name,
+  once per visit (`Hello`)
+
+The colophon lists these. Update it when you add or remove one.
 
 Motion follows the voices, all in CSS (`globals.css`, "Motion"). The
 hero plays once on load: the stroke draws, the role rises, the code
