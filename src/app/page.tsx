@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { Fragment } from "react";
 import { JsonLd } from "@/components/json-ld";
 import { Markdown } from "@/components/markdown";
 import { Marker } from "@/components/marker";
+import { Portrait } from "@/components/portrait";
 import { DatedRow, Section } from "@/components/section";
 import { Typed } from "@/components/typed";
 import {
@@ -90,31 +90,6 @@ export const metadata: Metadata = {
 	}),
 	title: { absolute: site.title },
 };
-
-/** The photo as halftone dots, in ink for light mode and in light for dark. */
-function Portrait() {
-	const img = "h-full w-auto";
-	return (
-		<div className="pointer-events-none mb-6 h-28 md:absolute md:inset-y-0 md:right-0 md:mb-0 md:h-auto">
-			<Image
-				alt="Kyle Wong"
-				className={`${img} dark:hidden print:!block`}
-				height={568}
-				priority
-				src="/images/portrait-light.svg"
-				width={352}
-			/>
-			<Image
-				alt="Kyle Wong"
-				className={`${img} hidden dark:block print:!hidden`}
-				height={568}
-				priority
-				src="/images/portrait-dark.svg"
-				width={352}
-			/>
-		</div>
-	);
-}
 
 export default async function Home() {
 	const [about, experiences, projects, posts] = await Promise.all([

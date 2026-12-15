@@ -132,6 +132,42 @@
 	pointer-events: none;
 }
 
+/*
+ * The portrait's loupe. It follows the mouse and shows the dots under it
+ * at 2.5x (src/components/portrait.tsx sets the position).
+ */
+.loupe {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 6rem;
+	height: 6rem;
+	border: 1px solid var(--ink);
+	border-radius: 50%;
+	background: var(--paper) url(/images/portrait-light.svg) no-repeat;
+	opacity: 0;
+	scale: 0.95;
+	pointer-events: none;
+	transition:
+		opacity 150ms var(--ease-out),
+		scale 150ms var(--ease-out);
+}
+
+[data-theme="dark"] .loupe {
+	background-image: url(/images/portrait-dark.svg);
+}
+
+.loupe[data-on] {
+	opacity: 1;
+	scale: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.loupe {
+		scale: 1;
+	}
+}
+
 /* Posts and the about text, rendered from markdown. */
 @utility prose {
 	max-width: 36rem;
