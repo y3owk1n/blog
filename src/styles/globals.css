@@ -53,6 +53,12 @@
 		color: var(--mark-ink);
 	}
 
+	/* Text a link quotes (#:~:text=) gets the marker too. */
+	::target-text {
+		background: var(--mark);
+		color: var(--mark-ink);
+	}
+
 	:focus-visible {
 		outline: 2px solid var(--ink);
 		outline-offset: 3px;
