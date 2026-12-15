@@ -8,7 +8,7 @@ export const site = {
 	url:
 		process.env.NODE_ENV === "development"
 			? "http://localhost:3000"
-			: "https://kylewong.my",
+			: "https://www.kylewong.my",
 	links: {
 		github: "https://github.com/y3owk1n",
 		linkedin: "https://www.linkedin.com/in/kyle-wong-958a58115/",
