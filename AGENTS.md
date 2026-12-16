@@ -30,7 +30,7 @@ src/app/feed.xml/         RSS, every post in full (styled by public/feed.css)
 src/app/llms.txt/         plain summary for AI assistants
 src/app/card.txt/         text card for curl (rewrite in next.config.mjs)
 src/app/api/og-image/     share card: marker name, title, portrait
-src/components/           link hints, markdown, sections, portrait,
+src/components/           trail, link hints, markdown, sections, portrait,
                           theme toggle, JSON-LD, footer
 assets/                   fonts for the share card (static TTF)
 src/styles/globals.css    colour tokens, prose styles, shiki themes

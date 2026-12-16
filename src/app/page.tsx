@@ -14,13 +14,34 @@ import {
 	getExperiences,
 	getPosts,
 	getProjects,
+	type Post,
 	type Project,
+	topicSlug,
 } from "@/lib/content";
 import { formatMonth, formatYears } from "@/lib/format";
 import { pageMetadata, personId, site } from "@/lib/site";
 
+/** A link to a tool's posts, when it has any. */
+function PostCount({ topic, count }: { topic: string; count: number }) {
+	if (!count) return null;
+	return (
+		<Link
+			className="link block w-fit text-mute text-sm"
+			href={`/posts/topic/${topicSlug(topic)}`}
+		>
+			{count} {count === 1 ? "post" : "posts"}
+		</Link>
+	);
+}
+
 /** Tools as name, what it does, and one real command. Plugins share a row. */
-function OpenSource({ projects }: { projects: Project[] }) {
+function OpenSource({
+	projects,
+	posts,
+}: {
+	projects: Project[];
+	posts: Post[];
+}) {
 	const tools = projects
 		.filter((p) => p.command)
 		.sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
@@ -30,12 +51,21 @@ function OpenSource({ projects }: { projects: Project[] }) {
 		<ul className="space-y-6">
 			{tools.map((p) => (
 				<li className={row} key={p.slug}>
-					<a
-						className="link justify-self-start font-medium font-mono"
-						href={p.url}
-					>
-						{p.name}
-					</a>
+					<div>
+						<a className="link font-medium font-mono" href={p.url}>
+							{p.name}
+						</a>
+						<PostCount
+							count={
+								posts.filter(
+									(post) =>
+										topicSlug(post.topic) ===
+										topicSlug(p.name)
+								).length
+							}
+							topic={p.name}
+						/>
+					</div>
 					<div>
 						<p>{p.body}</p>
 						<code className="mt-1 block pl-[2ch] font-mono text-mute text-sm [text-indent:-2ch]">
@@ -208,7 +238,10 @@ export default async function Home() {
 			</Section>
 
 			<Section title="Open source" voice="code">
-				<OpenSource projects={projects.filter((p) => p.repo)} />
+				<OpenSource
+					posts={posts}
+					projects={projects.filter((p) => p.repo)}
+				/>
 			</Section>
 
 			<Section className="print:hidden" title="Writing">

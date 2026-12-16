@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Marker } from "@/components/marker";
 import { PostRow } from "@/components/post-row";
-import { getPosts, topicSlug } from "@/lib/content";
+import { Trail } from "@/components/trail";
+import { getPosts, getProjects, topicSlug } from "@/lib/content";
 import { pageMetadata, site } from "@/lib/site";
 
 export const dynamicParams = false;
@@ -41,15 +41,26 @@ export default async function Topic({
 	const { topic } = await params;
 	const found = await getTopic(topic);
 	if (!found) notFound();
+	// A topic named after a tool shows what the tool is.
+	const project = (await getProjects()).find(
+		(p) => topicSlug(p.name) === topic
+	);
 
 	return (
 		<>
-			<Link className="link text-mute" href="/posts">
-				Writing
-			</Link>
-			<h1 className="display mt-10 mb-12 text-[clamp(3rem,11vw,6rem)]">
+			<Trail items={[{ label: "Writing", href: "/posts" }]} />
+			<h1 className="display mt-10 text-[clamp(3rem,11vw,6rem)]">
 				<Marker play="load" text={found.name} />
 			</h1>
+			{project ? (
+				<p className="mt-6 max-w-[36rem]">
+					{project.body}{" "}
+					<a className="link whitespace-nowrap" href={project.url}>
+						{project.repo ? "Source on GitHub" : "Website"}
+					</a>
+				</p>
+			) : null}
+			<div className="mt-12" />
 			<ol className="space-y-3">
 				{found.posts.map((post) => (
 					<PostRow key={post.slug} post={post} showTopic={false} />

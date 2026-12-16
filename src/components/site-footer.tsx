@@ -3,6 +3,7 @@ import { ThemeToggle } from "@/components/theme-toggle";
 import { site } from "@/lib/site";
 
 const links = [
+	{ label: "Writing", href: "/posts", me: false },
 	{ label: "GitHub", href: site.links.github, me: true },
 	{ label: "LinkedIn", href: site.links.linkedin, me: true },
 	{ label: "RSS", href: "/feed.xml", me: false },

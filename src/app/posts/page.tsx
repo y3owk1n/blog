@@ -1,7 +1,7 @@
-import Link from "next/link";
 import { JsonLd } from "@/components/json-ld";
 import { Marker } from "@/components/marker";
 import { PostRow } from "@/components/post-row";
+import { Trail } from "@/components/trail";
 import { getPosts } from "@/lib/content";
 import { pageMetadata, personId, site } from "@/lib/site";
 
@@ -36,9 +36,7 @@ export default async function Posts() {
 					})),
 				}}
 			/>
-			<Link className="link text-mute" href="/">
-				{site.name}
-			</Link>
+			<Trail />
 			<h1 className="display mt-10 mb-12 text-[clamp(3rem,11vw,6rem)]">
 				<Marker play="load" text="Writing" />
 			</h1>

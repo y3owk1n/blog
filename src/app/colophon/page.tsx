@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { HeadingLinks } from "@/components/heading-links";
 import { JsonLd } from "@/components/json-ld";
 import { Markdown } from "@/components/markdown";
 import { Marker } from "@/components/marker";
+import { Trail } from "@/components/trail";
 import { getPage } from "@/lib/content";
 import { pageMetadata, personId, site } from "@/lib/site";
 
@@ -35,9 +35,7 @@ export default async function Colophon() {
 					},
 				}}
 			/>
-			<Link className="link text-mute" href="/">
-				{site.name}
-			</Link>
+			<Trail />
 			<h1 className="display mt-10 mb-10 text-[clamp(3rem,11vw,6rem)]">
 				<Marker play="load" text={page.title} />
 			</h1>
