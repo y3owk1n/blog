@@ -5,7 +5,7 @@ import { HeadingLinks } from "@/components/heading-links";
 import { JsonLd } from "@/components/json-ld";
 import { Markdown } from "@/components/markdown";
 import { TitleMorph } from "@/components/title-morph";
-import { getPost, getPosts } from "@/lib/content";
+import { getPost, getPosts, topicSlug } from "@/lib/content";
 import { formatDay } from "@/lib/format";
 import { ogImage, pageMetadata, personId, site } from "@/lib/site";
 
@@ -103,6 +103,13 @@ export default async function Post({ params }: PageProps<"/posts/[slug]">) {
 					<time dateTime={post.date.toISOString()}>
 						{formatDay(post.date)}
 					</time>
+					<span className="mx-2">·</span>
+					<Link
+						className="link"
+						href={`/posts/topic/${topicSlug(post.topic)}`}
+					>
+						{post.topic}
+					</Link>
 				</p>
 			</header>
 			<Markdown anchors source={post.body} />

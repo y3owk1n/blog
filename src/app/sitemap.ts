@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { getPosts } from "@/lib/content";
+import { getPosts, topicSlug } from "@/lib/content";
 import { site } from "@/lib/site";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
@@ -12,5 +12,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 			url: `${site.url}/posts/${post.slug}`,
 			lastModified: post.date,
 		})),
+		...[...new Set(posts.map((post) => topicSlug(post.topic)))].map(
+			(topic) => ({ url: `${site.url}/posts/topic/${topic}` })
+		),
 	];
 }

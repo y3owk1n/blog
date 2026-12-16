@@ -88,6 +88,11 @@ export const getPosts = cache(async (): Promise<Post[]> => {
 		.sort((a, b) => b.date.getTime() - a.date.getTime());
 });
 
+/** A topic's URL segment, "Neru" to "neru". */
+export function topicSlug(topic: string): string {
+	return topic.toLowerCase().replace(/\s+/g, "-");
+}
+
 export const getPost = cache(
 	async (slug: string): Promise<Post | undefined> =>
 		(await getPosts()).find((post) => post.slug === slug)

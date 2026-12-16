@@ -24,7 +24,8 @@ src/lib/content.ts        loads and validates content (zod)
 src/lib/markdown.ts       markdown to HTML (GFM, shiki)
 src/lib/site.ts           name, URL, links, pageMetadata, ogImage
 src/lib/theme.ts          head script that sets data-theme before paint
-src/app/                  routes: home, /posts, /posts/[slug], /colophon, 404
+src/app/                  routes: home, /posts, /posts/[slug],
+                          /posts/topic/[topic], /colophon, 404
 src/app/feed.xml/         RSS, every post in full (styled by public/feed.css)
 src/app/llms.txt/         plain summary for AI assistants
 src/app/card.txt/         text card for curl (rewrite in next.config.mjs)
