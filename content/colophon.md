@@ -13,6 +13,8 @@ Marketing speaks in Instrument Sans, condensed and bold, set big like campaign t
 
 One colour does all the marking. On the marketing side it's a highlighter stroke, on my name and on any link you hover. On the code side it's a block cursor, like Vim's normal mode. Select some text, or follow a link that quotes a sentence here, and that gets the marker too.
 
+One colour with one job means nothing competes with it. If it's yellow, it's there to be looked at.
+
 ## The portrait
 
 A photo of me, redrawn as halftone dots like a portrait in a printed ad. A small script in the repo places every dot. With a mouse, hover it and a loupe shows the dots up close.
@@ -30,6 +32,6 @@ A photo of me, redrawn as halftone dots like a portrait in a printed ad. A small
 
 ## Under the hood
 
-Every page is static. Posts are plain markdown files in the repo, with no CMS, no analytics and no cookies. It's built with Next.js and Tailwind CSS, hosted on Vercel, with the tools pinned by oku. The motion is all CSS, and it stays still when your system asks for reduced motion.
+Every page is static. Posts are plain markdown files in the repo, with no CMS, no analytics and no cookies. I track people for a living. I don't like being tracked myself, so I don't do it to you. It's built with Next.js and Tailwind CSS, hosted on Vercel, with the tools pinned by oku. The motion is all CSS, and it stays still when your system asks for reduced motion. Keyboard actions never animate, because someone pressing keys wants the result, not a show.
 
 The source is [on GitHub](https://github.com/y3owk1n/blog).
