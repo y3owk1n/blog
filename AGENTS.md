@@ -98,6 +98,37 @@ production build, the feed, the sitemap and `llms.txt`.
 Frontmatter is validated by the schemas in `src/lib/content.ts`. A bad
 field fails the build. Renaming a post file changes its URL.
 
+## Writing posts
+
+A post is Kyle sharing what he thinks and what he learned, in the first
+person and the plain voice of `about.md`. It reads like telling a friend,
+not like a changelog. `why-i-built-neru.md` is the model.
+
+- Start from Kyle's view. Before writing, suggest short answers to a few
+  questions (why it mattered, what bothered him, what surprised him, what
+  he'd tell someone doing the same, who it's for) and let him correct them.
+  Repos show what happened, never why.
+- Lead with the idea, not the timeline. Open on the problem as the reader
+  would feel it. Each section is something the reader learns, with Kyle's
+  story as the example.
+- Explain the mechanism (what the accessibility tree is, why a compositor
+  does X) so a reader who never uses the tool still learns something.
+- Keep the log out. A post needs few dates and commit quotes, and only where
+  they add something. Every fact still has to be true, so check it against
+  the repo or its docs.
+- Date a post when its story happened, and write as of that date. Leave out
+  anything later, and link only to earlier posts.
+- No speed or volume stats (commits per day, "built in a week"). They read
+  as vibe-coded.
+- Say plainly what is unmerged, unsolved or fragile.
+- Tell, don't sell. No install steps, calls to action or feature lists. Use
+  a code block only when the reader needs it.
+- A title can hook, as long as the post delivers on it. The `topic` (the
+  tool or side of the work, such as Neru, oku or Marketing) shows before
+  it in lists and gives the context.
+- Punctuation is commas and full stops, with no em dashes or semicolons.
+- New posts start as `draft: true`, and Kyle flips them.
+
 ## Commands
 
 Tools are pinned in `oku.toml`. When `node` or `pnpm` is not on PATH, prefix
