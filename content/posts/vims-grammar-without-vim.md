@@ -3,7 +3,6 @@ title: Vim's keys are a grammar, so I could take them with me
 description: How Vim's operators, motions, counts and text objects combine into a small language, why that language needs almost nothing from the editor around it, and what happened when I pulled it out so Neru could edit text read off the screen.
 date: 2026-12-14
 topic: fude
-draft: true
 ---
 
 Once Vim's keys are in your hands, you stop thinking about them. `ciw` changes a word, `dap` deletes a paragraph, `.` does it again. Then you click into a text box anywhere else, and they're gone, and your fingers type them anyway.

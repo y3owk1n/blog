@@ -3,7 +3,6 @@ title: Why my Wayland hotkeys took 600 ms to start listening
 description: On Wayland, Neru's modes appeared the moment you pressed the hotkey, then ignored you for up to 600 milliseconds. Why an app can't simply listen for a hotkey there, and what it took to remove the wait.
 date: 2026-09-13
 topic: Neru
-draft: true
 ---
 
 You press a hotkey, a [Neru](/posts/why-i-built-neru) mode appears, and you start typing a label. On Wayland, for a while, the mode was on screen at once but didn't start listening for somewhere between 100 and 600 milliseconds, and your first keys went to the app behind it.

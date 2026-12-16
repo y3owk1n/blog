@@ -3,7 +3,6 @@ title: Nix got three things right, and I still left
 description: What Nix actually gives you, the store, the lock and rollback, what it costs on a Mac, and why I kept wanting the first three after I'd had enough of the rest.
 date: 2026-10-04
 topic: oku
-draft: true
 ---
 
 Most people set up a new laptop from memory. You install the tools you remember, copy a few dotfiles, and spend the next month finding out what you forgot. Then the two machines you own drift apart a little more each week.

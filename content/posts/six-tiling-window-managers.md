@@ -3,7 +3,6 @@ title: I tried six tiling window managers. What I wanted was Spaces.
 description: What a tiling window manager has to give up to work on a Mac, why I kept switching between them, and the one small feature I kept rebuilding.
 date: 2026-07-12
 topic: mimi
-draft: true
 ---
 
 If you drive your Mac from the keyboard, you probably want what I wanted. Every app has a place, and one key takes you there. You don't click the Dock, and you don't swipe across five desktops looking for the window you left somewhere.

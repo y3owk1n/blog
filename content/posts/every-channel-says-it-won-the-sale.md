@@ -3,7 +3,6 @@ title: Every channel says it won the sale
 description: Why the sales each ad platform reports add up to more than you made, how attribution windows, view-through and last click get there, and why the first number I look at is what it cost to win a customer.
 date: 2026-11-08
 topic: Marketing
-draft: true
 ---
 
 Take every ad platform you run, add up the sales each one says it brought in last month, and compare the total with the orders you actually took. If you run more than one channel, the platforms' total is usually higher, sometimes by a lot.

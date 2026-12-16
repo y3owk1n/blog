@@ -3,7 +3,6 @@ title: Your docs are lying to new contributors
 description: A review of a newcomer's first hour in Neru came back with two lists, what other projects have that we don't, and what our docs said that wasn't true. Only the false things cost a newcomer an evening.
 date: 2026-08-16
 topic: Neru
-draft: true
 ---
 
 Think about the first hour with a project you've never touched. You clone it, open the contributor guide, and run the command it gives you to see what the project can do. In Neru, that command was `just --list`, and next to `build` it printed "X11/Wayland native backends). Windows currently builds with CGO disabled." The sentence started halfway through.

@@ -3,7 +3,6 @@ title: I wanted Vimium for my whole Mac
 description: Why I wanted to drive my Mac from the keyboard, why a scripting runtime was the wrong home for it, and why the simplest mode ended up first.
 date: 2025-11-16
 topic: Neru
-draft: true
 ---
 
 My hands stay on the keyboard almost all day. I live in a terminal and in an editor with Vim keys, so the mouse is the one move that breaks the flow. One trip costs very little. I find the cursor, aim, click, then find my place on the keys again. Do that a few hundred times a day and it wears on you, in a way you only notice once it's gone.

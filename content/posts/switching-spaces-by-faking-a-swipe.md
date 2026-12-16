@@ -3,7 +3,6 @@ title: macOS won't let apps switch Spaces, so mimi fakes a swipe
 description: How Spaces work on a Mac, why no app can switch them, how mimi gets around it by pretending to be a trackpad, and what happened when the macOS 27 beta stopped believing it.
 date: 2026-08-30
 topic: mimi
-draft: true
 ---
 
 You can swipe to the next desktop on a Mac, and you can turn on a shortcut that does the same. What you can't do is write a program that says "go to Space 3". macOS has no public function for it. If you want a key that jumps straight to a Space, you have to get there some other way.

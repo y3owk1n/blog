@@ -3,7 +3,6 @@ title: A package manager with no packages
 description: A package registry does quiet work you never see, like reviewing recipes and pulling bad versions. oku has no registry, so it had to pick up some of that work and refuse the rest out loud.
 date: 2026-10-25
 topic: oku
-draft: true
 ---
 
 When you type `brew install` or `npm install`, you're trusting more than the tool. You're trusting that the name points at the right project, that someone checked the recipe, and that if a bad version went out this morning, someone has already taken it down. I didn't think about any of that until I built a package manager without it.

@@ -3,7 +3,6 @@ title: Apple's OCR is great. Linux doesn't ship one.
 description: Reading a screen so you can click it is a different job from reading a document. Why Neru needed one engine for that job on three platforms, why Apple's Vision is the bar it has to meet, and where it still falls short.
 date: 2026-11-29
 topic: yomi
-draft: true
 ---
 
 [Neru](/posts/why-i-built-neru) puts a label on anything you can click. When an app leaves its accessibility tree empty, Neru takes a picture of the window and reads the text.

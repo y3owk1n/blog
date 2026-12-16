@@ -3,7 +3,6 @@ title: I quit tiling window managers. Now a Python file tiles my Mac.
 description: I missed having my windows laid out for me, but not someone else's idea of where they go. So mimi runs the layout and I own it, as a short program in my dotfiles.
 date: 2026-12-06
 topic: mimi
-draft: true
 ---
 
 Every tiling window manager has opinions about where your windows go. When yours differ in one small way, you have two choices. Live with it, or find a manager whose opinions are closer. I took the second choice for two years, and [wrote about it](/posts/six-tiling-window-managers) when I finally stopped and settled on plain Spaces with a few keys from mimi.

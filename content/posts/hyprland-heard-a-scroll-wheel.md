@@ -3,7 +3,6 @@ title: One fake keypress sent Hyprland through every workspace
 description: In September I picked a key for Neru to tap on Wayland because it meant nothing. On Hyprland, a key that means nothing can look exactly like a scroll wheel.
 date: 2026-12-16
 topic: Neru
-draft: true
 ---
 
 Hold Super on Hyprland with Omarchy's defaults, open a Neru mode, and watch the workspaces go by. One, two, three, about a tenth of a second each, all the way to the last. The mode opens there, nowhere near where you were.
