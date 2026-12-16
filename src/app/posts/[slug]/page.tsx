@@ -41,7 +41,8 @@ export default async function Post({ params }: PageProps<"/posts/[slug]">) {
 	const url = `${site.url}/posts/${slug}`;
 
 	return (
-		<article>
+		<article className="read-scope">
+			<div aria-hidden className="read-bar" />
 			<JsonLd
 				data={{
 					"@context": "https://schema.org",
@@ -94,7 +95,7 @@ export default async function Post({ params }: PageProps<"/posts/[slug]">) {
 			</Link>
 			<header className="mt-10 mb-10 max-w-[36rem]">
 				<TitleMorph slug={slug}>
-					<h1 className="display text-balance text-[clamp(2.5rem,7vw,3.75rem)]">
+					<h1 className="read-title display text-balance text-[clamp(2.5rem,7vw,3.75rem)]">
 						<span className="read-mark">{post.title}</span>
 					</h1>
 				</TitleMorph>

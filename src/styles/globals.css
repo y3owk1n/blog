@@ -475,10 +475,50 @@
 	}
 }
 
+/* Once the title scrolls away, the same fill carries on along the top edge. */
+.read-scope {
+	timeline-scope: --title;
+}
+
+.read-title {
+	view-timeline: --title block;
+}
+
+.read-bar {
+	position: fixed;
+	inset: 0 0 auto;
+	z-index: 40;
+	height: 3px;
+	background: var(--mark);
+	transform-origin: left;
+	opacity: 0;
+	pointer-events: none;
+}
+
+@keyframes read-bar {
+	from {
+		transform: scaleX(0);
+	}
+}
+
+@keyframes show {
+	to {
+		opacity: 1;
+	}
+}
+
 @supports (animation-timeline: scroll()) {
 	.read-mark {
 		animation: read linear both;
 		animation-timeline: scroll(root);
+	}
+
+	.read-bar {
+		animation:
+			read-bar linear both,
+			show linear both;
+		animation-timeline: scroll(root), --title;
+		animation-range: normal, exit;
 	}
 }
 

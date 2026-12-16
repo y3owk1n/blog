@@ -61,7 +61,8 @@ and a block cursor on the code line (`.cursor`).
   (`src/components/link-hints.tsx`)
 - text a link quotes (`#:~:text=`) and selected text get the marker
 - with a mouse, a loupe magnifies the portrait's dots (`Portrait`)
-- a post title's underline fills as you read (`.read-mark`)
+- a post title's underline fills as you read, and carries on along the top
+  edge once the title scrolls away (`.read-mark`, `.read-bar`)
 - post headings get a `#` on hover that copies the section link
   (`anchors` on `Markdown`, `HeadingLinks`)
 - the footer shows my time in Malaysia (asleep from 1am to 7am), the
