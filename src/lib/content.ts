@@ -12,6 +12,8 @@ const postSchema = z.object({
 	title: z.string(),
 	description: z.string(),
 	date,
+	// What the post is about, shown before its title in lists.
+	topic: z.string(),
 	cover: z.string().optional(),
 	// Shown in dev only, left out of the production build.
 	draft: z.boolean().optional(),

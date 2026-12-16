@@ -6,8 +6,8 @@ import { JsonLd } from "@/components/json-ld";
 import { Markdown } from "@/components/markdown";
 import { Marker } from "@/components/marker";
 import { Portrait } from "@/components/portrait";
+import { PostRow } from "@/components/post-row";
 import { DatedRow, Section } from "@/components/section";
-import { TitleMorph } from "@/components/title-morph";
 import { Typed } from "@/components/typed";
 import {
 	getAbout,
@@ -214,18 +214,7 @@ export default async function Home() {
 			<Section className="print:hidden" title="Writing">
 				<ol className="space-y-3">
 					{posts.slice(0, 4).map((post) => (
-						<DatedRow date={formatMonth(post.date)} key={post.slug}>
-							<TitleMorph slug={post.slug}>
-								<span className="block w-fit">
-									<Link
-										className="link"
-										href={`/posts/${post.slug}`}
-									>
-										{post.title}
-									</Link>
-								</span>
-							</TitleMorph>
-						</DatedRow>
+						<PostRow key={post.slug} post={post} />
 					))}
 				</ol>
 				<p className="mt-6 text-[0.94rem] sm:pl-[8.5rem]">

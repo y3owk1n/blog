@@ -1,10 +1,8 @@
 import Link from "next/link";
 import { JsonLd } from "@/components/json-ld";
 import { Marker } from "@/components/marker";
-import { DatedRow } from "@/components/section";
-import { TitleMorph } from "@/components/title-morph";
+import { PostRow } from "@/components/post-row";
 import { getPosts } from "@/lib/content";
-import { formatMonth } from "@/lib/format";
 import { pageMetadata, personId, site } from "@/lib/site";
 
 export const metadata = pageMetadata({
@@ -46,18 +44,7 @@ export default async function Posts() {
 			</h1>
 			<ol className="space-y-3">
 				{posts.map((post) => (
-					<DatedRow date={formatMonth(post.date)} key={post.slug}>
-						<TitleMorph slug={post.slug}>
-							<span className="block w-fit">
-								<Link
-									className="link"
-									href={`/posts/${post.slug}`}
-								>
-									{post.title}
-								</Link>
-							</span>
-						</TitleMorph>
-					</DatedRow>
+					<PostRow key={post.slug} post={post} />
 				))}
 			</ol>
 		</>

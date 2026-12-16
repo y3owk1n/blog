@@ -38,7 +38,7 @@ export function DatedRow({
 	date,
 	children,
 }: {
-	date: string;
+	date: React.ReactNode;
 	children: React.ReactNode;
 }) {
 	return (
