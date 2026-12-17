@@ -4,8 +4,8 @@ import { site } from "@/lib/site";
 export const dynamic = "force-static";
 
 // The site's paper, ink and yellow, as 24-bit terminal colours.
-const mark = "\x1b[1;38;2;27;34;32;48;2;243;213;78m";
-const yellow = "\x1b[38;2;243;213;78m";
+const mark = "\x1b[1;38;2;12;20;16;48;2;233;200;67m";
+const yellow = "\x1b[38;2;233;200;67m";
 const dim = "\x1b[2m";
 const reset = "\x1b[0m";
 
