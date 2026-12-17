@@ -3,13 +3,17 @@ import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import { site } from "@/lib/site";
 
-const ink = "#1b2220";
-const mark = "#f3d54e";
+const paper = "#0c1410";
+const ink = "#c2d6ba";
+const mark = "#e9c843";
+// The name's box is 64px high. The stroke covers 55% to 90% of it.
+const strokeTop = 35;
+const strokeHeight = 23;
 
 const assets = Promise.all([
 	readFile(join(process.cwd(), "assets/InstrumentSans-CondensedBold.ttf")),
 	readFile(join(process.cwd(), "assets/InstrumentSans-Medium.ttf")),
-	readFile(join(process.cwd(), "public/images/portrait-light.svg"), "utf8"),
+	readFile(join(process.cwd(), "public/images/portrait-dark.svg"), "utf8"),
 ]);
 
 /** The site's share card: the name in marker, the title, the portrait. */
@@ -28,7 +32,7 @@ export async function GET(
 				display: "flex",
 				width: "100%",
 				height: "100%",
-				background: "#f6f7f5",
+				background: paper,
 				color: ink,
 				fontFamily: "Instrument Sans",
 			}}
@@ -54,8 +58,8 @@ export async function GET(
 							position: "absolute",
 							left: -4,
 							right: -4,
-							top: "55%",
-							bottom: "10%",
+							top: strokeTop,
+							height: strokeHeight,
 							background: mark,
 						}}
 					/>
@@ -64,6 +68,32 @@ export async function GET(
 					>
 						{site.name}
 					</span>
+					{/* A dark copy of the name, shown only inside the stroke. */}
+					<div
+						style={{
+							display: "flex",
+							position: "absolute",
+							left: 0,
+							right: 0,
+							top: strokeTop,
+							height: strokeHeight,
+							overflow: "hidden",
+						}}
+					>
+						<span
+							style={{
+								position: "absolute",
+								top: -strokeTop,
+								left: 0,
+								fontSize: 64,
+								fontWeight: 700,
+								lineHeight: 1,
+								color: paper,
+							}}
+						>
+							{site.name}
+						</span>
+					</div>
 				</div>
 				<div
 					style={{

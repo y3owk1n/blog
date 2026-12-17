@@ -1,5 +1,4 @@
 import { LocalTime } from "@/components/local-time";
-import { ThemeToggle } from "@/components/theme-toggle";
 import { site } from "@/lib/site";
 
 const links = [
@@ -26,9 +25,6 @@ export function SiteFooter() {
 						</a>
 					</li>
 				))}
-				<li>
-					<ThemeToggle />
-				</li>
 			</ul>
 			<div className="flex flex-wrap gap-x-8 gap-y-3">
 				<LocalTime />

@@ -6,13 +6,15 @@ import remarkGfm from "remark-gfm";
 import remarkParse from "remark-parse";
 import remarkRehype from "remark-rehype";
 import { unified } from "unified";
+import { forestInk } from "@/lib/forest-ink";
 
 const base = unified()
 	.use(remarkParse)
 	.use(remarkGfm)
 	.use(remarkRehype)
 	.use(rehypeShiki, {
-		themes: { light: "github-light", dark: "github-dark" },
+		// light is for print only
+		themes: { light: "github-light", dark: forestInk },
 		defaultColor: false,
 	});
 

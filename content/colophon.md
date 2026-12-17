@@ -15,6 +15,8 @@ One colour does all the marking. On the marketing side it's a highlighter stroke
 
 One colour with one job means nothing competes with it. If it's yellow, it's there to be looked at.
 
+Everything else is Forest Ink, the dark green colour scheme my terminal and editor use. Code blocks here use it too, so a snippet looks the way it does on my screen. There's no light mode, except when you print.
+
 ## The portrait
 
 A photo of me, redrawn as halftone dots like a portrait in a printed ad. A small script in the repo places every dot. With a mouse, hover it and a loupe shows the dots up close.

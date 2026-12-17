@@ -6,7 +6,7 @@ import { useRef } from "react";
 const zoom = 2.5;
 
 /**
- * The photo as halftone dots, in ink for light mode and in light for dark.
+ * The photo as halftone dots, light on the dark page and in ink for print.
  * With a mouse, a loupe follows the pointer and magnifies the dots, like
  * checking a print proof.
  */
@@ -39,7 +39,7 @@ export function Portrait() {
 		>
 			<Image
 				alt="Kyle Wong"
-				className={`${img} dark:hidden print:!block`}
+				className={`${img} hidden print:block`}
 				height={568}
 				priority
 				src="/images/portrait-light.svg"
@@ -47,7 +47,7 @@ export function Portrait() {
 			/>
 			<Image
 				alt="Kyle Wong"
-				className={`${img} hidden dark:block print:!hidden`}
+				className={`${img} print:hidden`}
 				height={568}
 				priority
 				src="/images/portrait-dark.svg"

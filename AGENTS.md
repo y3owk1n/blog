@@ -17,21 +17,22 @@ This file is the source of truth. `CLAUDE.md` is a symlink to it, so edit
 ```text
 content/about.md          hero lines and the now line (frontmatter), about text
 content/colophon.md       how the site is made, at /colophon
+content/uses.md           the tools on my machine, at /uses
 content/posts/*.md        posts, the file name is the URL slug
 content/projects/*.md     projects, the body is the description
 content/experiences/*.md  jobs, the body is the description
 src/lib/content.ts        loads and validates content (zod)
 src/lib/markdown.ts       markdown to HTML (GFM, shiki)
 src/lib/site.ts           name, URL, links, pageMetadata, ogImage
-src/lib/theme.ts          head script that sets data-theme before paint
+src/lib/forest-ink.ts     the code block theme (Forest Ink)
 src/app/                  routes: home, /posts, /posts/[slug],
-                          /posts/topic/[topic], /colophon, 404
+                          /posts/topic/[topic], /colophon, /uses, 404
 src/app/feed.xml/         RSS, every post in full (styled by public/feed.css)
 src/app/llms.txt/         plain summary for AI assistants
 src/app/card.txt/         text card for curl (rewrite in next.config.mjs)
 src/app/api/og-image/     share card: marker name, title, portrait
 src/components/           trail, link hints, markdown, sections, portrait,
-                          theme toggle, JSON-LD, footer
+                          JSON-LD, footer
 assets/                   fonts for the share card (static TTF)
 src/styles/globals.css    colour tokens, prose styles, shiki themes
 public/images/            images for posts and projects, the portrait
@@ -89,10 +90,10 @@ line types (`Typed play="load"`). Section headings play with the scroll
 headings type (`Typed play="scroll"`). Keyboard actions never animate.
 Everything rests in its final state under reduced motion.
 
-Keep everything else plain. Light and dark follow the system until a
-visitor picks one with the footer toggle. `src/lib/theme.ts` sets
-`data-theme` on `<html>` before paint, and the `dark:` variant and the
-dark tokens key off it.
+Keep everything else plain. The site has one theme, dark, in Forest Ink,
+Kyle's base16 scheme from his oku config, with the yellow kept for
+`--mark`. There is no light mode and no toggle. Print is the exception.
+It switches to light tokens, the ink portrait and the light code theme.
 
 A post with `draft: true` shows in dev only, and stays out of the
 production build, the feed, the sitemap and `llms.txt`.

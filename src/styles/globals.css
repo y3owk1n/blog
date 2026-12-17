@@ -1,29 +1,17 @@
 @import "tailwindcss";
 
 :root {
-	--paper: #f6f7f5;
-	--ink: #1b2220;
-	--mute: #5d6964;
-	--rule: #dde2df;
-	--mark: #f3d54e;
-	--mark-ink: #1b2220;
+	/* Forest Ink (base00, base05, base04, base02), with the yellow kept. */
+	--paper: #0c1410;
+	--ink: #c2d6ba;
+	--mute: #7a9e7e;
+	--rule: #1f3025;
+	--mark: #e9c843;
+	--mark-ink: #0c1410;
 	--ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 	--ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
-	color-scheme: light;
-}
-
-/* The theme script sets data-theme from the saved choice or the system. */
-:root[data-theme="dark"] {
-	--paper: #141918;
-	--ink: #e3e8e5;
-	--mute: #8d9a95;
-	--rule: #29312f;
-	--mark: #e9c843;
-	--mark-ink: #141918;
 	color-scheme: dark;
 }
-
-@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 @theme inline {
 	--color-paper: var(--paper);
@@ -145,17 +133,13 @@
 	height: 6rem;
 	border: 1px solid var(--ink);
 	border-radius: 50%;
-	background: var(--paper) url(/images/portrait-light.svg) no-repeat;
+	background: var(--paper) url(/images/portrait-dark.svg) no-repeat;
 	opacity: 0;
 	scale: 0.95;
 	pointer-events: none;
 	transition:
 		opacity 150ms var(--ease-out),
 		scale 150ms var(--ease-out);
-}
-
-[data-theme="dark"] .loupe {
-	background-image: url(/images/portrait-dark.svg);
 }
 
 .loupe[data-on] {
@@ -292,16 +276,11 @@
 	}
 }
 
-/* shiki writes both themes as variables, pick one by the color scheme. */
+/* shiki writes both themes as variables. Forest Ink on screen, light in print. */
 .shiki,
 .shiki span {
-	color: var(--shiki-light);
-	background-color: transparent;
-}
-
-[data-theme="dark"] .shiki,
-[data-theme="dark"] .shiki span {
 	color: var(--shiki-dark);
+	background-color: transparent;
 }
 
 /* A block cursor for the code voice, as in Neovim's normal mode. */
@@ -583,8 +562,7 @@
 		margin: 14mm 16mm;
 	}
 
-	:root,
-	:root[data-theme="dark"] {
+	:root {
 		--paper: #fff;
 		--ink: #1b2220;
 		--mute: #4a5551;
@@ -609,8 +587,8 @@
 		transition: none !important;
 	}
 
-	[data-theme="dark"] .shiki,
-	[data-theme="dark"] .shiki span {
+	.shiki,
+	.shiki span {
 		color: var(--shiki-light);
 	}
 

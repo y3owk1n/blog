@@ -4,7 +4,6 @@ import { ConsoleNote } from "@/components/console-note";
 import { LinkHints } from "@/components/link-hints";
 import { SiteFooter } from "@/components/site-footer";
 import { ogImage, site } from "@/lib/site";
-import { themeScript } from "@/lib/theme";
 import "@/styles/globals.css";
 
 const sans = Instrument_Sans({
@@ -19,10 +18,7 @@ const mono = JetBrains_Mono({
 });
 
 export const viewport: Viewport = {
-	themeColor: [
-		{ media: "(prefers-color-scheme: light)", color: "#f6f7f5" },
-		{ media: "(prefers-color-scheme: dark)", color: "#141918" },
-	],
+	themeColor: "#0c1410",
 };
 
 export const metadata: Metadata = {
@@ -52,17 +48,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
 	return (
-		<html
-			className={`${sans.variable} ${mono.variable}`}
-			lang="en"
-			suppressHydrationWarning
-		>
-			<head>
-				<script
-					// biome-ignore lint/security/noDangerouslySetInnerHtml: our own script, it must run before paint
-					dangerouslySetInnerHTML={{ __html: themeScript }}
-				/>
-			</head>
+		<html className={`${sans.variable} ${mono.variable}`} lang="en">
 			<body>
 				<a
 					className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:bg-mark focus:px-2 focus:text-mark-ink"

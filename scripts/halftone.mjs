@@ -104,7 +104,7 @@ const vb = [
 ].map((v) => Math.round(v));
 for (const [name, color, dark] of [
 	["light", "#1b2220", false],
-	["dark", "#e3e8e5", true],
+	["dark", "#c2d6ba", true],
 ]) {
 	const circles = res.dots
 		.map(([cx, cy, L]) => {

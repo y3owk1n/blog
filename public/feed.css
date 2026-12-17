@@ -1,10 +1,10 @@
 /* Shown when someone opens /feed.xml in a browser. Feed readers ignore it. */
 rss {
-	--paper: #f6f7f5;
-	--ink: #1b2220;
-	--mute: #5d6964;
-	--rule: #dde2df;
-	--mark: #f3d54e;
+	--paper: #0c1410;
+	--ink: #c2d6ba;
+	--mute: #7a9e7e;
+	--rule: #1f3025;
+	--mark: #e9c843;
 	display: block;
 	max-width: 38rem;
 	margin: 0 auto;
@@ -12,16 +12,6 @@ rss {
 	font: 400 1.0625rem/1.6 ui-sans-serif, system-ui, sans-serif;
 	background: var(--paper);
 	color: var(--ink);
-}
-
-@media (prefers-color-scheme: dark) {
-	rss {
-		--paper: #141918;
-		--ink: #e3e8e5;
-		--mute: #8d9a95;
-		--rule: #29312f;
-		--mark: #e9c843;
-	}
 }
 
 channel > *,
