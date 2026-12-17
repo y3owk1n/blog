@@ -8,6 +8,7 @@ import { Marker } from "@/components/marker";
 import { Portrait } from "@/components/portrait";
 import { PostRow } from "@/components/post-row";
 import { DatedRow, Section } from "@/components/section";
+import { Statusline } from "@/components/statusline";
 import { Typed } from "@/components/typed";
 import {
 	getAbout,
@@ -18,7 +19,7 @@ import {
 	type Project,
 	topicSlug,
 } from "@/lib/content";
-import { formatMonth, formatYears } from "@/lib/format";
+import { formatYears } from "@/lib/format";
 import { pageMetadata, personId, site } from "@/lib/site";
 
 /** A link to a tool's posts, when it has any. */
@@ -194,18 +195,7 @@ export default async function Home() {
 				</p>
 			</header>
 
-			{about.now ? (
-				<p className="mt-12 max-w-[36rem]">
-					<span className="font-medium">Now.</span> {about.now.text}{" "}
-					<span className="whitespace-nowrap text-mute text-sm">
-						Updated {formatMonth(about.now.updated)}
-					</span>
-				</p>
-			) : null}
-			<Markdown
-				className={about.now ? "mt-6" : "mt-12"}
-				source={about.body}
-			/>
+			<Markdown className="mt-12" source={about.body} />
 
 			<Section title="Work">
 				<ol className="space-y-6">
@@ -256,6 +246,13 @@ export default async function Home() {
 					</Link>
 				</p>
 			</Section>
+
+			{about.now ? (
+				<Statusline
+					items={about.now.items}
+					updated={about.now.updated}
+				/>
+			) : null}
 		</>
 	);
 }

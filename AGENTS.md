@@ -15,7 +15,7 @@ This file is the source of truth. `CLAUDE.md` is a symlink to it, so edit
 ## Layout
 
 ```text
-content/about.md          hero lines and the now line (frontmatter), about text
+content/about.md          hero lines and the now items (frontmatter), about text
 content/colophon.md       how the site is made, at /colophon
 content/uses.md           the tools on my machine, at /uses
 content/posts/*.md        posts, the file name is the URL slug
@@ -70,6 +70,9 @@ and a block cursor on the code line (`.cursor`).
 - the footer shows my time in Malaysia (asleep from 1am to 7am), the
   console has a note for people who read the source
 - the home page prints as a CV ("Print" in `globals.css`)
+- the home page has a Vim statusline at the bottom with what I'm on now
+  (`Statusline`, the `now` items in `about.md`). It doesn't animate, so
+  it's there however the page comes back
 - the 404 suggests the closest post (`DidYouMean`)
 - visitors from LinkedIn, GitHub and the like get a hello above the name,
   once per visit (`Hello`)

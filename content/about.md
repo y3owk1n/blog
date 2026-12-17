@@ -2,9 +2,14 @@
 # The hero says both sides, one line each.
 role: Head of Marketing at Parlo Tours.
 code: Programmer after hours.
-# What I'm focused on right now. Update the date when you change it.
+# What I'm on right now, one item per side, shown in the home page's
+# statusline. Update the date when you change it.
 now:
-  text: Settling in at Parlo Tours and setting the marketing plan for 2027.
+  items:
+    - label: Parlo
+      text: planning 2027 marketing
+    - label: Neru
+      text: building after hours
   updated: 2026-12-15
 ---
 

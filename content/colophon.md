@@ -27,6 +27,7 @@ A photo of me, redrawn as halftone dots like a portrait in a printed ad. A small
 - On a post, the title's underline fills as you read and carries on along the top once the title is gone. Every heading has a link you can copy.
 - Click a post title and it moves into place as the heading of the post.
 - Mistype a post's address and the 404 page guesses what you meant.
+- The home page has a statusline at the bottom, like Vim's, with what I'm working on right now.
 - Print the home page and you get a CV.
 - Open the browser console. There's a note for you.
 - Run `curl -L kylewong.my` in a terminal and you get a card instead of HTML.

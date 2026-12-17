@@ -111,7 +111,14 @@ export const getExperiences = cache(async (): Promise<Experience[]> => {
 const aboutSchema = z.object({
 	role: z.string(),
 	code: z.string(),
-	now: z.object({ text: z.string(), updated: z.coerce.date() }).optional(),
+	now: z
+		.object({
+			items: z
+				.array(z.object({ label: z.string(), text: z.string() }))
+				.min(1),
+			updated: z.coerce.date(),
+		})
+		.optional(),
 });
 
 export const getAbout = cache(

@@ -400,6 +400,11 @@
 	animation: fade 400ms var(--ease-out) 1200ms both;
 }
 
+/* The home page keeps room for its statusline. */
+body:has(.statusline) {
+	padding-bottom: 1.75rem;
+}
+
 /* Without scroll timelines, headings stay drawn and typed. */
 .typed-scroll .cursor {
 	opacity: 0;

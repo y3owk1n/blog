@@ -41,7 +41,7 @@ export async function GET() {
 		...(about.now
 			? [
 					"",
-					`${indent}${dim}now${reset}  ${wrap(about.now.text, 56, `${indent}     `)}`,
+					`${indent}${dim}now${reset}  ${wrap(about.now.items.map((i) => `${i.label}, ${i.text}`).join(". "), 56, `${indent}     `)}`,
 				]
 			: []),
 		"",

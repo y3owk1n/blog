@@ -18,7 +18,7 @@ export async function GET() {
 	const text = `# ${site.name}
 
 > ${site.description}
-${about.now ? `\nNow (${formatMonth(about.now.updated)}): ${about.now.text}\n` : ""}
+${about.now ? `\nNow (${formatMonth(about.now.updated)}): ${about.now.items.map((i) => `${i.label}, ${i.text}`).join(". ")}.\n` : ""}
 ## Work
 
 ${experiences
