@@ -42,6 +42,7 @@ ${posts
 
 - [Home](${site.url})
 - [Colophon, how this site is made](${site.url}/colophon)
+- [Uses, the tools on my machine](${site.url}/uses)
 - [GitHub](${site.links.github})
 - [LinkedIn](${site.links.linkedin})
 `;

@@ -8,6 +8,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 		{ url: site.url, lastModified: new Date() },
 		{ url: `${site.url}/posts`, lastModified: posts[0]?.date },
 		{ url: `${site.url}/colophon` },
+		{ url: `${site.url}/uses` },
 		...posts.map((post) => ({
 			url: `${site.url}/posts/${post.slug}`,
 			lastModified: post.date,

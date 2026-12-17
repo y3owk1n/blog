@@ -8,6 +8,7 @@ const links = [
 	{ label: "LinkedIn", href: site.links.linkedin, me: true },
 	{ label: "RSS", href: "/feed.xml", me: false },
 	{ label: "Colophon", href: "/colophon", me: false },
+	{ label: "Uses", href: "/uses", me: false },
 ];
 
 export function SiteFooter() {
