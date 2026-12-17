@@ -42,7 +42,7 @@ export async function generateMetadata({
 		// The tool's own description, or the latest post, so the line says more
 		// than the topic's name.
 		description: found.project
-			? `Posts by ${site.name} on ${found.name}. ${found.project.body.trim()}`
+			? `Posts by ${site.name} on ${found.name}. ${found.project.body.trim().split(". ")[0]?.replace(/\.?$/, ".")}`
 			: `Posts by ${site.name} on ${found.name}, the latest "${found.posts[0]?.title}".`,
 		path: `/posts/topic/${topic}`,
 	});

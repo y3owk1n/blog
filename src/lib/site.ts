@@ -48,7 +48,10 @@ export function pageMetadata({
 }): Metadata {
 	const image = ogImage(title);
 	return {
-		title,
+		// Search results cut titles at about 60 characters, so a long one
+		// drops the " - Kyle Wong" the layout adds.
+		title:
+			`${title} - ${site.name}`.length > 60 ? { absolute: title } : title,
 		description,
 		alternates: {
 			canonical: path,

@@ -1,6 +1,6 @@
 ---
 title: macOS won't let apps switch Spaces, so mimi fakes a swipe
-description: How Spaces work on a Mac, why no app can switch them, how mimi gets around it by pretending to be a trackpad, and what happened when the macOS 27 beta stopped believing it.
+description: Why no app can switch Spaces on a Mac, how mimi gets around it by pretending to be a trackpad, and what happened when the macOS 27 beta stopped believing it.
 date: 2026-08-30
 topic: mimi
 ---

@@ -1,6 +1,6 @@
 ---
 title: Apple's OCR is great. Linux doesn't ship one.
-description: Reading a screen so you can click it is a different job from reading a document. Why Neru needed one engine for that job on three platforms, why Apple's Vision is the bar it has to meet, and where it still falls short.
+description: Reading a screen to click it is a different job from reading a document. Why Neru needed one OCR engine on three platforms, and where it still falls short.
 date: 2026-11-29
 topic: yomi
 ---

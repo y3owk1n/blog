@@ -1,6 +1,6 @@
 ---
 title: Every channel says it won the sale
-description: Why the sales each ad platform reports add up to more than you made, how attribution windows, view-through and last click get there, and why the first number I look at is what it cost to win a customer.
+description: Why the sales each ad platform reports add up to more than you made, and why the first number I look at is what it cost to win a customer.
 date: 2026-11-08
 topic: Marketing
 ---

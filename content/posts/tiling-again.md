@@ -1,6 +1,6 @@
 ---
 title: I quit tiling window managers. Now a Python file tiles my Mac.
-description: I missed having my windows laid out for me, but not someone else's idea of where they go. So mimi runs the layout and I own it, as a short program in my dotfiles.
+description: I missed having my windows laid out, but not someone else's idea of where they go. So mimi runs the layout and I own it, as a short program in my dotfiles.
 date: 2026-12-06
 topic: mimi
 ---

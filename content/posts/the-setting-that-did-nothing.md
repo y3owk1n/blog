@@ -1,6 +1,6 @@
 ---
 title: My Linux support table was green. One setting did nothing.
-description: Neru's table of what works on Linux was green for scrolling, and it was right. A two-line setting in your config still did nothing at all. So I changed what the table counts.
+description: Neru's Linux support table was green for scrolling, and it was right. A two-line setting still did nothing at all. So I changed what the table counts.
 date: 2026-08-23
 topic: Neru
 ---

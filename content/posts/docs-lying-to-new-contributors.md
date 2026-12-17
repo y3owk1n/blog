@@ -1,6 +1,6 @@
 ---
 title: Your docs are lying to new contributors
-description: A review of a newcomer's first hour in Neru came back with two lists, what other projects have that we don't, and what our docs said that wasn't true. Only the false things cost a newcomer an evening.
+description: A review of a newcomer's first hour in Neru found two lists, what we lacked and what our docs got wrong. Only the false things cost a newcomer an evening.
 date: 2026-08-16
 topic: Neru
 ---

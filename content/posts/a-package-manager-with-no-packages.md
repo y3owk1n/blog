@@ -1,6 +1,6 @@
 ---
 title: A package manager with no packages
-description: A package registry does quiet work you never see, like reviewing recipes and pulling bad versions. oku has no registry, so it had to pick up some of that work and refuse the rest out loud.
+description: A package registry does quiet work you never see. oku has no registry, so it had to pick up some of that work and refuse the rest out loud.
 date: 2026-10-25
 topic: oku
 ---
