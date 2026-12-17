@@ -23,14 +23,15 @@ content/projects/*.md     projects, the body is the description
 content/experiences/*.md  jobs, the body is the description
 src/lib/content.ts        loads and validates content (zod)
 src/lib/markdown.ts       markdown to HTML (GFM, shiki)
-src/lib/site.ts           name, URL, links, pageMetadata, ogImage
+src/lib/site.ts           name, URL, links, pageMetadata
+src/lib/og-card.tsx       the share card: marker name, title, portrait
 src/lib/forest-ink.ts     the code block theme (Forest Ink)
 src/app/                  routes: home, /posts, /posts/[slug],
                           /posts/topic/[topic], /colophon, /uses, 404
 src/app/feed.xml/         RSS, every post in full (styled by public/feed.css)
 src/app/llms.txt/         plain summary for AI assistants
 src/app/card.txt/         text card for curl (rewrite in next.config.mjs)
-src/app/api/og-image/     share card: marker name, title, portrait
+src/app/**/opengraph-image.tsx  each route's share card, drawn at build time
 src/components/           trail, link hints, markdown, sections, portrait,
                           JSON-LD, footer
 assets/                   fonts for the share card (static TTF)
@@ -40,9 +41,14 @@ scripts/halftone.mjs      redraws the portrait as halftone SVGs
 ```
 
 SEO: every page sets its metadata with `pageMetadata`, because Next
-replaces `openGraph` rather than merging it with the layout's. The home
-page carries a ProfilePage and Person (`personId`), posts carry a
-BlogPosting, via `JsonLd`.
+replaces `openGraph` rather than merging it with the layout's. Share
+cards are `opengraph-image.tsx` files, drawn at build time with `card`
+from `src/lib/og-card.tsx`. `pageMetadata` never sets `images`, because
+an explicit image overrides the file. A card under a dynamic segment
+exports `generateStaticParams` itself (`postParams`, `topicParams`), since
+its route can't see the page's, and so can't use `generateImageMetadata`.
+The home page carries a ProfilePage and Person (`personId`), posts carry
+a BlogPosting, via `JsonLd`.
 
 Projects with a `repo` list under Open source, the rest under Client work.
 Open source tools have a `command` (one real example from the README)

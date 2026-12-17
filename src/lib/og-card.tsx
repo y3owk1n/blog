@@ -16,15 +16,16 @@ const assets = Promise.all([
 	readFile(join(process.cwd(), "public/images/portrait-dark.svg"), "utf8"),
 ]);
 
-/** The site's share card: the name in marker, the title, the portrait. */
-export async function GET(
-	_request: Request,
-	{ params }: RouteContext<"/api/og-image/[text]">
-): Promise<ImageResponse> {
-	const { text } = await params;
+export const cardSize = { width: 1200, height: 630 };
+
+/**
+ * The site's share card: the name in marker, the title, the portrait.
+ * Every opengraph-image file draws it, at build time.
+ */
+export async function card(text: string): Promise<ImageResponse> {
 	const [display, medium, portrait] = await assets;
 	// The home page title starts with the name, which the card already shows.
-	const title = decodeURIComponent(text).replace(`${site.name} - `, "");
+	const title = text.replace(`${site.name} - `, "");
 
 	return new ImageResponse(
 		<div
@@ -120,8 +121,7 @@ export async function GET(
 			/>
 		</div>,
 		{
-			width: 1200,
-			height: 630,
+			...cardSize,
 			fonts: [
 				{ name: "Instrument Sans", data: display, weight: 700 },
 				{ name: "Instrument Sans", data: medium, weight: 500 },

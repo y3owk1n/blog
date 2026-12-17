@@ -7,15 +7,12 @@ import { Markdown } from "@/components/markdown";
 import { PostRow } from "@/components/post-row";
 import { TitleMorph } from "@/components/title-morph";
 import { Trail } from "@/components/trail";
-import { getPost, getPosts, topicSlug } from "@/lib/content";
+import { getPost, getPosts, postParams, topicSlug } from "@/lib/content";
 import { formatDay } from "@/lib/format";
-import { ogImage, pageMetadata, personId, site } from "@/lib/site";
+import { pageMetadata, personId, site } from "@/lib/site";
 
 export const dynamicParams = false;
-
-export async function generateStaticParams() {
-	return (await getPosts()).map(({ slug }) => ({ slug }));
-}
+export const generateStaticParams = postParams;
 
 export async function generateMetadata({
 	params,
@@ -61,7 +58,8 @@ export default async function Post({ params }: PageProps<"/posts/[slug]">) {
 							mainEntityOfPage: url,
 							datePublished: post.date.toISOString(),
 							dateModified: post.date.toISOString(),
-							image: `${site.url}${ogImage(post.title).url}`,
+							// The card from ./opengraph-image.tsx
+							image: `${url}/opengraph-image`,
 							inLanguage: "en",
 							author: {
 								"@type": "Person",

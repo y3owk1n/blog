@@ -3,7 +3,7 @@ import { Instrument_Sans, JetBrains_Mono } from "next/font/google";
 import { ConsoleNote } from "@/components/console-note";
 import { LinkHints } from "@/components/link-hints";
 import { SiteFooter } from "@/components/site-footer";
-import { ogImage, site } from "@/lib/site";
+import { site } from "@/lib/site";
 import "@/styles/globals.css";
 
 const sans = Instrument_Sans({
@@ -39,7 +39,6 @@ export const metadata: Metadata = {
 		type: "website",
 		locale: site.locale,
 		siteName: site.name,
-		images: [ogImage(site.title)],
 	},
 	twitter: { card: "summary_large_image" },
 	manifest: "/site.webmanifest",

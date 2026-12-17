@@ -4,17 +4,11 @@ import { JsonLd } from "@/components/json-ld";
 import { Marker } from "@/components/marker";
 import { PostRow } from "@/components/post-row";
 import { Trail } from "@/components/trail";
-import { getPosts, getProjects, topicSlug } from "@/lib/content";
+import { getPosts, getProjects, topicParams, topicSlug } from "@/lib/content";
 import { pageMetadata, personId, site } from "@/lib/site";
 
 export const dynamicParams = false;
-
-export async function generateStaticParams() {
-	const posts = await getPosts();
-	return [...new Set(posts.map((p) => topicSlug(p.topic)))].map((topic) => ({
-		topic,
-	}));
-}
+export const generateStaticParams = topicParams;
 
 /**
  * The posts on one topic, its name as written in the frontmatter, and the

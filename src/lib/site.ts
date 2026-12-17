@@ -21,19 +21,11 @@ export const site = {
 /** The id that ties every page's structured data to one person. */
 export const personId = `${site.url}/#person`;
 
-/** The OG image for a title, 1200 by 630. */
-export function ogImage(title: string) {
-	return {
-		url: `/api/og-image/${encodeURIComponent(title)}`,
-		width: 1200,
-		height: 630,
-		alt: title,
-	};
-}
-
 /**
  * Metadata for one page. Next replaces openGraph rather than merging it
- * with the layout's, so every page sets the shared fields again.
+ * with the layout's, so every page sets the shared fields again. The share
+ * card comes from the route's opengraph-image file. Setting images here
+ * would override it.
  */
 export function pageMetadata({
 	title,
@@ -46,7 +38,6 @@ export function pageMetadata({
 	path: string;
 	openGraph?: NonNullable<Metadata["openGraph"]>;
 }): Metadata {
-	const image = ogImage(title);
 	return {
 		// Search results cut titles at about 60 characters, so a long one
 		// drops the " - Kyle Wong" the layout adds.
@@ -68,13 +59,11 @@ export function pageMetadata({
 			url: path,
 			siteName: site.name,
 			locale: site.locale,
-			images: [image],
 		},
 		twitter: {
 			card: "summary_large_image",
 			title,
 			description,
-			images: [image],
 		},
 	};
 }

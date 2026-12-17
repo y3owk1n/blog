@@ -93,6 +93,20 @@ export function topicSlug(topic: string): string {
 	return topic.toLowerCase().replace(/\s+/g, "-");
 }
 
+/**
+ * The static params of /posts/[slug] and /posts/topic/[topic]. Each page
+ * and its share card export them, since the card's route can't see the
+ * page's.
+ */
+export async function postParams() {
+	return (await getPosts()).map(({ slug }) => ({ slug }));
+}
+
+export async function topicParams() {
+	const topics = new Set((await getPosts()).map((p) => topicSlug(p.topic)));
+	return [...topics].map((topic) => ({ topic }));
+}
+
 export const getPost = cache(
 	async (slug: string): Promise<Post | undefined> =>
 		(await getPosts()).find((post) => post.slug === slug)
