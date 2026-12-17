@@ -19,6 +19,17 @@ const config = {
 					destination: "/card.txt",
 				},
 			],
+			// Safari and iOS ask for these by convention, whatever the page links
+			afterFiles: [
+				{
+					source: "/apple-touch-icon.png",
+					destination: "/apple-icon.png",
+				},
+				{
+					source: "/apple-touch-icon-precomposed.png",
+					destination: "/apple-icon.png",
+				},
+			],
 		};
 	},
 };
