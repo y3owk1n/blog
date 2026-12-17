@@ -7,7 +7,7 @@ import { pageMetadata, personId, site } from "@/lib/site";
 
 export const metadata = pageMetadata({
 	title: "Writing",
-	description: `Posts by ${site.name} on code, tools and marketing.`,
+	description: `Posts by ${site.name} on code, tools and marketing, from the open source tools he builds to the marketing he runs.`,
 	path: "/posts",
 });
 

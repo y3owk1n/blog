@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { JsonLd } from "@/components/json-ld";
 import { Marker } from "@/components/marker";
 import { PostRow } from "@/components/post-row";
 import { Trail } from "@/components/trail";
 import { getPosts, getProjects, topicSlug } from "@/lib/content";
-import { pageMetadata, site } from "@/lib/site";
+import { pageMetadata, personId, site } from "@/lib/site";
 
 export const dynamicParams = false;
 
@@ -15,11 +16,19 @@ export async function generateStaticParams() {
 	}));
 }
 
-/** The posts on one topic, and its name as written in the frontmatter. */
+/**
+ * The posts on one topic, its name as written in the frontmatter, and the
+ * project it's named after, if any.
+ */
 async function getTopic(slug: string) {
 	const posts = (await getPosts()).filter((p) => topicSlug(p.topic) === slug);
 	const first = posts[0];
-	return first && { name: first.topic, posts };
+	if (!first) return undefined;
+	// A topic named after a tool shows what the tool is.
+	const project = (await getProjects()).find(
+		(p) => topicSlug(p.name) === slug
+	);
+	return { name: first.topic, posts, project };
 }
 
 export async function generateMetadata({
@@ -30,7 +39,11 @@ export async function generateMetadata({
 	if (!found) return {};
 	return pageMetadata({
 		title: `Writing on ${found.name}`,
-		description: `Posts by ${site.name} on ${found.name}.`,
+		// The tool's own description, or the latest post, so the line says more
+		// than the topic's name.
+		description: found.project
+			? `Posts by ${site.name} on ${found.name}. ${found.project.body.trim()}`
+			: `Posts by ${site.name} on ${found.name}, the latest "${found.posts[0]?.title}".`,
 		path: `/posts/topic/${topic}`,
 	});
 }
@@ -41,13 +54,31 @@ export default async function Topic({
 	const { topic } = await params;
 	const found = await getTopic(topic);
 	if (!found) notFound();
-	// A topic named after a tool shows what the tool is.
-	const project = (await getProjects()).find(
-		(p) => topicSlug(p.name) === topic
-	);
+	const { project } = found;
 
 	return (
 		<>
+			<JsonLd
+				data={{
+					"@context": "https://schema.org",
+					"@type": "CollectionPage",
+					url: `${site.url}/posts/topic/${topic}`,
+					name: `Writing on ${found.name}`,
+					inLanguage: "en",
+					isPartOf: { "@type": "Blog", url: `${site.url}/posts` },
+					author: {
+						"@type": "Person",
+						"@id": personId,
+						name: site.name,
+					},
+					hasPart: found.posts.map((post) => ({
+						"@type": "BlogPosting",
+						headline: post.title,
+						url: `${site.url}/posts/${post.slug}`,
+						datePublished: post.date.toISOString(),
+					})),
+				}}
+			/>
 			<Trail items={[{ label: "Writing", href: "/posts" }]} />
 			<h1 className="display mt-10 text-[clamp(3rem,11vw,6rem)]">
 				<Marker play="load" text={found.name} />
